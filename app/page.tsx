@@ -49,9 +49,91 @@ const details = [
   ["Reservas", "+505 2552 2522 · +505 8886 6099"],
 ];
 
+const restaurantJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "@id": "https://el-zaguan-granada.fernando-velarde.chatgpt.site/#restaurant",
+  name: "Restaurante El Zaguán",
+  alternateName: "El Zaguán Granada",
+  description:
+    "Restaurante de carnes a la parrilla y cocina nicaragüense en una casa colonial junto a la Catedral de Granada, Nicaragua.",
+  slogan: "El arte del fuego. El alma de Granada.",
+  url: "https://el-zaguan-granada.fernando-velarde.chatgpt.site",
+  image: [
+    "https://el-zaguan-granada.fernando-velarde.chatgpt.site/og.png",
+    "https://el-zaguan-granada.fernando-velarde.chatgpt.site/catedral-granada.jpg",
+  ],
+  telephone: "+505 2552 2522",
+  priceRange: "$$–$$$",
+  servesCuisine: [
+    "Nicaragüense",
+    "Latinoamericana",
+    "Centroamericana",
+    "Parrilla",
+    "Carnes",
+    "Mariscos",
+  ],
+  menu: "https://elzaguan.ola.click/products",
+  acceptsReservations: true,
+  foundingDate: "2001",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Costado este de la Catedral de Granada",
+    addressLocality: "Granada",
+    addressRegion: "Granada",
+    postalCode: "43000",
+    addressCountry: "NI",
+  },
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday",
+    ],
+    opens: "12:00",
+    closes: "21:00",
+  },
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      telephone: "+505 2552 2522",
+      contactType: "reservations",
+      availableLanguage: ["es", "en"],
+    },
+    {
+      "@type": "ContactPoint",
+      telephone: "+505 8886 6099",
+      contactType: "customer service",
+      availableLanguage: ["es", "en"],
+    },
+  ],
+  hasMap:
+    "https://www.google.com/maps/search/?api=1&query=Restaurante+El+Zaguan+Granada+Nicaragua",
+  sameAs: [
+    "https://www.instagram.com/elzaguan_granada/",
+    "https://www.facebook.com/ElZaguanNic",
+    "https://www.tripadvisor.es/Restaurant_Review-g580113-d1148320-Reviews-Restaurante_El_Zaguan-Granada_Granada_Department.html",
+  ],
+  potentialAction: {
+    "@type": "OrderAction",
+    target: "https://elzaguan.ola.click/products",
+  },
+};
 export default function Home() {
   return (
-    <main>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(restaurantJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <main>
       <header className="site-header">
         <a className="brand" href="#inicio" aria-label="El Zaguán, inicio">
           <span className="brand-mark">Z</span>
@@ -300,7 +382,10 @@ export default function Home() {
         </div>
         <p>© {new Date().getFullYear()} Restaurante El Zaguán</p>
       </footer>
-    </main>
+      </main>
+    </>
   );
 }
+
+
 
