@@ -27,6 +27,20 @@ const menuHighlights = [
       "Una pausa fresca entre brasas: pesca, cítricos y notas vibrantes que celebran la despensa nicaragüense.",
     note: "Frescura local",
   },
+  {
+    number: "05",
+    title: "Filete mignon",
+    description:
+      "Un corte suave y elegante, envuelto en tocino y llevado a la parrilla para lograr un centro jugoso y un exterior lleno de sabor.",
+    note: "Elegancia al carbón",
+  },
+  {
+    number: "06",
+    title: "Cerdo al tamarindo",
+    description:
+      "El equilibrio de nuestra cocina: lomo de cerdo, notas agridulces de tamarindo y acompañamientos de inspiración nicaragüense.",
+    note: "Dulce, ácido y ahumado",
+  },
 ];
 
 const details = [
@@ -107,6 +121,13 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="markers" aria-label="El Zaguán en cifras">
+        <div><strong>2001</strong><span>El comienzo de nuestra historia</span></div>
+        <div><strong>1,800+</strong><span>Opiniones de viajeros</span></div>
+        <div><strong>4.4 / 5</strong><span>Valoración en Tripadvisor</span></div>
+        <div><strong>7 días</strong><span>Almuerzo y cena en Granada</span></div>
+      </section>
+
       <section className="experience" aria-label="Experiencia El Zaguán">
         <div className="experience-image experience-image-main" role="img" aria-label="Mesa elegante preparada para una cena especial" />
         <div className="experience-card">
@@ -123,9 +144,47 @@ export default function Home() {
         <div className="experience-image experience-image-detail" role="img" aria-label="Detalle de un corte de carne servido a la mesa" />
       </section>
 
+      <section className="essence" id="experiencia">
+        <div className="essence-heading">
+          <div className="section-label"><span>02</span> La experiencia</div>
+          <div>
+            <p className="kicker">Tres formas de entender la mesa</p>
+            <h2>Producto, fuego y hospitalidad.</h2>
+          </div>
+          <p>
+            La experiencia El Zaguán empieza antes del primer bocado: el aroma de
+            las brasas, el movimiento de la cocina y una casa colonial que invita a
+            quedarse un poco más.
+          </p>
+        </div>
+        <div className="essence-grid">
+          <article>
+            <span>01</span>
+            <h3>La parrilla a la vista</h3>
+            <p>El fuego forma parte del salón. Puedes ver cómo cada corte toma color, textura y carácter frente a las brasas.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Sabores de Nicaragua</h3>
+            <p>Plátano maduro, gallo pinto, yuca, cítricos y salsas de la casa acompañan una carta que mira con orgullo a su tierra.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>El gusto de recibir</h3>
+            <p>Una mesa para dos, un almuerzo en familia o una celebración: el servicio atento convierte cada visita en un momento especial.</p>
+          </article>
+        </div>
+        <div className="occasion-line">
+          <span>Almuerzos tranquilos</span><i />
+          <span>Cenas al fuego</span><i />
+          <span>Familias & amigos</span><i />
+          <span>Celebraciones privadas</span>
+        </div>
+      </section>
+
       <section className="menu-section" id="menu">
         <div className="menu-top">
-          <div className="section-label section-label-light"><span>02</span> De la parrilla</div>
+          <div className="section-label section-label-light"><span>03</span> De la parrilla</div>
           <div>
             <p className="kicker kicker-copper">Nuestra selección</p>
             <h2>Sabores con carácter.</h2>
@@ -157,14 +216,50 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="voices" aria-label="Lo que más valoran nuestros visitantes">
+        <div className="voices-intro">
+          <div className="section-label"><span>04</span> Voces de la mesa</div>
+          <p className="kicker">Lo que queda después de la visita</p>
+          <h2>Una experiencia que se recuerda.</h2>
+          <p>
+            Quienes nos visitan hablan de carnes cocinadas al punto, porciones
+            generosas, servicio cercano y un ambiente auténtico en pleno centro de
+            Granada.
+          </p>
+          <a className="line-link" href="https://www.tripadvisor.es/Restaurant_Review-g580113-d1148320-Reviews-Restaurante_El_Zaguan-Granada_Granada_Department.html" target="_blank" rel="noreferrer">
+            Leer opiniones <span>↗</span>
+          </a>
+        </div>
+        <div className="voices-grid">
+          <article>
+            <div className="voice-stars" aria-label="Cinco estrellas">★★★★★</div>
+            <blockquote>“La parrilla, el término de la carne y los acompañamientos convierten la cena en una experiencia completa.”</blockquote>
+            <span>La brasa como protagonista</span>
+          </article>
+          <article>
+            <div className="voice-stars" aria-label="Cinco estrellas">★★★★★</div>
+            <blockquote>“Un ambiente animado y auténtico, con un equipo atento que hace sentir bienvenido a cada visitante.”</blockquote>
+            <span>Hospitalidad nicaragüense</span>
+          </article>
+          <article>
+            <div className="voice-stars" aria-label="Cinco estrellas">★★★★★</div>
+            <blockquote>“La ubicación junto a la Catedral hace de El Zaguán una parada natural después de recorrer Granada.”</blockquote>
+            <span>En el corazón de la ciudad</span>
+          </article>
+        </div>
+      </section>
+
       <section className="visit" id="visitanos">
         <div className="visit-visual">
           <div className="visit-overlay" />
           <div className="location-pin"><span>Z</span></div>
-          <p>A pasos del Parque Central</p>
+          <div className="visit-caption">
+            <p>Frente a la Catedral · A pasos del Parque Central</p>
+            <a href="https://commons.wikimedia.org/wiki/File:Catedral_de_Granada,_Nicaragua.jpg" target="_blank" rel="noreferrer">Foto: Adalberto H. Vega · CC BY 2.0</a>
+          </div>
         </div>
         <div className="visit-content">
-          <div className="section-label"><span>03</span> Visítanos</div>
+          <div className="section-label"><span>05</span> Visítanos</div>
           <p className="kicker">Granada te trae. El Zaguán te recibe.</p>
           <h2>Tu mesa está cerca.</h2>
           <div className="details-list">
@@ -208,3 +303,4 @@ export default function Home() {
     </main>
   );
 }
+
