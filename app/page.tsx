@@ -49,6 +49,35 @@ const details = [
   ["Reservas", "+505 2552 2522 · +505 8886 6099"],
 ];
 
+const tripadvisorUrl =
+  "https://www.tripadvisor.es/Restaurant_Review-g580113-d1148320-Reviews-Restaurante_El_Zaguan-Granada_Granada_Department.html";
+
+const tripadvisorReviews = [
+  {
+    title: "Gran comida, sabores y servicio",
+    author: "katie",
+    location: "Somerset, Reino Unido",
+    date: "Marzo de 2026",
+    summary:
+      "Después de recorrer Granada, encontró en El Zaguán una parada fantástica: una parrillada servida humeante, carnes al punto, maíz ahumado, papas y plátanos, junto con un ambiente auténtico y un servicio excelente.",
+  },
+  {
+    title: "Las mejores costillas de la ciudad",
+    author: "Gordon B",
+    location: "Royal Tunbridge Wells, Reino Unido",
+    date: "Enero de 2026",
+    summary:
+      "Destacó las costillas, la gastronomía nicaragüense y el cuidado del lugar. También valoró la ubicación, el conocimiento del equipo y la atención de Jacob.",
+  },
+  {
+    title: "Filete increíble",
+    author: "dark reviews",
+    location: "La Plaine-Saint-Denis, Francia",
+    date: "Agosto de 2025",
+    summary:
+      "Consideró el filete al carbón uno de los mejores de su viaje por Nicaragua. Celebró sus acompañamientos tradicionales —chorizo, queso, plátano, arroz y frijoles— y el excelente servicio.",
+  },
+];
 const restaurantJsonLd = {
   "@context": "https://schema.org",
   "@type": "Restaurant",
@@ -298,39 +327,47 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="voices" aria-label="Lo que más valoran nuestros visitantes">
+      <section className="voices" aria-labelledby="opiniones-title">
         <div className="voices-intro">
-          <div className="section-label"><span>04</span> Voces de la mesa</div>
-          <p className="kicker">Lo que queda después de la visita</p>
-          <h2>Una experiencia que se recuerda.</h2>
+          <div className="section-label"><span>04</span> Opiniones Tripadvisor</div>
+          <p className="kicker">Viajeros que ya se sentaron a la mesa</p>
+          <h2 id="opiniones-title">Experiencias reales, contadas por quienes nos visitan.</h2>
           <p>
-            Quienes nos visitan hablan de carnes cocinadas al punto, porciones
-            generosas, servicio cercano y un ambiente auténtico en pleno centro de
-            Granada.
+            Seleccionamos opiniones recientes y detalladas que hablan de nuestros
+            platos, el servicio y la atmósfera de El Zaguán.
           </p>
-          <a className="line-link" href="https://www.tripadvisor.es/Restaurant_Review-g580113-d1148320-Reviews-Restaurante_El_Zaguan-Granada_Granada_Department.html" target="_blank" rel="noreferrer">
-            Leer opiniones <span>↗</span>
+          <div className="tripadvisor-score" aria-label="Valoración de 4.4 sobre 5 en Tripadvisor">
+            <strong>4.4</strong>
+            <span><b aria-hidden="true">★★★★★</b> en Tripadvisor</span>
+            <small>Más de 1,800 opiniones publicadas</small>
+          </div>
+          <a className="line-link" href={tripadvisorUrl} target="_blank" rel="noreferrer">
+            Ver todas las opiniones <span>↗</span>
           </a>
+          <small className="reviews-note">Textos resumidos fielmente para facilitar su lectura.</small>
         </div>
         <div className="voices-grid">
-          <article>
-            <div className="voice-stars" aria-label="Cinco estrellas">★★★★★</div>
-            <blockquote>“La parrilla, el término de la carne y los acompañamientos convierten la cena en una experiencia completa.”</blockquote>
-            <span>La brasa como protagonista</span>
-          </article>
-          <article>
-            <div className="voice-stars" aria-label="Cinco estrellas">★★★★★</div>
-            <blockquote>“Un ambiente animado y auténtico, con un equipo atento que hace sentir bienvenido a cada visitante.”</blockquote>
-            <span>Hospitalidad nicaragüense</span>
-          </article>
-          <article>
-            <div className="voice-stars" aria-label="Cinco estrellas">★★★★★</div>
-            <blockquote>“La ubicación junto a la Catedral hace de El Zaguán una parada natural después de recorrer Granada.”</blockquote>
-            <span>En el corazón de la ciudad</span>
-          </article>
+          {tripadvisorReviews.map((review) => (
+            <article className="review-card" key={review.author}>
+              <div className="review-topline">
+                <div className="voice-stars" aria-label="Cinco de cinco estrellas">★★★★★</div>
+                <time>{review.date}</time>
+              </div>
+              <h3>{review.title}</h3>
+              <p className="review-summary">{review.summary}</p>
+              <div className="review-footer">
+                <div className="review-author">
+                  <strong>{review.author}</strong>
+                  <span>{review.location}</span>
+                </div>
+                <a href={tripadvisorUrl} target="_blank" rel="noreferrer" aria-label={`Ver la opinión de ${review.author} en Tripadvisor`}>
+                  Ver en Tripadvisor <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
-
       <section className="visit" id="visitanos">
         <div className="visit-visual">
           <div className="visit-overlay" />
@@ -386,6 +423,3 @@ export default function Home() {
     </>
   );
 }
-
-
-
