@@ -17,7 +17,7 @@ $whatsappUrl = $siteConfig['whatsapp_order_url'] ?? 'https://api.whatsapp.com/se
 <main>
   <section class="page-hero">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="/">Home</a><span>/</span><span>Drinks &amp; Desserts</span>
+      <a href="https://elzaguangranada.com/">Home</a><span>/</span><span>Drinks &amp; Desserts</span>
     </nav>
     <p class="eyebrow">Sweet Traditions &amp; Refreshments</p>
     <h1>Drinks &amp; Desserts</h1>
@@ -36,7 +36,7 @@ $whatsappUrl = $siteConfig['whatsapp_order_url'] ?? 'https://api.whatsapp.com/se
       <article class="menu-item-row">
         <div>
           <div class="menu-item-title">
-            <h3><a href="/menu/<?= Html::e((string) $item['slug']) ?>"><?= Html::e((string) $item['name']) ?></a></h3>
+            <h3><a href="https://elzaguangranada.com/menu/<?= Html::e((string) $item['slug']) ?>"><?= Html::e((string) $item['name']) ?></a></h3>
           </div>
           <?php if ((string) $item['description'] !== ''): ?>
             <p><?= Html::e((string) $item['description']) ?></p>
@@ -56,7 +56,7 @@ $whatsappUrl = $siteConfig['whatsapp_order_url'] ?? 'https://api.whatsapp.com/se
       <article class="menu-item-row">
         <div>
           <div class="menu-item-title">
-            <h3><a href="/menu/<?= Html::e((string) $item['slug']) ?>"><?= Html::e((string) $item['name']) ?></a></h3>
+            <h3><a href="https://elzaguangranada.com/menu/<?= Html::e((string) $item['slug']) ?>"><?= Html::e((string) $item['name']) ?></a></h3>
           </div>
           <?php if ((string) $item['description'] !== ''): ?>
             <p><?= Html::e((string) $item['description']) ?></p>
@@ -71,7 +71,7 @@ $whatsappUrl = $siteConfig['whatsapp_order_url'] ?? 'https://api.whatsapp.com/se
     </p>
     <div class="hero-actions" style="margin-top: 24px;">
       <a class="button button-copper" href="<?= Html::safeHref($whatsappUrl) ?>" target="_blank" rel="noopener noreferrer">Order via WhatsApp ↗</a>
-      <a class="button button-outline" href="/menu">Full Menu →</a>
+      <a class="button button-outline" href="https://elzaguangranada.com/menu">Full Menu →</a>
     </div>
   </section>
 </main>

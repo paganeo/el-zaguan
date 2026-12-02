@@ -20,10 +20,10 @@ $pageTitle = $pageTitle ?? 'Restaurante El Zaguán | Grilled Meats & Nicaraguan 
 $pageDescription = $pageDescription ?? 'Family restaurant in Granada, Nicaragua specializing in grilled meats and Nicaraguan dishes on Av. la Sirena, east side of Granada Cathedral.';
 $bodyClass = $bodyClass ?? '';
 $currentPath = $currentPath ?? '/';
-$canonicalUrl = $canonicalUrl ?? ('https://elzaguangranada.com' . ($currentPath === '/' ? '/' : $currentPath));
+$canonicalUrl = $canonicalUrl ?? Html::url($currentPath === '/' ? '/' : $currentPath);
 $robotsMeta = $robotsMeta ?? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 $ogType = $ogType ?? 'website';
-$ogImage = $ogImage ?? 'https://elzaguangranada.com/og.png';
+$ogImage = $ogImage ?? Html::url('/og.png');
 $jsonLdSchemas = $jsonLdSchemas ?? [];
 ?>
 <!DOCTYPE html>
@@ -55,17 +55,17 @@ $jsonLdSchemas = $jsonLdSchemas ?? [];
   <meta name="twitter:description" content="<?= Html::e($pageDescription) ?>">
   <meta name="twitter:image" content="<?= Html::e($ogImage) ?>">
 
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="<?= Html::e(Html::url('/favicon.svg')) ?>" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="<?= Html::e(Html::asset('/assets/css/styles.css')) ?>">
   <?php foreach ($jsonLdSchemas as $schema): ?>
     <script type="application/ld+json"><?= json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
   <?php endforeach; ?>
 </head>
 <body class="<?= Html::e($bodyClass) ?>">
 <?= $content ?>
-<script src="/assets/js/app.js" defer></script>
+<script src="<?= Html::e(Html::asset('/assets/js/app.js')) ?>" defer></script>
 </body>
 </html>

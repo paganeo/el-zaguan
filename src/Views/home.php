@@ -45,7 +45,7 @@ $googleHighlights = ReviewsData::googleMapsHighlights();
         local flavors and warm hospitality since 2001.
       </p>
       <div class="hero-actions">
-        <a class="button button-light" href="/menu">Explore Our Menu <span aria-hidden="true">→</span></a>
+        <a class="button button-light" href="https://elzaguangranada.com/menu">Explore Our Menu <span aria-hidden="true">→</span></a>
         <a class="button button-outline-light" href="#reservations">Reserve a Table</a>
       </div>
       <div class="hero-meta-strip">
@@ -55,8 +55,8 @@ $googleHighlights = ReviewsData::googleMapsHighlights();
     </div>
     <div class="hero-photo-col">
       <picture>
-        <source srcset="/assets/media/authentic/el-zaguan-steak-dining-2026-07-12-1200w.webp" type="image/webp">
-        <img src="/assets/media/authentic/el-zaguan-steak-dining-2026-07-12-1200w.jpg"
+        <source srcset="https://elzaguangranada.com/assets/media/authentic/el-zaguan-steak-dining-2026-07-12-1200w.webp" type="image/webp">
+        <img src="https://elzaguangranada.com/assets/media/authentic/el-zaguan-steak-dining-2026-07-12-1200w.jpg"
              alt="Plated grilled steak medallion served at Restaurante El Zaguán in Granada, Nicaragua"
              width="1200" height="928">
       </picture>
@@ -82,7 +82,7 @@ $googleHighlights = ReviewsData::googleMapsHighlights();
           Whether you join us for an unhurried dinner in the historic center or order
           for takeaway and local delivery via WhatsApp, every dish reflects honest craftsmanship.
         </p>
-        <a class="line-link" href="/our-story">Read Our Story →</a>
+        <a class="line-link" href="https://elzaguangranada.com/our-story">Read Our Story →</a>
       </div>
     </div>
   </section>
@@ -104,15 +104,15 @@ $googleHighlights = ReviewsData::googleMapsHighlights();
       <figure class="food-feature-card">
         <div class="food-img-wrap">
           <picture>
-            <source srcset="/assets/media/authentic/el-zaguan-steak-overhead-2026-07-12-1200w.webp" type="image/webp">
-            <img src="/assets/media/authentic/el-zaguan-steak-overhead-2026-07-12-1200w.jpg"
+            <source srcset="https://elzaguangranada.com/assets/media/authentic/el-zaguan-steak-overhead-2026-07-12-1200w.webp" type="image/webp">
+            <img src="https://elzaguangranada.com/assets/media/authentic/el-zaguan-steak-overhead-2026-07-12-1200w.jpg"
                  alt="Overhead close-up of a plated grilled steak medallion in rich brown reduction sauce at Restaurante El Zaguán"
                  loading="lazy" width="1200" height="933">
           </picture>
         </div>
         <figcaption class="food-caption">
           <span class="food-caption-cat">Steaks &amp; Grilled Meats</span>
-          <h3><a href="/menu/filete-don-bernando">House-Cut Grilled Steak →</a></h3>
+          <h3><a href="https://elzaguangranada.com/menu/filete-don-bernando">House-Cut Grilled Steak →</a></h3>
           <p>Plated steak medallion finished with a rich house reduction sauce, photographed directly at El Zaguán.</p>
         </figcaption>
       </figure>
@@ -126,7 +126,7 @@ $googleHighlights = ReviewsData::googleMapsHighlights();
           </div>
           <figcaption class="food-caption">
             <span class="food-caption-cat">Starters &amp; Nicaraguan Classics</span>
-            <h3><a href="/menu/vigoron-granadino">Traditional Starters →</a></h3>
+            <h3><a href="https://elzaguangranada.com/menu/vigoron-granadino">Traditional Starters →</a></h3>
             <p>Boiled yuca, crisp chicharrón, and cabbage slaw alongside house-made chorizo.</p>
           </figcaption>
         </figure>
@@ -139,7 +139,7 @@ $googleHighlights = ReviewsData::googleMapsHighlights();
           </div>
           <figcaption class="food-caption">
             <span class="food-caption-cat">From the Grill</span>
-            <h3><a href="/menu/parrillada">Shared Parrillada &amp; Cuts →</a></h3>
+            <h3><a href="https://elzaguangranada.com/menu/parrillada">Shared Parrillada &amp; Cuts →</a></h3>
             <p>Signature 8 oz cuts and mixed grill platters served hot from the kitchen.</p>
           </figcaption>
         </figure>
@@ -158,7 +158,7 @@ $googleHighlights = ReviewsData::googleMapsHighlights();
           and Nicaraguan cuisine. Over more than two decades beside the Cathedral, our
           commitment has remained straightforward: welcoming service and dependable flavor.
         </p>
-        <a class="button button-light" href="/our-story">Explore Our Heritage →</a>
+        <a class="button button-light" href="https://elzaguangranada.com/our-story">Explore Our Heritage →</a>
       </div>
 
       <div class="story-milestones">
@@ -183,7 +183,7 @@ $googleHighlights = ReviewsData::googleMapsHighlights();
         <h2 style="margin-top: 18px;">Precision, heat, and Nicaraguan character.</h2>
       </div>
       <div>
-        <a class="button button-copper" href="/steaks-and-grill">Read About Our Grill →</a>
+        <a class="button button-copper" href="https://elzaguangranada.com/steaks-and-grill">Read About Our Grill →</a>
       </div>
     </div>
 
@@ -223,13 +223,13 @@ $googleHighlights = ReviewsData::googleMapsHighlights();
         <article class="menu-preview-row">
           <span class="menu-preview-cat"><?= Html::e((string) $item['category_name']) ?></span>
           <div>
-            <h3><a href="/menu/<?= Html::e((string) $item['slug']) ?>"><?= Html::e((string) $item['name']) ?></a></h3>
+            <h3><a href="https://elzaguangranada.com/menu/<?= Html::e((string) $item['slug']) ?>"><?= Html::e((string) $item['name']) ?></a></h3>
             <?php if ((string) $item['description'] !== ''): ?>
               <p><?= Html::e((string) $item['description']) ?></p>
             <?php endif; ?>
           </div>
           <span class="menu-preview-price">
-            <a href="/menu/<?= Html::e((string) $item['slug']) ?>">
+            <a href="https://elzaguangranada.com/menu/<?= Html::e((string) $item['slug']) ?>">
               <?= (string) $item['price_usd'] !== '' ? 'US$ ' . Html::e((string) $item['price_usd']) : 'View →' ?>
             </a>
           </span>
@@ -238,9 +238,9 @@ $googleHighlights = ReviewsData::googleMapsHighlights();
     </div>
 
     <div class="hero-actions">
-      <a class="button button-dark" href="/menu">View Complete Menu →</a>
+      <a class="button button-dark" href="https://elzaguangranada.com/menu">View Complete Menu →</a>
       <a class="button button-copper" href="<?= Html::safeHref($whatsappUrl) ?>" target="_blank" rel="noopener noreferrer">Order via WhatsApp ↗</a>
-      <a class="line-link" href="/drinks-and-desserts">Drinks &amp; Desserts →</a>
+      <a class="line-link" href="https://elzaguangranada.com/drinks-and-desserts">Drinks &amp; Desserts →</a>
     </div>
   </section>
 
@@ -248,8 +248,8 @@ $googleHighlights = ReviewsData::googleMapsHighlights();
   <section class="granada-band" id="granada">
     <div class="granada-band-photo">
       <picture>
-        <source srcset="/assets/media/authentic/granada-cathedral-landmark-1200w.webp" type="image/webp">
-        <img src="/assets/media/authentic/granada-cathedral-landmark-1200w.jpg"
+        <source srcset="https://elzaguangranada.com/assets/media/authentic/granada-cathedral-landmark-1200w.webp" type="image/webp">
+        <img src="https://elzaguangranada.com/assets/media/authentic/granada-cathedral-landmark-1200w.jpg"
              alt="Granada Cathedral in the historic center of Granada, Nicaragua"
              loading="lazy" width="1200" height="800">
       </picture>
@@ -263,7 +263,7 @@ $googleHighlights = ReviewsData::googleMapsHighlights();
         for an authentic Nicaraguan meal.
       </p>
       <div>
-        <a class="button button-light" href="/granada">Explore Granada Guide →</a>
+        <a class="button button-light" href="https://elzaguangranada.com/granada">Explore Granada Guide →</a>
       </div>
     </div>
   </section>
@@ -278,7 +278,7 @@ $googleHighlights = ReviewsData::googleMapsHighlights();
       <div class="review-platforms">
         <a class="button button-dark" href="<?= Html::safeHref($tripadvisorUrl) ?>" target="_blank" rel="noopener noreferrer">Tripadvisor ↗</a>
         <a class="button button-outline" href="<?= Html::safeHref($mapsUrl) ?>" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
-        <a class="line-link" href="/guest-reviews">All Guest Reviews →</a>
+        <a class="line-link" href="https://elzaguangranada.com/guest-reviews">All Guest Reviews →</a>
       </div>
     </div>
 
@@ -315,7 +315,7 @@ $googleHighlights = ReviewsData::googleMapsHighlights();
         Hosting a family celebration, business lunch, or group evening in Granada?
         Submit an inquiry to coordinate seating directly with our team.
       </p>
-      <a class="button button-dark" href="/private-events">Inquire About Private Events →</a>
+      <a class="button button-dark" href="https://elzaguangranada.com/private-events">Inquire About Private Events →</a>
     </div>
 
     <div class="split-panel split-panel--ivory">
@@ -325,7 +325,7 @@ $googleHighlights = ReviewsData::googleMapsHighlights();
         Coordinate custom grilled platters, Nicaraguan starters, and desserts for
         off-site events and celebrations in Granada.
       </p>
-      <a class="button button-dark" href="/catering">Explore Catering →</a>
+      <a class="button button-dark" href="https://elzaguangranada.com/catering">Explore Catering →</a>
     </div>
   </section>
 
@@ -360,7 +360,7 @@ $googleHighlights = ReviewsData::googleMapsHighlights();
         <div class="hero-actions">
           <a class="button button-outline" href="<?= Html::safeHref($mapsUrl) ?>" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
           <a class="button button-outline" href="<?= Html::safeHref($tripadvisorUrl) ?>" target="_blank" rel="noopener noreferrer">Tripadvisor ↗</a>
-          <a class="line-link" href="/contact">Full Location &amp; Contact Page →</a>
+          <a class="line-link" href="https://elzaguangranada.com/contact">Full Location &amp; Contact Page →</a>
         </div>
       </div>
 
@@ -376,7 +376,7 @@ $googleHighlights = ReviewsData::googleMapsHighlights();
           <div class="alert alert-error" role="alert"><?= Html::e($rateLimitError) ?></div>
         <?php endif; ?>
 
-        <form method="post" action="/reservations#reservations" class="res-form" novalidate>
+        <form method="post" action="https://elzaguangranada.com/reservations#reservations" class="res-form" novalidate>
           <input type="hidden" name="csrf_token" value="<?= Html::e($csrfToken) ?>">
           <input type="hidden" name="form_rendered_at" value="<?= (int) $formRenderedAt ?>">
 

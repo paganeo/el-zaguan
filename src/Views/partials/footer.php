@@ -18,7 +18,7 @@ $phone2 = $siteConfig['phone_secondary'] ?? '+505 8886-6099';
 <footer class="site-footer">
   <div class="footer-grid">
     <div class="footer-brand-col">
-      <a class="brand footer-brand" href="/">
+      <a class="brand footer-brand" href="https://elzaguangranada.com/">
         <span class="brand-mark">Z</span>
         <span class="brand-name">El Zaguán</span>
         <span class="brand-place">Granada · Nicaragua</span>
@@ -36,9 +36,9 @@ $phone2 = $siteConfig['phone_secondary'] ?? '+505 8886-6099';
     <div class="footer-col">
       <h3>Culinary</h3>
       <ul>
-        <li><a href="/menu">Our Menu</a></li>
-        <li><a href="/steaks-and-grill">Steaks &amp; The Grill</a></li>
-        <li><a href="/drinks-and-desserts">Drinks &amp; Desserts</a></li>
+        <li><a href="https://elzaguangranada.com/menu">Our Menu</a></li>
+        <li><a href="https://elzaguangranada.com/steaks-and-grill">Steaks &amp; The Grill</a></li>
+        <li><a href="https://elzaguangranada.com/drinks-and-desserts">Drinks &amp; Desserts</a></li>
         <li><a href="<?= Html::safeHref($whatsappUrl) ?>" target="_blank" rel="noopener noreferrer">Order via WhatsApp ↗</a></li>
       </ul>
     </div>
@@ -46,20 +46,20 @@ $phone2 = $siteConfig['phone_secondary'] ?? '+505 8886-6099';
     <div class="footer-col">
       <h3>The House</h3>
       <ul>
-        <li><a href="/our-story">Our Story</a></li>
-        <li><a href="/granada">Granada, Nicaragua</a></li>
-        <li><a href="/guest-reviews">Guest Reviews</a></li>
-        <li><a href="/journal">Editorial Journal</a></li>
+        <li><a href="https://elzaguangranada.com/our-story">Our Story</a></li>
+        <li><a href="https://elzaguangranada.com/granada">Granada, Nicaragua</a></li>
+        <li><a href="https://elzaguangranada.com/guest-reviews">Guest Reviews</a></li>
+        <li><a href="https://elzaguangranada.com/journal">Editorial Journal</a></li>
       </ul>
     </div>
 
     <div class="footer-col">
       <h3>Hospitality</h3>
       <ul>
-        <li><a href="/#reservations">Request a Table</a></li>
-        <li><a href="/private-events">Private Dining &amp; Events</a></li>
-        <li><a href="/catering">Catering</a></li>
-        <li><a href="/contact">Location &amp; Contact</a></li>
+        <li><a href="https://elzaguangranada.com/#reservations">Request a Table</a></li>
+        <li><a href="https://elzaguangranada.com/private-events">Private Dining &amp; Events</a></li>
+        <li><a href="https://elzaguangranada.com/catering">Catering</a></li>
+        <li><a href="https://elzaguangranada.com/contact">Location &amp; Contact</a></li>
       </ul>
     </div>
   </div>
@@ -70,7 +70,7 @@ $phone2 = $siteConfig['phone_secondary'] ?? '+505 8886-6099';
       <a href="<?= Html::safeHref($mapsUrl) ?>" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
       <a href="<?= Html::safeHref($instagramUrl) ?>" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
       <a href="<?= Html::safeHref($facebookUrl) ?>" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
-      <a href="/staff/login">Staff Portal</a>
+      <a href="https://elzaguangranada.com/staff/login">Staff Portal</a>
     </div>
     <p>© <?= date('Y') ?> Restaurante El Zaguán · Granada, Nicaragua</p>
   </div>

@@ -18,7 +18,7 @@ $deliveryInfo = $siteConfig['delivery_info'] ?? 'Dine-in, takeaway, and local de
 <main>
   <section class="page-hero">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="/">Home</a><span>/</span><span>Our Menu</span>
+      <a href="https://elzaguangranada.com/">Home</a><span>/</span><span>Our Menu</span>
     </nav>
     <p class="eyebrow">Verified Menu · Updated <?= Html::e(Menu::VERIFIED_DATE) ?></p>
     <h1>Our Menu</h1>
@@ -57,7 +57,7 @@ $deliveryInfo = $siteConfig['delivery_info'] ?? 'Dine-in, takeaway, and local de
             <article class="menu-item-row">
               <div>
                 <div class="menu-item-title">
-                  <h3><a href="/menu/<?= Html::e((string) $item['slug']) ?>"><?= Html::e((string) $item['name']) ?></a></h3>
+                  <h3><a href="https://elzaguangranada.com/menu/<?= Html::e((string) $item['slug']) ?>"><?= Html::e((string) $item['name']) ?></a></h3>
                   <?php if ((int) $item['is_featured'] === 1): ?>
                     <span class="tag-featured">House Specialty</span>
                   <?php endif; ?>
@@ -69,7 +69,7 @@ $deliveryInfo = $siteConfig['delivery_info'] ?? 'Dine-in, takeaway, and local de
                   <p><?= Html::e((string) $item['description']) ?></p>
                 <?php endif; ?>
                 <p style="margin-top: 8px;">
-                  <a class="line-link" href="/menu/<?= Html::e((string) $item['slug']) ?>">View Description &amp; Preparation →</a>
+                  <a class="line-link" href="https://elzaguangranada.com/menu/<?= Html::e((string) $item['slug']) ?>">View Description &amp; Preparation →</a>
                 </p>
               </div>
               <span class="menu-item-price">
@@ -83,7 +83,7 @@ $deliveryInfo = $siteConfig['delivery_info'] ?? 'Dine-in, takeaway, and local de
 
     <div class="hero-actions" style="margin-top: 48px;">
       <a class="button button-copper" href="<?= Html::safeHref($whatsappUrl) ?>" target="_blank" rel="noopener noreferrer">Order via WhatsApp ↗</a>
-      <a class="button button-dark" href="/#reservations">Reserve a Table →</a>
+      <a class="button button-dark" href="https://elzaguangranada.com/#reservations">Reserve a Table →</a>
     </div>
   </section>
 </main>

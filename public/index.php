@@ -53,16 +53,18 @@ Schema::migrate($pdo);
 $siteConfig = SiteConfig::all($pdo);
 
 $method = strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET');
+if ($method === 'HEAD') {
+    $method = 'GET';
+}
 $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
 if ($path !== '/') {
     $path = rtrim($path, '/');
 }
 
 $configuredUrl = rtrim(Env::get('APP_URL', ''), '/');
-$hostHeader = $_SERVER['HTTP_HOST'] ?? 'elzaguangranada.com';
 $baseUrl = ($configuredUrl !== '' && !str_contains($configuredUrl, 'example.com'))
     ? $configuredUrl
-    : (($isHttps ? 'https://' : 'http://') . $hostHeader);
+    : 'https://elzaguangranada.com';
 
 // SEO: robots.txt
 if ($path === '/robots.txt' && $method === 'GET') {

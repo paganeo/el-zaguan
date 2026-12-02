@@ -16,7 +16,7 @@ $whatsappUrl = $siteConfig['whatsapp_order_url'] ?? 'https://api.whatsapp.com/se
 <main>
   <section class="page-hero">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="/">Home</a><span>/</span><span>Steaks &amp; The Grill</span>
+      <a href="https://elzaguangranada.com/">Home</a><span>/</span><span>Steaks &amp; The Grill</span>
     </nav>
     <p class="eyebrow">Culinary Specialization</p>
     <h1>Steaks &amp; The Art of the Grill</h1>
@@ -31,14 +31,14 @@ $whatsappUrl = $siteConfig['whatsapp_order_url'] ?? 'https://api.whatsapp.com/se
       <figure class="food-feature-card">
         <div class="food-img-wrap">
           <picture>
-            <source srcset="/assets/media/authentic/el-zaguan-steak-overhead-2026-07-12-1200w.webp" type="image/webp">
-            <img src="/assets/media/authentic/el-zaguan-steak-overhead-2026-07-12-1200w.jpg"
+            <source srcset="https://elzaguangranada.com/assets/media/authentic/el-zaguan-steak-overhead-2026-07-12-1200w.webp" type="image/webp">
+            <img src="https://elzaguangranada.com/assets/media/authentic/el-zaguan-steak-overhead-2026-07-12-1200w.jpg"
                  alt="Plated grilled steak medallion served at Restaurante El Zaguán" width="1200" height="933">
           </picture>
         </div>
         <figcaption class="food-caption">
           <span class="food-caption-cat">Signature Steakhouse</span>
-          <h3><a href="/menu/filete-don-bernando">Prepared to Order →</a></h3>
+          <h3><a href="https://elzaguangranada.com/menu/filete-don-bernando">Prepared to Order →</a></h3>
           <p>Authentic plated steak dish served with house reduction sauce at Restaurante El Zaguán.</p>
         </figcaption>
       </figure>
@@ -56,7 +56,7 @@ $whatsappUrl = $siteConfig['whatsapp_order_url'] ?? 'https://api.whatsapp.com/se
           Nicaraguan sides for a balanced dining experience in Granada.
         </p>
         <div class="hero-actions" style="margin-top: 12px;">
-          <a class="button button-dark" href="/#reservations">Reserve a Table →</a>
+          <a class="button button-dark" href="https://elzaguangranada.com/#reservations">Reserve a Table →</a>
           <a class="button button-copper" href="<?= Html::safeHref($whatsappUrl) ?>" target="_blank" rel="noopener noreferrer">Order via WhatsApp ↗</a>
         </div>
       </div>
@@ -72,7 +72,7 @@ $whatsappUrl = $siteConfig['whatsapp_order_url'] ?? 'https://api.whatsapp.com/se
       <article class="menu-item-row">
         <div>
           <div class="menu-item-title">
-            <h3><a href="/menu/<?= Html::e((string) $item['slug']) ?>"><?= Html::e((string) $item['name']) ?></a></h3>
+            <h3><a href="https://elzaguangranada.com/menu/<?= Html::e((string) $item['slug']) ?>"><?= Html::e((string) $item['name']) ?></a></h3>
             <?php if ((int) $item['is_featured'] === 1): ?>
               <span class="tag-featured">House Specialty</span>
             <?php endif; ?>

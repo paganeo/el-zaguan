@@ -15,7 +15,7 @@ $mapsUrl = $siteConfig['google_maps_url'] ?? 'https://www.google.com/maps/search
 <main>
   <section class="page-hero">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="/">Home</a><span>/</span><span>Granada, Nicaragua</span>
+      <a href="https://elzaguangranada.com/">Home</a><span>/</span><span>Granada, Nicaragua</span>
     </nav>
     <p class="eyebrow">Historic Center Â· Destination Guide</p>
     <h1>Dining in Granada, Nicaragua</h1>
@@ -28,8 +28,8 @@ $mapsUrl = $siteConfig['google_maps_url'] ?? 'https://www.google.com/maps/search
   <section class="granada-band">
     <div class="granada-band-photo">
       <picture>
-        <source srcset="/assets/media/authentic/granada-cathedral-landmark-1200w.webp" type="image/webp">
-        <img src="/assets/media/authentic/granada-cathedral-landmark-1200w.jpg"
+        <source srcset="https://elzaguangranada.com/assets/media/authentic/granada-cathedral-landmark-1200w.webp" type="image/webp">
+        <img src="https://elzaguangranada.com/assets/media/authentic/granada-cathedral-landmark-1200w.jpg"
              alt="Granada Cathedral near Restaurante El ZaguÃ¡n in Granada, Nicaragua" width="1200" height="800">
       </picture>
     </div>
@@ -43,7 +43,7 @@ $mapsUrl = $siteConfig['google_maps_url'] ?? 'https://www.google.com/maps/search
       </p>
       <div class="hero-actions">
         <a class="button button-light" href="<?= Html::safeHref($mapsUrl) ?>" target="_blank" rel="noopener noreferrer">Open in Google Maps â†—</a>
-        <a class="button button-outline-light" href="/journal/dining-guide-granada-nicaragua">Read Traveler Dining Guide â†’</a>
+        <a class="button button-outline-light" href="https://elzaguangranada.com/journal/dining-guide-granada-nicaragua">Read Traveler Dining Guide â†’</a>
       </div>
     </div>
   </section>

@@ -33,7 +33,7 @@ $facebookUrl = $siteConfig['facebook_url'] ?? 'https://www.facebook.com/ElZaguan
 <main>
   <section class="page-hero">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="/">Home</a><span>/</span><span>Location &amp; Contact</span>
+      <a href="https://elzaguangranada.com/">Home</a><span>/</span><span>Location &amp; Contact</span>
     </nav>
     <p class="eyebrow">Av. la Sirena · Granada, Nicaragua</p>
     <h1>Location &amp; Contact</h1>

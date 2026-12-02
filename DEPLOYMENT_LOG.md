@@ -53,3 +53,14 @@
 ### Verification & Deployment
 - Validated XML structure (`URL_COUNT=55`), `robots.txt`, canonical links, JSON-LD output, and `noindex` on `/staff/login`.
 - Committed locally and uploaded updated files to CloudPanel via SFTP.
+
+## 2026-12-02 (Update 5) — Full `https://elzaguangranada.com` URLs, CSS Cache-Busting & `HEAD` Support
+
+### Changes Included
+- Added `Html::url()` and `Html::asset()` (with `filemtime` `?v=...` cache-busting) in `src/Support/Html.php` to bypass CloudPanel Nginx's long-lived static CSS/JS cache (`max-age=315360000`).
+- Converted all asset paths, internal navigation links, form actions, and media URLs across `src/Views/` to full `https://elzaguangranada.com/...` URLs.
+- Added `HEAD` method handling in `public/index.php` so `HEAD` requests return `HTTP 200` instead of `404`.
+
+### Verification & Deployment
+- Verified live on `https://elzaguangranada.com/`: `HEAD /` (`200 OK`), `GET /` (`200`), `/menu` (`200`), `/sitemap.xml` (`200`), `/robots.txt` (`200`), and `https://elzaguangranada.com/assets/css/styles.css?v=1796229131` (`200`).
+- Committed locally and uploaded via SFTP.

@@ -15,7 +15,7 @@ require dirname(__DIR__) . '/partials/header.php';
 <main>
   <section class="page-hero">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="/">Home</a><span>/</span><span>Our Story</span>
+      <a href="https://elzaguangranada.com/">Home</a><span>/</span><span>Our Story</span>
     </nav>
     <p class="eyebrow">Family Hospitality Â· Since 2001</p>
     <h1>Our Story</h1>
@@ -56,7 +56,7 @@ require dirname(__DIR__) . '/partials/header.php';
           Our historical timeline is maintained directly by restaurant management to
           preserve verified milestones from 2001 to today.
         </p>
-        <a class="button button-light" href="/#reservations">Reserve a Table â†’</a>
+        <a class="button button-light" href="https://elzaguangranada.com/#reservations">Reserve a Table â†’</a>
       </div>
 
       <div class="story-milestones">

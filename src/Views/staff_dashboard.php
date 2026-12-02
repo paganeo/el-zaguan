@@ -20,14 +20,14 @@ use App\Support\Html;
 ?>
 <main class="staff-shell">
   <header class="staff-topbar">
-    <a class="brand" href="/">
+    <a class="brand" href="https://elzaguangranada.com/">
       <span class="brand-mark">Z</span>
       <span class="brand-name">El Zaguán</span>
       <span class="brand-place">Staff Portal</span>
     </a>
     <div class="staff-user-actions">
       <span class="staff-greeting">Signed in as <strong><?= Html::e($staffName) ?></strong></span>
-      <form method="post" action="/staff/logout">
+      <form method="post" action="https://elzaguangranada.com/staff/logout">
         <input type="hidden" name="csrf_token" value="<?= Html::e($csrfToken) ?>">
         <button type="submit" class="button button-dark button-sm">Sign Out</button>
       </form>
@@ -46,9 +46,9 @@ use App\Support\Html;
         <h1 id="res-heading">Guest Table Requests</h1>
       </div>
       <div class="staff-filters" aria-label="Filter reservations by status">
-        <a class="filter-pill<?= $statusFilter === null ? ' is-active' : '' ?>" href="/staff">All</a>
+        <a class="filter-pill<?= $statusFilter === null ? ' is-active' : '' ?>" href="https://elzaguangranada.com/staff">All</a>
         <?php foreach (Reservation::VALID_STATUSES as $st): ?>
-          <a class="filter-pill<?= $statusFilter === $st ? ' is-active' : '' ?>" href="/staff?status=<?= Html::e($st) ?>">
+          <a class="filter-pill<?= $statusFilter === $st ? ' is-active' : '' ?>" href="https://elzaguangranada.com/staff?status=<?= Html::e($st) ?>">
             <?= Html::e(ucfirst($st)) ?>
           </a>
         <?php endforeach; ?>
@@ -81,7 +81,7 @@ use App\Support\Html;
                 <td><?= (int) $res['party_size'] ?></td>
                 <td><?= $res['notes'] !== null ? Html::e((string) $res['notes']) : '—' ?></td>
                 <td>
-                  <form method="post" action="/staff/reservations/status" class="status-form">
+                  <form method="post" action="https://elzaguangranada.com/staff/reservations/status" class="status-form">
                     <input type="hidden" name="csrf_token" value="<?= Html::e($csrfToken) ?>">
                     <input type="hidden" name="reservation_id" value="<?= (int) $res['id'] ?>">
                     <input type="hidden" name="return_filter" value="<?= Html::e((string) ($statusFilter ?? '')) ?>">
@@ -132,7 +132,7 @@ use App\Support\Html;
                 <td><?= $inq['event_date'] ? Html::e((string) $inq['event_date']) : '—' ?> / <?= $inq['guest_count'] ? (int) $inq['guest_count'] . ' guests' : '—' ?></td>
                 <td><?= Html::e((string) $inq['message']) ?></td>
                 <td>
-                  <form method="post" action="/staff/inquiries/status" class="status-form">
+                  <form method="post" action="https://elzaguangranada.com/staff/inquiries/status" class="status-form">
                     <input type="hidden" name="csrf_token" value="<?= Html::e($csrfToken) ?>">
                     <input type="hidden" name="inquiry_id" value="<?= (int) $inq['id'] ?>">
                     <select name="status">
@@ -175,7 +175,7 @@ use App\Support\Html;
                 <td><?= Html::e((string) $cat['name']) ?></td>
                 <td><strong><?= Html::e((string) $item['name']) ?></strong></td>
                 <td>
-                  <form method="post" action="/staff/menu/update" class="status-form">
+                  <form method="post" action="https://elzaguangranada.com/staff/menu/update" class="status-form">
                     <input type="hidden" name="csrf_token" value="<?= Html::e($csrfToken) ?>">
                     <input type="hidden" name="item_id" value="<?= (int) $item['id'] ?>">
                     <input type="text" name="price_usd" value="<?= Html::e((string) $item['price_usd']) ?>" placeholder="15.00" style="width:84px;">
@@ -215,7 +215,7 @@ use App\Support\Html;
             <tr>
               <td><?= Html::e((string) $ev['year_label']) ?></td>
               <td>
-                <form method="post" action="/staff/timeline/save" class="status-form">
+                <form method="post" action="https://elzaguangranada.com/staff/timeline/save" class="status-form">
                   <input type="hidden" name="csrf_token" value="<?= Html::e($csrfToken) ?>">
                   <input type="hidden" name="event_id" value="<?= (int) $ev['id'] ?>">
                   <input type="hidden" name="sort_order" value="<?= (int) $ev['sort_order'] ?>">

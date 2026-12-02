@@ -13,12 +13,12 @@ use App\Support\Html;
 ?>
 <main class="staff-shell">
   <header class="staff-topbar">
-    <a class="brand" href="/">
+    <a class="brand" href="https://elzaguangranada.com/">
       <span class="brand-mark">Z</span>
       <span class="brand-name">El Zaguán</span>
       <span class="brand-place">Staff Portal</span>
     </a>
-    <a class="line-link" href="/">← Back to Public Site</a>
+    <a class="line-link" href="https://elzaguangranada.com/">← Back to Public Site</a>
   </header>
 
   <section class="staff-card staff-login-card" aria-labelledby="staff-login-title">
@@ -34,7 +34,7 @@ use App\Support\Html;
       <div class="alert alert-error" role="alert"><?= Html::e($error) ?></div>
     <?php endif; ?>
 
-    <form method="post" action="/staff/login" class="res-form">
+    <form method="post" action="https://elzaguangranada.com/staff/login" class="res-form">
       <input type="hidden" name="csrf_token" value="<?= Html::e($csrfToken) ?>">
 
       <div class="form-row">

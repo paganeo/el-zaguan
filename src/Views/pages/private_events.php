@@ -22,7 +22,7 @@ $phone2 = $siteConfig['phone_secondary'] ?? '+505 8886-6099';
 <main>
   <section class="page-hero">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="/">Home</a><span>/</span><span>Private Dining &amp; Events</span>
+      <a href="https://elzaguangranada.com/">Home</a><span>/</span><span>Private Dining &amp; Events</span>
     </nav>
     <p class="eyebrow">Gatherings &amp; Celebrations</p>
     <h1>Private Dining &amp; Events</h1>

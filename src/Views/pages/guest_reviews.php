@@ -20,7 +20,7 @@ $googleHighlights = ReviewsData::googleMapsHighlights();
 <main>
   <section class="page-hero">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="/">Home</a><span>/</span><span>Guest Reviews</span>
+      <a href="https://elzaguangranada.com/">Home</a><span>/</span><span>Guest Reviews</span>
     </nav>
     <p class="eyebrow">Tripadvisor &amp; Google Maps</p>
     <h1>Guest Reviews</h1>
