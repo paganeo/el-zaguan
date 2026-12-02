@@ -33,3 +33,4 @@ Used strictly as neutral/atmospheric background textures behind text overlays—
 | --- | --- | --- |
 | `public/assets/media/generated/hero-embers-bg.jpg` | Hero background texture | Generated glowing hardwood embers beneath grill grates. |
 | `public/assets/media/generated/closing-hearth-bg.jpg` | Closing CTA background texture | Generated dark volcanic stone & warm hearth candlelight. |
+| `public/assets/media/generated/hero-grill-cooking.{jpg,webp}` | Homepage Hero illustrative grill visual | Generated steaks and chorizo searing over glowing charcoal embers. |

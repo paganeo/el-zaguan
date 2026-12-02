@@ -55,12 +55,12 @@ $googleReviews = ReviewsData::googleMapsReviews();
     </div>
     <div class="hero-photo-col">
       <picture>
-        <source srcset="https://elzaguangranada.com/assets/media/authentic/ta-interior-grill-room-1200w.webp" type="image/webp">
-        <img src="https://elzaguangranada.com/assets/media/authentic/ta-interior-grill-room-1200w.jpg"
-             alt="Open-air colonial dining room and brick parrilla grill at Restaurante El Zaguán in Granada, Nicaragua"
-             width="1200" height="900">
+        <source srcset="<?= Html::e(Html::asset('/assets/media/generated/hero-grill-cooking.webp')) ?>" type="image/webp">
+        <img src="<?= Html::e(Html::asset('/assets/media/generated/hero-grill-cooking.jpg')) ?>"
+             alt="Thick-cut beef steaks and Nicaraguan chorizo searing over glowing charcoal embers on the parrilla grill"
+             width="1200" height="675">
       </picture>
-      <div class="hero-photo-caption">Restaurante El Zaguán · Colonial Dining Room &amp; Grill</div>
+      <div class="hero-photo-caption">Over the Coals · Parrilla &amp; Tradition</div>
     </div>
   </section>
 

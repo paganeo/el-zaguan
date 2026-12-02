@@ -106,6 +106,15 @@
 ### Verification & Deployment
 - Committed locally and uploaded `public/favicon.svg`, `src/Views/layout.php`, and `DEPLOYMENT_LOG.md` via SFTP.
 
+## 2026-12-02 (Update 11) — New Hero Grill-Cooking Photography
+
+### Changes Included
+- Generated and optimized `public/assets/media/generated/hero-grill-cooking.{jpg,webp}` showing steaks and chorizo searing over glowing charcoal embers.
+- Updated `src/Views/home.php` hero image to use the new grill-cooking visual and documented it in `MEDIA_MANIFEST.md`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
 ## 2026-12-02 (Update 8) — In-Page Reservation Modal, Spanish WhatsApp Order Text & Page Conventions
 
 ### Changes Included
@@ -133,3 +142,12 @@
 
 ### Verification & Deployment
 - Committed locally and uploaded `public/favicon.svg`, `src/Views/layout.php`, and `DEPLOYMENT_LOG.md` via SFTP.
+
+## 2026-12-02 (Update 11) — New Hero Grill-Cooking Photography
+
+### Changes Included
+- Generated and optimized `public/assets/media/generated/hero-grill-cooking.{jpg,webp}` showing steaks and chorizo searing over glowing charcoal embers.
+- Updated `src/Views/home.php` hero image to use the new grill-cooking visual and documented it in `MEDIA_MANIFEST.md`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
