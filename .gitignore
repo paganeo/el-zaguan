@@ -45,3 +45,13 @@ next-env.d.ts
 dev-server.log
 dev-server.err.log
 
+# SFTP credentials
+.vscode/sftp.json
+
+# PHP application runtime data & secrets
+.env
+/storage/database/*.sqlite
+/storage/database/*.sqlite-wal
+/storage/database/*.sqlite-shm
+/storage/logs/
+

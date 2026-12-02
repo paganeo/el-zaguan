@@ -1,0 +1,101 @@
+﻿<?php
+
+declare(strict_types=1);
+
+use App\Support\Html;
+
+/**
+ * @var string $csrfToken
+ * @var int $formRenderedAt
+ * @var array<string, string> $inquiryErrors
+ * @var array<string, string> $inquiryOld
+ * @var bool $inquirySubmitted
+ * @var string|null $inquiryRateError
+ * @var array<string, string> $siteConfig
+ */
+$currentPath = '/contact';
+$isHeroPage = false;
+require dirname(__DIR__) . '/partials/header.php';
+
+$address = $siteConfig['address'] ?? 'Av. la Sirena, Granada, Nicaragua (east side of Granada Cathedral)';
+$phone1 = $siteConfig['phone_primary'] ?? '+505 2552-2522';
+$phone2 = $siteConfig['phone_secondary'] ?? '+505 8886-6099';
+$whatsapp = $siteConfig['whatsapp_orders'] ?? '+505 8463-6975';
+$hours = $siteConfig['opening_hours'] ?? 'Hours are confirmed directly by phone or on our official OlaClick Info page.';
+$mapsUrl = $siteConfig['google_maps_url'] ?? 'https://www.google.com/maps/search/?api=1&query=11.93132936%2C-85.953472';
+$wazeUrl = $siteConfig['waze_url'] ?? 'https://waze.com/ul?ll=11.93132936,-85.953472&navigate=yes';
+$olaInfoUrl = $siteConfig['olaclick_info_url'] ?? 'https://elzaguan.ola.click/info';
+$instagramUrl = $siteConfig['instagram_url'] ?? 'https://www.instagram.com/elzaguan_granada/';
+$facebookUrl = $siteConfig['facebook_url'] ?? 'https://www.facebook.com/ElZaguanNic';
+?>
+<main>
+  <section class="page-hero">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a><span>/</span><span>Location &amp; Contact</span>
+    </nav>
+    <p class="eyebrow">Av. la Sirena Â· Granada, Nicaragua</p>
+    <h1>Location &amp; Contact</h1>
+    <p class="page-hero-lead">
+      Find us on the east side of Granada Cathedral. Call directly for reservations,
+      message us below, or open turn-by-turn directions.
+    </p>
+  </section>
+
+  <section class="editorial-section">
+    <div class="reservations-grid">
+      <div>
+        <div class="details-list" style="border-top: 1px solid var(--line);">
+          <div class="detail-row" style="display:grid; grid-template-columns: 120px 1fr; gap:20px; padding:18px 0; border-bottom:1px solid var(--line);">
+            <span style="font-size:10px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--copper);">Address</span>
+            <p style="margin:0; font-family:var(--font-display); font-size:19px;"><?= Html::e($address) ?></p>
+          </div>
+          <div class="detail-row" style="display:grid; grid-template-columns: 120px 1fr; gap:20px; padding:18px 0; border-bottom:1px solid var(--line);">
+            <span style="font-size:10px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--copper);">Phones</span>
+            <p style="margin:0; font-family:var(--font-display); font-size:19px;">
+              <a class="inline-link" href="tel:<?= Html::e(preg_replace('/[^\d+]/', '', $phone1)) ?>"><?= Html::e($phone1) ?></a> Â·
+              <a class="inline-link" href="tel:<?= Html::e(preg_replace('/[^\d+]/', '', $phone2)) ?>"><?= Html::e($phone2) ?></a>
+            </p>
+          </div>
+          <div class="detail-row" style="display:grid; grid-template-columns: 120px 1fr; gap:20px; padding:18px 0; border-bottom:1px solid var(--line);">
+            <span style="font-size:10px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--copper);">WhatsApp</span>
+            <p style="margin:0; font-family:var(--font-display); font-size:19px;">
+              <a class="inline-link" href="https://api.whatsapp.com/send?phone=<?= Html::e(preg_replace('/\D/', '', $whatsapp)) ?>" target="_blank" rel="noopener noreferrer">
+                <?= Html::e($whatsapp) ?> (OlaClick Orders) â†—
+              </a>
+            </p>
+          </div>
+          <div class="detail-row" style="display:grid; grid-template-columns: 120px 1fr; gap:20px; padding:18px 0; border-bottom:1px solid var(--line);">
+            <span style="font-size:10px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--copper);">Hours</span>
+            <p style="margin:0; font-family:var(--font-display); font-size:19px;">
+              <?= Html::e($hours) ?>
+              (<a class="inline-link" href="<?= Html::safeHref($olaInfoUrl) ?>" target="_blank" rel="noopener noreferrer">OlaClick Info â†—</a>)
+            </p>
+          </div>
+          <div class="detail-row" style="display:grid; grid-template-columns: 120px 1fr; gap:20px; padding:18px 0; border-bottom:1px solid var(--line);">
+            <span style="font-size:10px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--copper);">Social</span>
+            <p style="margin:0; font-family:var(--font-display); font-size:19px;">
+              <a class="inline-link" href="<?= Html::safeHref($instagramUrl) ?>" target="_blank" rel="noopener noreferrer">Instagram â†—</a> Â·
+              <a class="inline-link" href="<?= Html::safeHref($facebookUrl) ?>" target="_blank" rel="noopener noreferrer">Facebook â†—</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="hero-actions" style="margin-top: 28px;">
+          <a class="button button-dark" href="<?= Html::safeHref($mapsUrl) ?>" target="_blank" rel="noopener noreferrer">Google Maps â†—</a>
+          <a class="button button-outline" href="<?= Html::safeHref($wazeUrl) ?>" target="_blank" rel="noopener noreferrer">Waze Directions â†—</a>
+        </div>
+      </div>
+
+      <div>
+        <?php
+        $inquiryType = 'contact';
+        $formAction = '/contact';
+        $submitLabel = 'Send Message';
+        $showEventFields = false;
+        require __DIR__ . '/../partials/inquiry_form.php';
+        ?>
+      </div>
+    </div>
+  </section>
+</main>
+<?php require dirname(__DIR__) . '/partials/footer.php'; ?>

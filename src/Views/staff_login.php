@@ -1,0 +1,56 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Support\Html;
+
+/**
+ * @var string $csrfToken
+ * @var string|null $error
+ * @var string|null $notice
+ * @var string $usernameOld
+ */
+?>
+<main class="staff-shell">
+  <header class="staff-topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark">Z</span>
+      <span class="brand-name">El Zaguán</span>
+      <span class="brand-place">Staff Portal</span>
+    </a>
+    <a class="line-link" href="/">← Back to Public Site</a>
+  </header>
+
+  <section class="staff-card staff-login-card" aria-labelledby="staff-login-title">
+    <p class="kicker">Private Area</p>
+    <h1 id="staff-login-title">Staff Sign In</h1>
+    <p class="staff-sub">Authorized restaurant personnel only.</p>
+
+    <?php if (!empty($notice)): ?>
+      <div class="alert alert-info" role="status"><?= Html::e($notice) ?></div>
+    <?php endif; ?>
+
+    <?php if (!empty($error)): ?>
+      <div class="alert alert-error" role="alert"><?= Html::e($error) ?></div>
+    <?php endif; ?>
+
+    <form method="post" action="/staff/login" class="res-form">
+      <input type="hidden" name="csrf_token" value="<?= Html::e($csrfToken) ?>">
+
+      <div class="form-row">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required autocomplete="username"
+               value="<?= Html::e($usernameOld) ?>">
+      </div>
+
+      <div class="form-row">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required autocomplete="current-password">
+      </div>
+
+      <button type="submit" class="button button-dark form-submit">
+        Sign In <span aria-hidden="true">→</span>
+      </button>
+    </form>
+  </section>
+</main>
