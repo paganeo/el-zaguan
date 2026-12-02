@@ -49,6 +49,18 @@ final class Html
         return self::SITE_ORIGIN . $normalized . ($ver !== '' ? '?v=' . $ver : '');
     }
 
+    public static function whatsappOrderUrl(?string $dishName = null, ?string $priceUsd = null, string $phoneDigits = '50584636975'): string
+    {
+        $cleanPhone = preg_replace('/\D/', '', $phoneDigits) ?: '50584636975';
+        if ($dishName !== null && trim($dishName) !== '') {
+            $pricePart = ($priceUsd !== null && trim($priceUsd) !== '') ? ' (US$ ' . trim($priceUsd) . ')' : '';
+            $msg = 'Hola, me gustaría ordenar el platillo: ' . trim($dishName) . $pricePart . ' en Restaurante El Zaguán.';
+        } else {
+            $msg = 'Hola, me gustaría hacer un pedido en Restaurante El Zaguán.';
+        }
+        return 'https://api.whatsapp.com/send?phone=' . $cleanPhone . '&text=' . rawurlencode($msg);
+    }
+
     public static function safeHref(?string $url, string $fallback = '#'): string
     {
         $url = trim((string) $url);

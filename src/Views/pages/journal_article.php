@@ -38,7 +38,7 @@ require dirname(__DIR__) . '/partials/header.php';
     <?php endforeach; ?>
 
     <div style="margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line); display: flex; gap: 18px; flex-wrap: wrap;">
-      <a class="button button-dark" href="https://elzaguangranada.com/#reservations">Reserve a Table <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
+      <a class="button button-dark" href="#ez-reserve-modal" data-open-reserve>Reserve a Table <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
       <a class="button button-outline" href="https://elzaguangranada.com/menu/">Explore Our Menu <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
     </div>
   </article>

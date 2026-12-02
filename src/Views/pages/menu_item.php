@@ -13,7 +13,7 @@ $currentPath = '/menu';
 $isHeroPage = false;
 require dirname(__DIR__) . '/partials/header.php';
 
-$whatsappUrl = $siteConfig['whatsapp_order_url'] ?? 'https://api.whatsapp.com/send?phone=50584636975';
+$whatsappUrl = Html::whatsappOrderUrl((string) $item['name'], (string) $item['price_usd']);
 $deliveryInfo = $siteConfig['delivery_info'] ?? 'Dine-in, takeaway, and local delivery available.';
 ?>
 <main>
@@ -79,7 +79,7 @@ $deliveryInfo = $siteConfig['delivery_info'] ?? 'Dine-in, takeaway, and local de
             <?= Html::e($deliveryInfo) ?>
           </p>
           <div class="hero-actions">
-            <a class="button button-dark" href="https://elzaguangranada.com/#reservations">Reserve a Table <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
+            <a class="button button-dark" href="#ez-reserve-modal" data-open-reserve>Reserve a Table <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
             <a class="button button-copper" href="<?= Html::safeHref($whatsappUrl) ?>" target="_blank" rel="noopener noreferrer">Order via WhatsApp <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a>
           </div>
         </div>

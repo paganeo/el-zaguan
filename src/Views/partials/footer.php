@@ -8,7 +8,7 @@ use App\Support\Html;
 /**
  * @var array<string, string> $siteConfig
  */
-$whatsappUrl = $siteConfig['whatsapp_order_url'] ?? 'https://api.whatsapp.com/send?phone=50584636975';
+$whatsappUrl = Html::whatsappOrderUrl();
 $instagramUrl = $siteConfig['instagram_url'] ?? 'https://www.instagram.com/elzaguan_granada/';
 $facebookUrl = $siteConfig['facebook_url'] ?? 'https://www.facebook.com/ElZaguanNic';
 $tripadvisorUrl = $siteConfig['tripadvisor_url'] ?? ReviewsData::TRIPADVISOR_URL;
@@ -56,7 +56,7 @@ $phone2 = $siteConfig['phone_secondary'] ?? '+505 8886-6099';
     <div class="footer-col">
       <h3>Hospitality</h3>
       <ul>
-        <li><a href="<?= Html::e(Html::url('/#reservations')) ?>">Request a Table</a></li>
+          <li><a href="#ez-reserve-modal" data-open-reserve>Request a Table</a></li>
         <li><a href="<?= Html::e(Html::url('/private-events')) ?>">Private Dining &amp; Events</a></li>
         <li><a href="<?= Html::e(Html::url('/catering')) ?>">Catering</a></li>
         <li><a href="<?= Html::e(Html::url('/contact')) ?>">Location &amp; Contact</a></li>
@@ -75,3 +75,4 @@ $phone2 = $siteConfig['phone_secondary'] ?? '+505 8886-6099';
     <p>© <?= date('Y') ?> Restaurante El Zaguán · Granada, Nicaragua</p>
   </div>
 </footer>
+<?php require __DIR__ . '/reservation_modal.php'; ?>

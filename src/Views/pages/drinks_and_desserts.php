@@ -12,7 +12,7 @@ use App\Support\Html;
 $currentPath = '/drinks-and-desserts';
 $isHeroPage = false;
 require dirname(__DIR__) . '/partials/header.php';
-$whatsappUrl = $siteConfig['whatsapp_order_url'] ?? 'https://api.whatsapp.com/send?phone=50584636975';
+$whatsappUrl = Html::whatsappOrderUrl();
 ?>
 <main>
   <section class="page-hero">

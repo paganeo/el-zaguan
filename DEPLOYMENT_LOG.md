@@ -87,3 +87,13 @@
 
 ### Verification & Deployment
 - Verified clean `php -l`, local git commit, and SFTP upload to `159.69.37.190`.
+
+## 2026-12-02 (Update 8) — In-Page Reservation Modal, Spanish WhatsApp Order Text & Page Conventions
+
+### Changes Included
+- Added `Html::whatsappOrderUrl()` in `src/Support/Html.php` to pre-fill Spanish WhatsApp order messages (dish-specific on `/menu/{slug}/` and general across all ordering buttons).
+- Created `src/Views/partials/reservation_modal.php` and wired `[data-open-reserve]` in `public/assets/js/app.js` and `public/assets/css/styles.css` so every Reserve button across all pages opens the reservation form in place instead of redirecting to the homepage.
+- Created `PAGE_CONVENTIONS.md` (referenced in `README.md`) documenting these standards for future pages.
+
+### Verification & Deployment
+- Verified clean `php -l`, local git commit, and SFTP upload to `159.69.37.190`.

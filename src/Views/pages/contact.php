@@ -21,7 +21,7 @@ $address = $siteConfig['address'] ?? 'Av. la Sirena, Granada, Nicaragua (east si
 $phone1 = $siteConfig['phone_primary'] ?? '+505 2552-2522';
 $phone2 = $siteConfig['phone_secondary'] ?? '+505 8886-6099';
 $whatsapp = $siteConfig['whatsapp_orders'] ?? '+505 8463-6975';
-$whatsappUrl = $siteConfig['whatsapp_order_url'] ?? 'https://api.whatsapp.com/send?phone=50584636975';
+$whatsappUrl = Html::whatsappOrderUrl();
 $hours = $siteConfig['opening_hours'] ?? 'Hours are confirmed directly by phone (+505 2552-2522) or WhatsApp.';
 $deliveryInfo = $siteConfig['delivery_info'] ?? 'Dine-in, takeaway, and local delivery available (30–90 min estimated delivery, starting from US$ 0.75).';
 $mapsUrl = $siteConfig['google_maps_url'] ?? 'https://www.google.com/maps/search/?api=1&query=11.93132936%2C-85.953472';

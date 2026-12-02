@@ -10,7 +10,7 @@ use App\Support\Html;
  * @var array<string, string> $siteConfig
  */
 $isHeroPage = $isHeroPage ?? false;
-$whatsappUrl = $siteConfig['whatsapp_order_url'] ?? 'https://api.whatsapp.com/send?phone=50584636975';
+$whatsappUrl = Html::whatsappOrderUrl();
 $navItems = [
     '/menu' => 'Menu',
     '/steaks-and-grill' => 'Steaks & Grill',
@@ -36,7 +36,7 @@ $navItems = [
   </nav>
 
   <div class="header-actions">
-    <a class="header-link" href="<?= Html::e(Html::url('/#reservations')) ?>">Reserve</a>
+    <a class="header-link" href="#ez-reserve-modal" data-open-reserve>Reserve</a>
     <a class="header-cta" href="<?= Html::safeHref($whatsappUrl) ?>" target="_blank" rel="noopener noreferrer">
       Order WhatsApp <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i>
     </a>
@@ -59,7 +59,7 @@ $navItems = [
     <a href="<?= Html::e(Html::url('/catering')) ?>">Catering</a>
     <a href="<?= Html::e(Html::url('/journal')) ?>">Journal</a>
     <a href="<?= Html::e(Html::url('/contact')) ?>">Location &amp; Contact</a>
-    <a href="<?= Html::e(Html::url('/#reservations')) ?>">Reserve a Table</a>
+    <a href="#ez-reserve-modal" data-open-reserve>Reserve a Table</a>
     <a href="<?= Html::safeHref($whatsappUrl) ?>" target="_blank" rel="noopener noreferrer">Order via WhatsApp <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a>
   </nav>
 </div>

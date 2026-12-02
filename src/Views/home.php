@@ -22,7 +22,7 @@ $currentPath = '/';
 $isHeroPage = true;
 require __DIR__ . '/partials/header.php';
 
-$whatsappUrl = $siteConfig['whatsapp_order_url'] ?? 'https://api.whatsapp.com/send?phone=50584636975';
+$whatsappUrl = Html::whatsappOrderUrl();
 $mapsUrl = $siteConfig['google_maps_url'] ?? 'https://www.google.com/maps/search/?api=1&query=11.93132936%2C-85.953472';
 $tripadvisorUrl = $siteConfig['tripadvisor_url'] ?? 'https://www.tripadvisor.es/Restaurant_Review-g580113-d1148320-Reviews-Restaurante_El_Zaguan-Granada_Granada_Department.html';
 $phone1 = $siteConfig['phone_primary'] ?? '+505 2552-2522';
@@ -46,7 +46,7 @@ $googleReviews = ReviewsData::googleMapsReviews();
       </p>
       <div class="hero-actions">
         <a class="button button-light" href="https://elzaguangranada.com/menu/">Explore Our Menu <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
-        <a class="button button-outline-light" href="#reservations">Reserve a Table</a>
+        <a class="button button-outline-light" href="#ez-reserve-modal" data-open-reserve>Reserve a Table</a>
       </div>
       <div class="hero-meta-strip">
         <span>Av. la Sirena · Beside Granada Cathedral</span>

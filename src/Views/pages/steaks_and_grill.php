@@ -11,7 +11,7 @@ use App\Support\Html;
 $currentPath = '/steaks-and-grill';
 $isHeroPage = false;
 require dirname(__DIR__) . '/partials/header.php';
-$whatsappUrl = $siteConfig['whatsapp_order_url'] ?? 'https://api.whatsapp.com/send?phone=50584636975';
+$whatsappUrl = Html::whatsappOrderUrl();
 ?>
 <main>
   <section class="page-hero">
@@ -56,7 +56,7 @@ $whatsappUrl = $siteConfig['whatsapp_order_url'] ?? 'https://api.whatsapp.com/se
           Nicaraguan sides for a balanced dining experience in Granada.
         </p>
         <div class="hero-actions" style="margin-top: 12px;">
-          <a class="button button-dark" href="https://elzaguangranada.com/#reservations">Reserve a Table <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
+          <a class="button button-dark" href="#ez-reserve-modal" data-open-reserve>Reserve a Table <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
           <a class="button button-copper" href="<?= Html::safeHref($whatsappUrl) ?>" target="_blank" rel="noopener noreferrer">Order via WhatsApp <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a>
         </div>
       </div>

@@ -48,6 +48,44 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // Global Reservation Modal
+  var reserveModal = document.getElementById('ez-reserve-modal');
+  if (reserveModal) {
+    var openButtons = document.querySelectorAll('[data-open-reserve]');
+    var closeButtons = reserveModal.querySelectorAll('[data-close-reserve]');
+    var nameInput = document.getElementById('modal_guest_name');
+
+    var openModal = function (e) {
+      if (e) { e.preventDefault(); }
+      reserveModal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      if (drawer && !drawer.hidden && toggle) {
+        toggle.setAttribute('aria-expanded', 'false');
+        drawer.hidden = true;
+      }
+      if (nameInput) {
+        setTimeout(function () { nameInput.focus(); }, 40);
+      }
+    };
+
+    var closeModal = function () {
+      reserveModal.hidden = true;
+      document.body.style.overflow = '';
+    };
+
+    openButtons.forEach(function (btn) {
+      btn.addEventListener('click', openModal);
+    });
+    closeButtons.forEach(function (btn) {
+      btn.addEventListener('click', closeModal);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !reserveModal.hidden) {
+        closeModal();
+      }
+    });
+  }
+
   // Menu category smooth navigation
   var tabs = document.querySelectorAll('[data-menu-tab]');
   if (tabs.length) {

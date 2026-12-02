@@ -56,7 +56,7 @@ require dirname(__DIR__) . '/partials/header.php';
           Our historical timeline is maintained directly by restaurant management to
           preserve verified milestones from 2001 to today.
         </p>
-        <a class="button button-light" href="https://elzaguangranada.com/#reservations">Reserve a Table <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
+        <a class="button button-light" href="#ez-reserve-modal" data-open-reserve>Reserve a Table <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
       </div>
 
       <div class="story-milestones">
