@@ -58,9 +58,92 @@ if ($path !== '/') {
     $path = rtrim($path, '/');
 }
 
-$render = static function (string $view, array $vars = []) use ($rootDir, $siteConfig, $path): void {
+$configuredUrl = rtrim(Env::get('APP_URL', ''), '/');
+$hostHeader = $_SERVER['HTTP_HOST'] ?? 'elzaguangranada.com';
+$baseUrl = ($configuredUrl !== '' && !str_contains($configuredUrl, 'example.com'))
+    ? $configuredUrl
+    : (($isHttps ? 'https://' : 'http://') . $hostHeader);
+
+// SEO: robots.txt
+if ($path === '/robots.txt' && $method === 'GET') {
+    header('Content-Type: text/plain; charset=UTF-8');
+    echo "User-agent: *\n";
+    echo "Allow: /\n";
+    echo "Disallow: /staff\n";
+    echo "Disallow: /staff/\n";
+    echo "Disallow: /reservations\n";
+    echo "Disallow: /bin/\n";
+    echo "Disallow: /src/\n";
+    echo "Disallow: /storage/\n\n";
+    echo "Sitemap: {$baseUrl}/sitemap.xml\n";
+    exit;
+}
+
+// SEO: Dynamic sitemap.xml
+if ($path === '/sitemap.xml' && $method === 'GET') {
+    header('Content-Type: application/xml; charset=UTF-8');
+    $xmlEsc = static fn (string $v): string => htmlspecialchars($v, ENT_XML1 | ENT_QUOTES, 'UTF-8');
+    $today = date('Y-m-d');
+
+    $staticUrls = [
+        ['/', 'weekly', '1.0', $today],
+        ['/menu', 'weekly', '0.9', $today],
+        ['/steaks-and-grill', 'monthly', '0.8', $today],
+        ['/drinks-and-desserts', 'monthly', '0.8', $today],
+        ['/our-story', 'monthly', '0.8', $today],
+        ['/granada', 'monthly', '0.8', $today],
+        ['/guest-reviews', 'weekly', '0.8', $today],
+        ['/private-events', 'monthly', '0.7', $today],
+        ['/catering', 'monthly', '0.7', $today],
+        ['/contact', 'monthly', '0.8', $today],
+        ['/journal', 'weekly', '0.9', $today],
+    ];
+
+    echo "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n";
+    echo "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n";
+    foreach ($staticUrls as [$loc, $freq, $prio, $lastmod]) {
+        echo "  <url>\n";
+        echo '    <loc>' . $xmlEsc($baseUrl . $loc) . "</loc>\n";
+        echo "    <lastmod>{$lastmod}</lastmod>\n";
+        echo "    <changefreq>{$freq}</changefreq>\n";
+        echo "    <priority>{$prio}</priority>\n";
+        echo "  </url>\n";
+    }
+
+    foreach (Menu::categoriesWithItems($pdo, true) as $cat) {
+        foreach ($cat['items'] as $item) {
+            if ((string) $item['slug'] === '') {
+                continue;
+            }
+            echo "  <url>\n";
+            echo '    <loc>' . $xmlEsc($baseUrl . '/menu/' . $item['slug']) . "</loc>\n";
+            echo "    <lastmod>{$today}</lastmod>\n";
+            echo "    <changefreq>monthly</changefreq>\n";
+            echo "    <priority>0.7</priority>\n";
+            echo "  </url>\n";
+        }
+    }
+
+    foreach (JournalData::articles() as $art) {
+        echo "  <url>\n";
+        echo '    <loc>' . $xmlEsc($baseUrl . '/journal/' . $art['slug']) . "</loc>\n";
+        echo '    <lastmod>' . $xmlEsc($art['date']) . "</lastmod>\n";
+        echo "    <changefreq>monthly</changefreq>\n";
+        echo "    <priority>0.8</priority>\n";
+        echo "  </url>\n";
+    }
+    echo "</urlset>\n";
+    exit;
+}
+
+$render = static function (string $view, array $vars = []) use ($rootDir, $siteConfig, $path, $baseUrl): void {
     $vars['siteConfig'] = $siteConfig;
     $vars['currentPath'] = $vars['currentPath'] ?? $path;
+    $vars['canonicalUrl'] = $vars['canonicalUrl'] ?? ($baseUrl . ($path === '/' ? '/' : $path));
+    $vars['ogImage'] = $vars['ogImage'] ?? ($baseUrl . '/og.png');
+    if (str_starts_with($path, '/staff')) {
+        $vars['robotsMeta'] = 'noindex, nofollow';
+    }
     extract($vars, EXTR_SKIP);
     ob_start();
     require $rootDir . '/src/Views/' . $view . '.php';
@@ -68,11 +151,46 @@ $render = static function (string $view, array $vars = []) use ($rootDir, $siteC
     require $rootDir . '/src/Views/layout.php';
 };
 
-$renderHome = static function (array $extra = []) use ($render, $pdo): void {
+$renderHome = static function (array $extra = []) use ($render, $pdo, $baseUrl, $siteConfig): void {
     $featured = array_values(array_filter(
         Menu::itemsByCategorySlugs($pdo, ['starters', 'steaks-and-grill', 'nicaraguan-specialties', 'seafood', 'desserts']),
         static fn (array $item): bool => (int) $item['is_featured'] === 1
     ));
+    $restaurantSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'Restaurant',
+        '@id' => $baseUrl . '/#restaurant',
+        'name' => 'Restaurante El Zaguán',
+        'description' => 'Family restaurant in Granada, Nicaragua specializing in grilled meats and traditional Nicaraguan dishes on Av. la Sirena, east side of Granada Cathedral.',
+        'url' => $baseUrl . '/',
+        'image' => [
+            $baseUrl . '/og.png',
+            $baseUrl . '/assets/media/authentic/el-zaguan-steak-dining-2026-07-12-1200w.jpg',
+        ],
+        'telephone' => $siteConfig['phone_primary'] ?? '+505 2552-2522',
+        'servesCuisine' => ['Nicaraguan', 'Steakhouse', 'Grilled Meats', 'Seafood'],
+        'foundingDate' => '2001',
+        'acceptsReservations' => true,
+        'menu' => $baseUrl . '/menu',
+        'address' => [
+            '@type' => 'PostalAddress',
+            'streetAddress' => 'Av. la Sirena, east side of Granada Cathedral',
+            'addressLocality' => 'Granada',
+            'addressRegion' => 'Granada',
+            'addressCountry' => 'NI',
+        ],
+        'geo' => [
+            '@type' => 'GeoCoordinates',
+            'latitude' => 11.93132936,
+            'longitude' => -85.953472,
+        ],
+        'hasMap' => $siteConfig['google_maps_url'] ?? 'https://www.google.com/maps/search/?api=1&query=11.93132936%2C-85.953472',
+        'sameAs' => [
+            $siteConfig['instagram_url'] ?? 'https://www.instagram.com/elzaguan_granada/',
+            $siteConfig['facebook_url'] ?? 'https://www.facebook.com/ElZaguanNic',
+            $siteConfig['tripadvisor_url'] ?? 'https://www.tripadvisor.es/Restaurant_Review-g580113-d1148320-Reviews-Restaurante_El_Zaguan-Granada_Granada_Department.html',
+        ],
+    ];
     $defaults = [
         'pageTitle' => 'Restaurante El Zaguán | Grilled Meats & Nicaraguan Cuisine in Granada',
         'pageDescription' => 'An authentic dining experience in the heart of Granada, celebrating grilled meats, local flavors and warm hospitality since 2001.',
@@ -86,6 +204,7 @@ $renderHome = static function (array $extra = []) use ($render, $pdo): void {
         'rateLimitError' => null,
         'featuredMenuItems' => array_slice($featured, 0, 8),
         'timelineEvents' => Timeline::all($pdo),
+        'jsonLdSchemas' => [$restaurantSchema],
     ];
     $render('home', array_merge($defaults, $extra));
 };
@@ -172,11 +291,37 @@ if (str_starts_with($path, '/menu/') && $method === 'GET') {
     $slug = substr($path, strlen('/menu/'));
     $item = Menu::findBySlug($pdo, $slug);
     if ($item !== null) {
+        $menuItemSchema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'MenuItem',
+            'name' => $item['name'],
+            'description' => ($item['description'] !== '' ? $item['description'] . ' ' : '') . $item['elaboration'],
+            'url' => $baseUrl . '/menu/' . $item['slug'],
+        ];
+        if ((string) $item['price_usd'] !== '') {
+            $menuItemSchema['offers'] = [
+                '@type' => 'Offer',
+                'price' => $item['price_usd'],
+                'priceCurrency' => 'USD',
+                'availability' => (int) $item['is_available'] === 1 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+            ];
+        }
+        $breadcrumbSchema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'BreadcrumbList',
+            'itemListElement' => [
+                ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => $baseUrl . '/'],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => 'Our Menu', 'item' => $baseUrl . '/menu'],
+                ['@type' => 'ListItem', 'position' => 3, 'name' => $item['name'], 'item' => $baseUrl . '/menu/' . $item['slug']],
+            ],
+        ];
         $render('pages/menu_item', [
             'pageTitle' => $item['name'] . ' | Our Menu — Restaurante El Zaguán',
             'pageDescription' => ($item['description'] !== '' ? $item['description'] : $item['name']) . ' — ' . $item['elaboration'],
             'item' => $item,
             'relatedItems' => Menu::relatedInCategory($pdo, (int) $item['category_id'], (int) $item['id'], 4),
+            'ogImage' => (string) $item['image_path'] !== '' ? ($baseUrl . $item['image_path']) : ($baseUrl . '/og.png'),
+            'jsonLdSchemas' => [$menuItemSchema, $breadcrumbSchema],
         ]);
         exit;
     }
@@ -366,11 +511,34 @@ if (str_starts_with($path, '/journal/') && $method === 'GET') {
     $slug = substr($path, strlen('/journal/'));
     $article = JournalData::findBySlug($slug);
     if ($article !== null) {
+        $articleSchema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'Article',
+            'headline' => $article['title'],
+            'description' => $article['excerpt'],
+            'datePublished' => $article['date'],
+            'image' => $baseUrl . $article['image'],
+            'author' => ['@type' => 'Organization', 'name' => 'Restaurante El Zaguán'],
+            'publisher' => ['@type' => 'Organization', 'name' => 'Restaurante El Zaguán'],
+            'mainEntityOfPage' => $baseUrl . '/journal/' . $article['slug'],
+        ];
+        $breadcrumbSchema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'BreadcrumbList',
+            'itemListElement' => [
+                ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => $baseUrl . '/'],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => 'Journal', 'item' => $baseUrl . '/journal'],
+                ['@type' => 'ListItem', 'position' => 3, 'name' => $article['title'], 'item' => $baseUrl . '/journal/' . $article['slug']],
+            ],
+        ];
         $render('pages/journal_article', [
             'pageTitle' => $article['title'] . ' | El Zaguán Journal',
             'pageDescription' => $article['excerpt'],
             'article' => $article,
             'relatedArticles' => JournalData::related($slug, 3),
+            'ogType' => 'article',
+            'ogImage' => $baseUrl . $article['image'],
+            'jsonLdSchemas' => [$articleSchema, $breadcrumbSchema],
         ]);
         exit;
     }

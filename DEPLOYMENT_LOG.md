@@ -42,3 +42,14 @@
 - `php -l` passed across all PHP files (`SYNTAX_OK`).
 - Verified `HTTP 200` on all main, menu, product, and journal routes and `302` redirect on `/staff`.
 - Committed locally and synced removals + updates via SFTP.
+
+## 2026-12-02 (Update 4) — Technical SEO, `sitemap.xml` & `robots.txt`
+
+### Changes Included
+- Added dynamic `/robots.txt` disallowing `/staff`, `/reservations`, `/bin/`, `/src/`, `/storage/` and referencing `/sitemap.xml`.
+- Added dynamic `/sitemap.xml` outputting 55 URLs across the homepage, 10 internal sections, 34 menu item pages (`/menu/{slug}`), and 10 Journal articles (`/journal/{slug}`).
+- Enhanced `src/Views/layout.php` and `public/index.php` with `<link rel="canonical">`, `robots` meta (`noindex, nofollow` on `/staff*`), geo meta tags (`NI-GR`), Open Graph/Twitter cards, and Schema.org JSON-LD (`Restaurant`, `MenuItem`, `Article`, and `BreadcrumbList`).
+
+### Verification & Deployment
+- Validated XML structure (`URL_COUNT=55`), `robots.txt`, canonical links, JSON-LD output, and `noindex` on `/staff/login`.
+- Committed locally and uploaded updated files to CloudPanel via SFTP.
