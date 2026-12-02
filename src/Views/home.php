@@ -32,7 +32,7 @@ $deliveryInfo = $siteConfig['delivery_info'] ?? 'Dine-in, takeaway, and local de
 $todayMin = (new DateTimeImmutable('now', new DateTimeZone('America/Managua')))->format('Y-m-d');
 $maxDate = (new DateTimeImmutable('now', new DateTimeZone('America/Managua')))->modify('+90 days')->format('Y-m-d');
 $tripadvisorReviews = ReviewsData::tripadvisorReviews();
-$googleHighlights = ReviewsData::googleMapsHighlights();
+$googleReviews = ReviewsData::googleMapsReviews();
 ?>
 <main>
   <!-- 2. Cinematic Hero -->
@@ -55,12 +55,12 @@ $googleHighlights = ReviewsData::googleMapsHighlights();
     </div>
     <div class="hero-photo-col">
       <picture>
-        <source srcset="https://elzaguangranada.com/assets/media/authentic/el-zaguan-steak-dining-2026-07-12-1200w.webp" type="image/webp">
-        <img src="https://elzaguangranada.com/assets/media/authentic/el-zaguan-steak-dining-2026-07-12-1200w.jpg"
-             alt="Plated grilled steak medallion served at Restaurante El Zaguán in Granada, Nicaragua"
-             width="1200" height="928">
+        <source srcset="https://elzaguangranada.com/assets/media/authentic/ta-interior-grill-room-1200w.webp" type="image/webp">
+        <img src="https://elzaguangranada.com/assets/media/authentic/ta-interior-grill-room-1200w.jpg"
+             alt="Open-air colonial dining room and brick parrilla grill at Restaurante El Zaguán in Granada, Nicaragua"
+             width="1200" height="900">
       </picture>
-      <div class="hero-photo-caption">Restaurante El Zaguán · Granada</div>
+      <div class="hero-photo-caption">Restaurante El Zaguán · Colonial Dining Room &amp; Grill</div>
     </div>
   </section>
 
@@ -104,43 +104,49 @@ $googleHighlights = ReviewsData::googleMapsHighlights();
       <figure class="food-feature-card">
         <div class="food-img-wrap">
           <picture>
-            <source srcset="https://elzaguangranada.com/assets/media/authentic/el-zaguan-steak-overhead-2026-07-12-1200w.webp" type="image/webp">
-            <img src="https://elzaguangranada.com/assets/media/authentic/el-zaguan-steak-overhead-2026-07-12-1200w.jpg"
-                 alt="Overhead close-up of a plated grilled steak medallion in rich brown reduction sauce at Restaurante El Zaguán"
-                 loading="lazy" width="1200" height="933">
+            <source srcset="https://elzaguangranada.com/assets/media/authentic/ta-churrasco-maya-1200w.webp" type="image/webp">
+            <img src="https://elzaguangranada.com/assets/media/authentic/ta-churrasco-maya-1200w.jpg"
+                 alt="Grilled Churrasco Maya steak served with house chorizo and sides at Restaurante El Zaguán"
+                 loading="lazy" width="960" height="643">
           </picture>
         </div>
         <figcaption class="food-caption">
           <span class="food-caption-cat">Steaks &amp; Grilled Meats</span>
-          <h3><a href="https://elzaguangranada.com/menu/filete-don-bernando">House-Cut Grilled Steak →</a></h3>
-          <p>Plated steak medallion finished with a rich house reduction sauce, photographed directly at El Zaguán.</p>
+          <h3><a href="https://elzaguangranada.com/menu/churrasco-maya-8onz">Churrasco Maya 8 oz →</a></h3>
+          <p>Grilled churrasco cut paired with house-made chorizo and traditional sides.</p>
         </figcaption>
       </figure>
 
       <div class="food-support-stack">
         <figure class="food-support-card">
-          <div class="food-placeholder" role="img" aria-label="Placeholder for Vigorón Granadino dish photograph">
-            <span>Kitchen Photography Pending</span>
-            <strong>Vigorón Granadino &amp; House Chorizo</strong>
-            <small>Editorial food placeholder — awaiting verified close-up dish photograph from kitchen.</small>
+          <div class="food-img-wrap" style="max-height: 240px; overflow: hidden;">
+            <picture>
+              <source srcset="https://elzaguangranada.com/assets/media/authentic/ta-filete-jalapeno-800w.webp" type="image/webp">
+              <img src="https://elzaguangranada.com/assets/media/authentic/ta-filete-jalapeno-800w.jpg"
+                   alt="Filete Jalapeño beef tenderloin served with oven-broiled plantain and potato at Restaurante El Zaguán"
+                   loading="lazy" width="800" height="600" style="width:100%; height:100%; object-fit:cover;">
+            </picture>
           </div>
           <figcaption class="food-caption">
-            <span class="food-caption-cat">Starters &amp; Nicaraguan Classics</span>
-            <h3><a href="https://elzaguangranada.com/menu/vigoron-granadino">Traditional Starters →</a></h3>
-            <p>Boiled yuca, crisp chicharrón, and cabbage slaw alongside house-made chorizo.</p>
+            <span class="food-caption-cat">Signature Tenderloin</span>
+            <h3><a href="https://elzaguangranada.com/menu/filete-jalapeno-8onz">Filete Jalapeño 8 oz →</a></h3>
+            <p>Beef fillet finished with jalapeño sauce, oven-broiled plantain, and potato.</p>
           </figcaption>
         </figure>
 
         <figure class="food-support-card">
-          <div class="food-placeholder" role="img" aria-label="Placeholder for Churrasco and Parrillada dish photograph">
-            <span>Kitchen Photography Pending</span>
-            <strong>Churrasco, Filete Mignon &amp; Parrillada</strong>
-            <small>Editorial food placeholder — awaiting verified close-up dish photograph from kitchen.</small>
+          <div class="food-img-wrap" style="max-height: 240px; overflow: hidden;">
+            <picture>
+              <source srcset="https://elzaguangranada.com/assets/media/authentic/ta-ceviche-800w.webp" type="image/webp">
+              <img src="https://elzaguangranada.com/assets/media/authentic/ta-ceviche-800w.jpg"
+                   alt="Fresh citrus-cured ceviche with avocado, red onion, and corn at Restaurante El Zaguán"
+                   loading="lazy" width="800" height="1067" style="width:100%; height:100%; object-fit:cover;">
+            </picture>
           </div>
           <figcaption class="food-caption">
-            <span class="food-caption-cat">From the Grill</span>
-            <h3><a href="https://elzaguangranada.com/menu/parrillada">Shared Parrillada &amp; Cuts →</a></h3>
-            <p>Signature 8 oz cuts and mixed grill platters served hot from the kitchen.</p>
+            <span class="food-caption-cat">Starters &amp; Seafood</span>
+            <h3><a href="https://elzaguangranada.com/menu/ceviche">Fresh Ceviche →</a></h3>
+            <p>Citrus-cured seafood with avocado, red onion, and sweet corn.</p>
           </figcaption>
         </figure>
       </div>
@@ -283,24 +289,24 @@ $googleHighlights = ReviewsData::googleMapsHighlights();
     </div>
 
     <div class="grill-pillars" style="border-top-color: var(--line); margin-top: 0;">
-      <?php foreach ($tripadvisorReviews as $rev): ?>
+      <?php foreach (array_slice($tripadvisorReviews, 0, 3) as $rev): ?>
         <article style="border-right-color: var(--line);">
-          <span style="color: var(--copper); font-size: 11px; letter-spacing: .16em; text-transform: uppercase;">Tripadvisor · <?= Html::e($rev['date']) ?></span>
+          <span style="color: var(--copper); font-size: 11px; letter-spacing: .16em; text-transform: uppercase;"><?= Html::e($rev['date']) ?> · <?= Html::e($rev['rating']) ?></span>
           <h3 style="font-size: 28px; margin: 18px 0 12px;"><?= Html::e($rev['title']) ?></h3>
           <p style="color: #4A453E; font-size: 14px; margin-bottom: 16px;">“<?= Html::e($rev['summary']) ?>”</p>
           <p style="font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);">
-            <strong><?= Html::e($rev['author']) ?></strong> · <?= Html::e($rev['location']) ?>
+            <strong><?= Html::e($rev['author']) ?></strong>
           </p>
         </article>
       <?php endforeach; ?>
     </div>
 
     <div style="margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;">
-      <?php foreach ($googleHighlights as $gh): ?>
+      <?php foreach (array_slice($googleReviews, 0, 3) as $gr): ?>
         <div>
-          <span style="font-size: 10px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--copper);">Google Maps Highlight</span>
-          <h4 style="font-size: 22px; margin: 8px 0 6px;"><?= Html::e($gh['topic']) ?></h4>
-          <p style="margin: 0; font-size: 13px; color: var(--muted);"><?= Html::e($gh['summary']) ?></p>
+          <span style="font-size: 10px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--copper);"><?= Html::e($gr['date']) ?> · <?= Html::e($gr['rating']) ?></span>
+          <h4 style="font-size: 22px; margin: 8px 0 6px;"><?= Html::e($gr['author']) ?></h4>
+          <p style="margin: 0; font-size: 13px; color: var(--muted);">“<?= Html::e($gr['summary']) ?>”</p>
         </div>
       <?php endforeach; ?>
     </div>

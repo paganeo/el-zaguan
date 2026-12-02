@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Data\ReviewsData;
 use App\Support\Html;
 
 /**
@@ -10,7 +11,7 @@ use App\Support\Html;
 $currentPath = '/granada';
 $isHeroPage = false;
 require dirname(__DIR__) . '/partials/header.php';
-$mapsUrl = $siteConfig['google_maps_url'] ?? 'https://www.google.com/maps/search/?api=1&query=11.93132936%2C-85.953472';
+$mapsUrl = $siteConfig['google_maps_url'] ?? ReviewsData::GOOGLE_MAPS_PLACE_URL;
 ?>
 <main>
   <section class="page-hero">
@@ -28,9 +29,9 @@ $mapsUrl = $siteConfig['google_maps_url'] ?? 'https://www.google.com/maps/search
   <section class="granada-band">
     <div class="granada-band-photo">
       <picture>
-        <source srcset="https://elzaguangranada.com/assets/media/authentic/granada-cathedral-landmark-1200w.webp" type="image/webp">
-        <img src="https://elzaguangranada.com/assets/media/authentic/granada-cathedral-landmark-1200w.jpg"
-             alt="Granada Cathedral near Restaurante El ZaguÃ¡n in Granada, Nicaragua" width="1200" height="800">
+        <source srcset="https://elzaguangranada.com/assets/media/authentic/ta-courtyard-arches-1200w.webp" type="image/webp">
+        <img src="https://elzaguangranada.com/assets/media/authentic/ta-courtyard-arches-1200w.jpg"
+             alt="Colonial courtyard with arches and wooden tables at Restaurante El Zaguán in Granada, Nicaragua" width="1200" height="1600">
       </picture>
     </div>
     <div class="granada-band-copy">

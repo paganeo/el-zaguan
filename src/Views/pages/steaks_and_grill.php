@@ -31,15 +31,15 @@ $whatsappUrl = $siteConfig['whatsapp_order_url'] ?? 'https://api.whatsapp.com/se
       <figure class="food-feature-card">
         <div class="food-img-wrap">
           <picture>
-            <source srcset="https://elzaguangranada.com/assets/media/authentic/el-zaguan-steak-overhead-2026-07-12-1200w.webp" type="image/webp">
-            <img src="https://elzaguangranada.com/assets/media/authentic/el-zaguan-steak-overhead-2026-07-12-1200w.jpg"
-                 alt="Plated grilled steak medallion served at Restaurante El Zaguán" width="1200" height="933">
+            <source srcset="https://elzaguangranada.com/assets/media/authentic/ta-filete-jalapeno-1200w.webp" type="image/webp">
+            <img src="https://elzaguangranada.com/assets/media/authentic/ta-filete-jalapeno-1200w.jpg"
+                 alt="Filete Jalapeño grilled beef tenderloin served with oven-broiled plantain and potato at Restaurante El Zaguán" width="1200" height="900">
           </picture>
         </div>
         <figcaption class="food-caption">
           <span class="food-caption-cat">Signature Steakhouse</span>
-          <h3><a href="https://elzaguangranada.com/menu/filete-don-bernando">Prepared to Order →</a></h3>
-          <p>Authentic plated steak dish served with house reduction sauce at Restaurante El Zaguán.</p>
+          <h3><a href="https://elzaguangranada.com/menu/filete-jalapeno-8onz">Filete Jalapeño 8 oz →</a></h3>
+          <p>Beef fillet finished with jalapeño sauce, oven-broiled plantain, and potato.</p>
         </figcaption>
       </figure>
 

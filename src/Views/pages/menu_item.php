@@ -37,7 +37,7 @@ $deliveryInfo = $siteConfig['delivery_info'] ?? 'Dine-in, takeaway, and local de
       <?php if ((string) $item['image_path'] !== ''): ?>
         <figure class="food-feature-card">
           <div class="food-img-wrap">
-            <img src="<?= Html::e((string) $item['image_path']) ?>"
+            <img src="<?= Html::e(Html::url((string) $item['image_path'])) ?>"
                  alt="<?= Html::e((string) $item['name']) ?> at Restaurante El Zaguán"
                  width="1200" height="900">
           </div>

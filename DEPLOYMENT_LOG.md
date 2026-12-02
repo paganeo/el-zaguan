@@ -64,3 +64,14 @@
 ### Verification & Deployment
 - Verified live on `https://elzaguangranada.com/`: `HEAD /` (`200 OK`), `GET /` (`200`), `/menu` (`200`), `/sitemap.xml` (`200`), `/robots.txt` (`200`), and `https://elzaguangranada.com/assets/css/styles.css?v=1796229131` (`200`).
 - Committed locally and uploaded via SFTP.
+
+## 2026-12-02 (Update 6) — Google Maps Place Card, Tripadvisor Photos, Full 68-Dish Menu & Real English Reviews
+
+### Changes Included
+- Updated Google Maps link across the site and `site_settings` to the official **Restaurante El Zaguán** Place Card (`/maps/place/Restaurante+El+Zaguán/...`).
+- Downloaded and optimized 9 authentic Tripadvisor photos (colonial dining room & brick grill, courtyard arches, Churrasco Maya, Filete Jalapeño, Ceviche, Skewers, Steak with Queso Frito & Tostones, Salmon, and Chocolate Cake) into `public/assets/media/authentic/` (`.webp` and `.jpg`).
+- Expanded the database menu catalog in `src/Database/Schema.php` from Tripadvisor's menu photos to **68 dishes across 10 categories**, each with `/menu/{slug}` product page, description, preparation/elaboration, and `MenuItem` + `BreadcrumbList` JSON-LD.
+- Updated `src/Data/ReviewsData.php`, `src/Views/home.php`, and `src/Views/pages/guest_reviews.php` with verified English customer reviews from Google Maps and Tripadvisor.
+
+### Verification & Deployment
+- Verified `TOTAL_MENU_ITEMS=68`, clean `php -l`, local git commit, and SFTP upload to `159.69.37.190`.

@@ -28,6 +28,7 @@ spl_autoload_register(static function (string $class) use ($rootDir): void {
 use App\Auth\StaffAuth;
 use App\Config\Env;
 use App\Data\JournalData;
+use App\Data\ReviewsData;
 use App\Database\Connection;
 use App\Database\Schema;
 use App\Models\Inquiry;
@@ -167,7 +168,7 @@ $renderHome = static function (array $extra = []) use ($render, $pdo, $baseUrl, 
         'url' => $baseUrl . '/',
         'image' => [
             $baseUrl . '/og.png',
-            $baseUrl . '/assets/media/authentic/el-zaguan-steak-dining-2026-07-12-1200w.jpg',
+            $baseUrl . '/assets/media/authentic/ta-interior-grill-room-1200w.jpg',
         ],
         'telephone' => $siteConfig['phone_primary'] ?? '+505 2552-2522',
         'servesCuisine' => ['Nicaraguan', 'Steakhouse', 'Grilled Meats', 'Seafood'],
@@ -183,14 +184,14 @@ $renderHome = static function (array $extra = []) use ($render, $pdo, $baseUrl, 
         ],
         'geo' => [
             '@type' => 'GeoCoordinates',
-            'latitude' => 11.93132936,
-            'longitude' => -85.953472,
+            'latitude' => 11.9296264,
+            'longitude' => -85.9526062,
         ],
-        'hasMap' => $siteConfig['google_maps_url'] ?? 'https://www.google.com/maps/search/?api=1&query=11.93132936%2C-85.953472',
+        'hasMap' => $siteConfig['google_maps_url'] ?? ReviewsData::GOOGLE_MAPS_PLACE_URL,
         'sameAs' => [
             $siteConfig['instagram_url'] ?? 'https://www.instagram.com/elzaguan_granada/',
             $siteConfig['facebook_url'] ?? 'https://www.facebook.com/ElZaguanNic',
-            $siteConfig['tripadvisor_url'] ?? 'https://www.tripadvisor.es/Restaurant_Review-g580113-d1148320-Reviews-Restaurante_El_Zaguan-Granada_Granada_Department.html',
+            $siteConfig['tripadvisor_url'] ?? ReviewsData::TRIPADVISOR_URL,
         ],
     ];
     $defaults = [
