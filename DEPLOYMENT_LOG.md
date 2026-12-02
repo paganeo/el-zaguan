@@ -88,6 +88,15 @@
 ### Verification & Deployment
 - Verified clean `php -l`, local git commit, and SFTP upload to `159.69.37.190`.
 
+## 2026-12-02 (Update 9) — Refined Culinary Copy for Dishes, Beverages & Desserts
+
+### Changes Included
+- Rewrote all 68 menu item descriptions, preparation/elaboration notes, and 10 category subtitles in `src/Database/Schema.php` with evocative, grounded culinary English prose.
+
+### Verification & Deployment
+- Verified `php -l` and database sync across all 68 items.
+- Committed locally and uploaded `src/Database/Schema.php` and `DEPLOYMENT_LOG.md` via SFTP.
+
 ## 2026-12-02 (Update 8) — In-Page Reservation Modal, Spanish WhatsApp Order Text & Page Conventions
 
 ### Changes Included
@@ -97,3 +106,12 @@
 
 ### Verification & Deployment
 - Verified clean `php -l`, local git commit, and SFTP upload to `159.69.37.190`.
+
+## 2026-12-02 (Update 9) — Refined Culinary Copy for Dishes, Beverages & Desserts
+
+### Changes Included
+- Rewrote all 68 menu item descriptions, preparation/elaboration notes, and 10 category subtitles in `src/Database/Schema.php` with evocative, grounded culinary English prose.
+
+### Verification & Deployment
+- Verified `php -l` and database sync across all 68 items.
+- Committed locally and uploaded `src/Database/Schema.php` and `DEPLOYMENT_LOG.md` via SFTP.
