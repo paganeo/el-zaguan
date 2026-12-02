@@ -56,7 +56,7 @@ $showPreloader = !str_starts_with($currentPath, '/staff');
   <meta name="twitter:description" content="<?= Html::e($pageDescription) ?>">
   <meta name="twitter:image" content="<?= Html::e($ogImage) ?>">
 
-  <link rel="icon" href="<?= Html::e(Html::url('/favicon.svg')) ?>" type="image/svg+xml">
+  <link rel="icon" href="<?= Html::e(Html::asset('/favicon.svg')) ?>" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">

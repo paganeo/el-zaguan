@@ -97,6 +97,15 @@
 - Verified `php -l` and database sync across all 68 items.
 - Committed locally and uploaded `src/Database/Schema.php` and `DEPLOYMENT_LOG.md` via SFTP.
 
+## 2026-12-02 (Update 10) — Custom El Zaguán Calligraphic Favicon
+
+### Changes Included
+- Replaced the legacy starter `public/favicon.svg` with an El Zaguán calligraphic `Z` monogram (`#191714` charcoal, `#A36D45` copper border, `#F3EFE6` ivory stroke).
+- Updated `src/Views/layout.php` to load `favicon.svg` via `Html::asset('/favicon.svg')` for automatic cache-busting.
+
+### Verification & Deployment
+- Committed locally and uploaded `public/favicon.svg`, `src/Views/layout.php`, and `DEPLOYMENT_LOG.md` via SFTP.
+
 ## 2026-12-02 (Update 8) — In-Page Reservation Modal, Spanish WhatsApp Order Text & Page Conventions
 
 ### Changes Included
@@ -115,3 +124,12 @@
 ### Verification & Deployment
 - Verified `php -l` and database sync across all 68 items.
 - Committed locally and uploaded `src/Database/Schema.php` and `DEPLOYMENT_LOG.md` via SFTP.
+
+## 2026-12-02 (Update 10) — Custom El Zaguán Calligraphic Favicon
+
+### Changes Included
+- Replaced the legacy starter `public/favicon.svg` with an El Zaguán calligraphic `Z` monogram (`#191714` charcoal, `#A36D45` copper border, `#F3EFE6` ivory stroke).
+- Updated `src/Views/layout.php` to load `favicon.svg` via `Html::asset('/favicon.svg')` for automatic cache-busting.
+
+### Verification & Deployment
+- Committed locally and uploaded `public/favicon.svg`, `src/Views/layout.php`, and `DEPLOYMENT_LOG.md` via SFTP.
