@@ -18,3 +18,15 @@
 - **Git Commit:** Committed locally on branch `master`.
 - **GitHub Push:** Pending — no `origin` remote is configured in this repository yet (`git remote add origin <repo-url>` required before `git push -u origin master`).
 - **SFTP Production Upload:** Uploaded via SFTP to `/home/elzaguangranada/htdocs/elzaguangranada.com` on `159.69.37.190`.
+
+## 2026-12-02 (Update 2) — Individual Menu Product Pages, Reviews & Removal of OlaClick References
+
+### Changes Included
+- **Removed Public OlaClick References:** Replaced all public-facing OlaClick mentions/links with direct WhatsApp ordering (`+505 8463-6975`) and copied service/delivery/menu details directly into the site database.
+- **Individual Menu Product Pages (`/menu/{slug}`):** Added `slug` and `elaboration` columns (with automatic schema migration and backfill in `src/Database/Schema.php`), created `src/Views/pages/menu_item.php` with dish description, preparation/elaboration notes, pricing, and related dishes, and enabled `elaboration` editing in `/staff`.
+- **Tripadvisor & Google Maps Reviews:** Added `src/Data/ReviewsData.php` with 3 English Tripadvisor reviews, Google Maps guest feedback highlights, and direct links to Tripadvisor and Google Maps on `/` and `/guest-reviews`.
+
+### Verification & Deployment
+- `php -l` passed across all 41 PHP files (`ALL_SYNTAX_CLEAN`).
+- In-memory tests passed (`ALL_MENU_AND_REVIEWS_TESTS_PASSED`) and `HTTP 200` verified on `/`, `/menu`, `/menu/filete-don-bernando`, `/menu/vigoron-granadino`, `/menu/pio-v`, `/guest-reviews`, and `/contact`.
+- Committed locally and uploaded to CloudPanel via SFTP.

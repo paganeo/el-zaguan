@@ -168,6 +168,20 @@ if ($path === '/menu' && $method === 'GET') {
     exit;
 }
 
+if (str_starts_with($path, '/menu/') && $method === 'GET') {
+    $slug = substr($path, strlen('/menu/'));
+    $item = Menu::findBySlug($pdo, $slug);
+    if ($item !== null) {
+        $render('pages/menu_item', [
+            'pageTitle' => $item['name'] . ' | Our Menu — Restaurante El Zaguán',
+            'pageDescription' => ($item['description'] !== '' ? $item['description'] : $item['name']) . ' — ' . $item['elaboration'],
+            'item' => $item,
+            'relatedItems' => Menu::relatedInCategory($pdo, (int) $item['category_id'], (int) $item['id'], 4),
+        ]);
+        exit;
+    }
+}
+
 if ($path === '/steaks-and-grill' && $method === 'GET') {
     $render('pages/steaks_and_grill', [
         'pageTitle' => 'Steaks & The Art of the Grill | Restaurante El Zaguán',
@@ -503,10 +517,11 @@ if ($path === '/staff/menu/update' && $method === 'POST') {
     $id = (int) ($_POST['item_id'] ?? 0);
     $price = (string) ($_POST['price_usd'] ?? '');
     $desc = (string) ($_POST['description'] ?? '');
+    $elab = (string) ($_POST['elaboration'] ?? '');
     $avail = !empty($_POST['is_available']);
     $feat = !empty($_POST['is_featured']);
 
-    $_SESSION['staff_flash'] = Menu::updateItem($pdo, $id, $price, $avail, $feat, $desc)
+    $_SESSION['staff_flash'] = Menu::updateItem($pdo, $id, $price, $avail, $feat, $desc, $elab)
         ? "Menu item #{$id} updated."
         : 'Invalid price format. Use numbers like 15.00.';
     header('Location: /staff', true, 303);

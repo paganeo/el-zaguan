@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 declare(strict_types=1);
 
@@ -12,18 +12,19 @@ use App\Support\Html;
 $currentPath = '/menu';
 $isHeroPage = false;
 require dirname(__DIR__) . '/partials/header.php';
-$olaClickUrl = $siteConfig['olaclick_menu_url'] ?? 'https://elzaguan.olaclick.menu/products';
+$whatsappUrl = $siteConfig['whatsapp_order_url'] ?? 'https://api.whatsapp.com/send?phone=50584636975';
+$deliveryInfo = $siteConfig['delivery_info'] ?? 'Dine-in, takeaway, and local delivery available.';
 ?>
 <main>
   <section class="page-hero">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <a href="/">Home</a><span>/</span><span>Our Menu</span>
     </nav>
-    <p class="eyebrow">Verified Catalog Â· <?= Html::e(Menu::VERIFIED_DATE) ?></p>
+    <p class="eyebrow">Verified Menu · Updated <?= Html::e(Menu::VERIFIED_DATE) ?></p>
     <h1>Our Menu</h1>
     <p class="page-hero-lead">
-      Grilled cuts, Nicaraguan specialties, seafood, traditional desserts, and refreshments.
-      All prices are listed in US dollars and synced from our database.
+      Select any dish to view its full description and kitchen preparation notes.
+      <?= Html::e($deliveryInfo) ?>
     </p>
   </section>
 
@@ -46,17 +47,17 @@ $olaClickUrl = $siteConfig['olaclick_menu_url'] ?? 'https://elzaguan.olaclick.me
         <?php if (empty($cat['items'])): ?>
           <div class="menu-item-row">
             <div>
-              <div class="menu-item-title"><h3>Selection Pending Verification</h3></div>
-              <p>Live items and pricing for this category are confirmed directly on <a class="inline-link" href="<?= Html::safeHref($olaClickUrl) ?>" target="_blank" rel="noopener noreferrer">OlaClick</a> or with our staff.</p>
+              <div class="menu-item-title"><h3>In-House Bar Selection</h3></div>
+              <p>Current cocktail and wine selections are available directly with our staff in the dining room or via WhatsApp.</p>
             </div>
-            <span class="menu-item-price">â€”</span>
+            <span class="menu-item-price">—</span>
           </div>
         <?php else: ?>
           <?php foreach ($cat['items'] as $item): ?>
             <article class="menu-item-row">
               <div>
                 <div class="menu-item-title">
-                  <h3><?= Html::e((string) $item['name']) ?></h3>
+                  <h3><a href="/menu/<?= Html::e((string) $item['slug']) ?>"><?= Html::e((string) $item['name']) ?></a></h3>
                   <?php if ((int) $item['is_featured'] === 1): ?>
                     <span class="tag-featured">House Specialty</span>
                   <?php endif; ?>
@@ -67,6 +68,9 @@ $olaClickUrl = $siteConfig['olaclick_menu_url'] ?? 'https://elzaguan.olaclick.me
                 <?php if ((string) $item['description'] !== ''): ?>
                   <p><?= Html::e((string) $item['description']) ?></p>
                 <?php endif; ?>
+                <p style="margin-top: 8px;">
+                  <a class="line-link" href="/menu/<?= Html::e((string) $item['slug']) ?>">View Description &amp; Preparation →</a>
+                </p>
               </div>
               <span class="menu-item-price">
                 <?= (string) $item['price_usd'] !== '' ? 'US$ ' . Html::e((string) $item['price_usd']) : 'Ask Staff' ?>
@@ -78,8 +82,8 @@ $olaClickUrl = $siteConfig['olaclick_menu_url'] ?? 'https://elzaguan.olaclick.me
     <?php endforeach; ?>
 
     <div class="hero-actions" style="margin-top: 48px;">
-      <a class="button button-copper" href="<?= Html::safeHref($olaClickUrl) ?>" target="_blank" rel="noopener noreferrer">Order Online via OlaClick â†—</a>
-      <a class="button button-dark" href="/#reservations">Reserve a Table â†’</a>
+      <a class="button button-copper" href="<?= Html::safeHref($whatsappUrl) ?>" target="_blank" rel="noopener noreferrer">Order via WhatsApp ↗</a>
+      <a class="button button-dark" href="/#reservations">Reserve a Table →</a>
     </div>
   </section>
 </main>

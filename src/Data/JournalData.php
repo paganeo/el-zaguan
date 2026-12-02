@@ -42,7 +42,7 @@ final class JournalData
                     ],
                     [
                         'heading' => 'Serving Both Locals and Travelers',
-                        'body' => 'Today, El Zaguán welcomes families, neighborhood regulars, and international visitors exploring Granada’s colonial streets, while extending the same menu to takeaway and local delivery through OlaClick.',
+                        'body' => 'Today, El Zaguán welcomes families, neighborhood regulars, and international visitors exploring Granada’s colonial streets, while extending the same menu to takeaway and direct local delivery.',
                     ],
                 ],
             ],
@@ -234,7 +234,7 @@ final class JournalData
                     ],
                     [
                         'heading' => 'Dine-In, Takeaway, or Local Delivery',
-                        'body' => 'Whether you prefer sitting down for a full grilled dinner, picking up takeaway, or ordering delivery to your accommodation via OlaClick, our menu is listed transparently in US dollars.',
+                        'body' => 'Whether you prefer sitting down for a full grilled dinner, picking up takeaway, or ordering delivery to your accommodation via WhatsApp, our menu is listed transparently in US dollars.',
                     ],
                 ],
             ],

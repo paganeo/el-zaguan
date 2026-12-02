@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 declare(strict_types=1);
 
@@ -63,7 +63,7 @@ $mapsUrl = $siteConfig['google_maps_url'] ?? 'https://www.google.com/maps/search
       <article>
         <span style="color: var(--copper);">03</span>
         <h3>Easy to Reach</h3>
-        <p>Find us directly on Av. la Sirena on the east side of Granada Cathedral, or order local delivery via OlaClick.</p>
+        <p>Find us directly on Av. la Sirena on the east side of Granada Cathedral, or order local delivery via WhatsApp.</p>
       </article>
     </div>
   </section>

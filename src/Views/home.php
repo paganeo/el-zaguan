@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Data\ReviewsData;
 use App\Support\Html;
 
 /**
@@ -21,14 +22,17 @@ $currentPath = '/';
 $isHeroPage = true;
 require __DIR__ . '/partials/header.php';
 
-$olaClickUrl = $siteConfig['olaclick_menu_url'] ?? 'https://elzaguan.olaclick.menu/products';
+$whatsappUrl = $siteConfig['whatsapp_order_url'] ?? 'https://api.whatsapp.com/send?phone=50584636975';
 $mapsUrl = $siteConfig['google_maps_url'] ?? 'https://www.google.com/maps/search/?api=1&query=11.93132936%2C-85.953472';
 $tripadvisorUrl = $siteConfig['tripadvisor_url'] ?? 'https://www.tripadvisor.es/Restaurant_Review-g580113-d1148320-Reviews-Restaurante_El_Zaguan-Granada_Granada_Department.html';
 $phone1 = $siteConfig['phone_primary'] ?? '+505 2552-2522';
 $phone2 = $siteConfig['phone_secondary'] ?? '+505 8886-6099';
+$deliveryInfo = $siteConfig['delivery_info'] ?? 'Dine-in, takeaway, and local delivery available (30–90 min estimated delivery, starting from US$ 0.75).';
 
 $todayMin = (new DateTimeImmutable('now', new DateTimeZone('America/Managua')))->format('Y-m-d');
 $maxDate = (new DateTimeImmutable('now', new DateTimeZone('America/Managua')))->modify('+90 days')->format('Y-m-d');
+$tripadvisorReviews = ReviewsData::tripadvisorReviews();
+$googleHighlights = ReviewsData::googleMapsHighlights();
 ?>
 <main>
   <!-- 2. Cinematic Hero -->
@@ -46,7 +50,7 @@ $maxDate = (new DateTimeImmutable('now', new DateTimeZone('America/Managua')))->
       </div>
       <div class="hero-meta-strip">
         <span>Av. la Sirena · Beside Granada Cathedral</span>
-        <span>Dine-In · Takeaway · OlaClick Delivery</span>
+        <span>Dine-In · Takeaway · Local Delivery</span>
       </div>
     </div>
     <div class="hero-photo-col">
@@ -76,8 +80,7 @@ $maxDate = (new DateTimeImmutable('now', new DateTimeZone('America/Managua')))->
         </p>
         <p>
           Whether you join us for an unhurried dinner in the historic center or order
-          through OlaClick for takeaway and local delivery, every dish reflects honest
-          craftsmanship.
+          for takeaway and local delivery via WhatsApp, every dish reflects honest craftsmanship.
         </p>
         <a class="line-link" href="/our-story">Read Our Story →</a>
       </div>
@@ -109,7 +112,7 @@ $maxDate = (new DateTimeImmutable('now', new DateTimeZone('America/Managua')))->
         </div>
         <figcaption class="food-caption">
           <span class="food-caption-cat">Steaks &amp; Grilled Meats</span>
-          <h3>House-Cut Grilled Steak</h3>
+          <h3><a href="/menu/filete-don-bernando">House-Cut Grilled Steak →</a></h3>
           <p>Plated steak medallion finished with a rich house reduction sauce, photographed directly at El Zaguán.</p>
         </figcaption>
       </figure>
@@ -123,7 +126,7 @@ $maxDate = (new DateTimeImmutable('now', new DateTimeZone('America/Managua')))->
           </div>
           <figcaption class="food-caption">
             <span class="food-caption-cat">Starters &amp; Nicaraguan Classics</span>
-            <h3>Traditional Starters</h3>
+            <h3><a href="/menu/vigoron-granadino">Traditional Starters →</a></h3>
             <p>Boiled yuca, crisp chicharrón, and cabbage slaw alongside house-made chorizo.</p>
           </figcaption>
         </figure>
@@ -136,7 +139,7 @@ $maxDate = (new DateTimeImmutable('now', new DateTimeZone('America/Managua')))->
           </div>
           <figcaption class="food-caption">
             <span class="food-caption-cat">From the Grill</span>
-            <h3>Shared Parrillada &amp; Cuts</h3>
+            <h3><a href="/menu/parrillada">Shared Parrillada &amp; Cuts →</a></h3>
             <p>Signature 8 oz cuts and mixed grill platters served hot from the kitchen.</p>
           </figcaption>
         </figure>
@@ -211,8 +214,7 @@ $maxDate = (new DateTimeImmutable('now', new DateTimeZone('America/Managua')))->
         <h2 style="margin-top: 18px;">Featured from the kitchen.</h2>
       </div>
       <p class="lead">
-        Every price below is synced from our database and verified against our live
-        OlaClick catalog. View all categories on the full menu page or order online.
+        Select any dish to view its full description and preparation notes. <?= Html::e($deliveryInfo) ?>
       </p>
     </div>
 
@@ -221,13 +223,15 @@ $maxDate = (new DateTimeImmutable('now', new DateTimeZone('America/Managua')))->
         <article class="menu-preview-row">
           <span class="menu-preview-cat"><?= Html::e((string) $item['category_name']) ?></span>
           <div>
-            <h3><?= Html::e((string) $item['name']) ?></h3>
+            <h3><a href="/menu/<?= Html::e((string) $item['slug']) ?>"><?= Html::e((string) $item['name']) ?></a></h3>
             <?php if ((string) $item['description'] !== ''): ?>
               <p><?= Html::e((string) $item['description']) ?></p>
             <?php endif; ?>
           </div>
           <span class="menu-preview-price">
-            <?= (string) $item['price_usd'] !== '' ? 'US$ ' . Html::e((string) $item['price_usd']) : 'Market' ?>
+            <a href="/menu/<?= Html::e((string) $item['slug']) ?>">
+              <?= (string) $item['price_usd'] !== '' ? 'US$ ' . Html::e((string) $item['price_usd']) : 'View →' ?>
+            </a>
           </span>
         </article>
       <?php endforeach; ?>
@@ -235,7 +239,7 @@ $maxDate = (new DateTimeImmutable('now', new DateTimeZone('America/Managua')))->
 
     <div class="hero-actions">
       <a class="button button-dark" href="/menu">View Complete Menu →</a>
-      <a class="button button-copper" href="<?= Html::safeHref($olaClickUrl) ?>" target="_blank" rel="noopener noreferrer">Order Online via OlaClick ↗</a>
+      <a class="button button-copper" href="<?= Html::safeHref($whatsappUrl) ?>" target="_blank" rel="noopener noreferrer">Order via WhatsApp ↗</a>
       <a class="line-link" href="/drinks-and-desserts">Drinks &amp; Desserts →</a>
     </div>
   </section>
@@ -264,32 +268,64 @@ $maxDate = (new DateTimeImmutable('now', new DateTimeZone('America/Managua')))->
     </div>
   </section>
 
-  <!-- 9 & 10. Guest Reviews + Private Dining & Events -->
-  <section class="reputation-events-band">
-    <div class="split-panel split-panel--cream">
-      <div class="section-label"><span>07</span> Guest Reviews</div>
-      <h2 style="margin-top: 18px;">Read verified diner feedback.</h2>
-      <p>
-        Instead of fabricated quotes, we link directly to our public profiles on
-        Tripadvisor and Google Maps so you can read independent traveler and local reviews.
-      </p>
+  <!-- 9. Guest Reviews (Tripadvisor & Google Maps in English) -->
+  <section class="editorial-section" id="reviews">
+    <div class="editorial-split-head">
+      <div>
+        <div class="section-label"><span>07</span> Guest Reviews</div>
+        <h2 style="margin-top: 18px;">Voices from Tripadvisor &amp; Google Maps.</h2>
+      </div>
       <div class="review-platforms">
-        <a class="button button-dark" href="/guest-reviews">Guest Reviews Page →</a>
-        <a class="button button-outline" href="<?= Html::safeHref($tripadvisorUrl) ?>" target="_blank" rel="noopener noreferrer">Tripadvisor ↗</a>
+        <a class="button button-dark" href="<?= Html::safeHref($tripadvisorUrl) ?>" target="_blank" rel="noopener noreferrer">Tripadvisor ↗</a>
+        <a class="button button-outline" href="<?= Html::safeHref($mapsUrl) ?>" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
+        <a class="line-link" href="/guest-reviews">All Guest Reviews →</a>
       </div>
     </div>
 
-    <div class="split-panel split-panel--ivory">
-      <div class="section-label"><span>08</span> Private Dining &amp; Catering</div>
-      <h2 style="margin-top: 18px;">Family gatherings, group dinners &amp; events.</h2>
+    <div class="grill-pillars" style="border-top-color: var(--line); margin-top: 0;">
+      <?php foreach ($tripadvisorReviews as $rev): ?>
+        <article style="border-right-color: var(--line);">
+          <span style="color: var(--copper); font-size: 11px; letter-spacing: .16em; text-transform: uppercase;">Tripadvisor · <?= Html::e($rev['date']) ?></span>
+          <h3 style="font-size: 28px; margin: 18px 0 12px;"><?= Html::e($rev['title']) ?></h3>
+          <p style="color: #4A453E; font-size: 14px; margin-bottom: 16px;">“<?= Html::e($rev['summary']) ?>”</p>
+          <p style="font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);">
+            <strong><?= Html::e($rev['author']) ?></strong> · <?= Html::e($rev['location']) ?>
+          </p>
+        </article>
+      <?php endforeach; ?>
+    </div>
+
+    <div style="margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;">
+      <?php foreach ($googleHighlights as $gh): ?>
+        <div>
+          <span style="font-size: 10px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--copper);">Google Maps Highlight</span>
+          <h4 style="font-size: 22px; margin: 8px 0 6px;"><?= Html::e($gh['topic']) ?></h4>
+          <p style="margin: 0; font-size: 13px; color: var(--muted);"><?= Html::e($gh['summary']) ?></p>
+        </div>
+      <?php endforeach; ?>
+    </div>
+  </section>
+
+  <!-- 10. Private Dining & Catering -->
+  <section class="reputation-events-band">
+    <div class="split-panel split-panel--cream">
+      <div class="section-label"><span>08</span> Private Dining &amp; Events</div>
+      <h2 style="margin-top: 18px;">Family gatherings &amp; group dining.</h2>
       <p>
-        Planning a celebration, business lunch, or group dinner in Granada? Share your
-        preferred date and details with our team for tailored coordination.
+        Hosting a family celebration, business lunch, or group evening in Granada?
+        Submit an inquiry to coordinate seating directly with our team.
       </p>
-      <div class="review-platforms">
-        <a class="button button-dark" href="/private-events">Private Events →</a>
-        <a class="button button-outline" href="/catering">Catering Services →</a>
-      </div>
+      <a class="button button-dark" href="/private-events">Inquire About Private Events →</a>
+    </div>
+
+    <div class="split-panel split-panel--ivory">
+      <div class="section-label"><span>09</span> Catering Services</div>
+      <h2 style="margin-top: 18px;">El Zaguán at your event.</h2>
+      <p>
+        Coordinate custom grilled platters, Nicaraguan starters, and desserts for
+        off-site events and celebrations in Granada.
+      </p>
+      <a class="button button-dark" href="/catering">Explore Catering →</a>
     </div>
   </section>
 
@@ -297,7 +333,7 @@ $maxDate = (new DateTimeImmutable('now', new DateTimeZone('America/Managua')))->
   <section class="reservations-band" id="reservations">
     <div class="reservations-grid">
       <div class="reservations-info">
-        <div class="section-label"><span>09</span> Location &amp; Reservations</div>
+        <div class="section-label"><span>10</span> Location &amp; Reservations</div>
         <h2 style="margin-top: 18px;">Request a table.</h2>
         <p class="reservations-lead">
           Submit your preferred date, time, and party size below. <strong>Please note:
@@ -305,9 +341,9 @@ $maxDate = (new DateTimeImmutable('now', new DateTimeZone('America/Managua')))->
           staff reviews and accepts it.</strong>
         </p>
         <p class="reservations-note">
-          Ordering food for takeaway or delivery? Use our
-          <a href="<?= Html::safeHref($olaClickUrl) ?>" target="_blank" rel="noopener noreferrer">OlaClick ordering menu</a>—a
-          table reservation is not an online food order.
+          Ordering food for takeaway or delivery? Message us directly on
+          <a href="<?= Html::safeHref($whatsappUrl) ?>" target="_blank" rel="noopener noreferrer">WhatsApp</a>—a
+          table reservation is not a delivery order.
         </p>
 
         <div class="phone-cards">
@@ -323,6 +359,7 @@ $maxDate = (new DateTimeImmutable('now', new DateTimeZone('America/Managua')))->
 
         <div class="hero-actions">
           <a class="button button-outline" href="<?= Html::safeHref($mapsUrl) ?>" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
+          <a class="button button-outline" href="<?= Html::safeHref($tripadvisorUrl) ?>" target="_blank" rel="noopener noreferrer">Tripadvisor ↗</a>
           <a class="line-link" href="/contact">Full Location &amp; Contact Page →</a>
         </div>
       </div>

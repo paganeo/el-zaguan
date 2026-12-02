@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 declare(strict_types=1);
 
@@ -12,7 +12,7 @@ use App\Support\Html;
 $currentPath = '/drinks-and-desserts';
 $isHeroPage = false;
 require dirname(__DIR__) . '/partials/header.php';
-$olaClickUrl = $siteConfig['olaclick_menu_url'] ?? 'https://elzaguan.olaclick.menu/products';
+$whatsappUrl = $siteConfig['whatsapp_order_url'] ?? 'https://api.whatsapp.com/send?phone=50584636975';
 ?>
 <main>
   <section class="page-hero">
@@ -30,12 +30,14 @@ $olaClickUrl = $siteConfig['olaclick_menu_url'] ?? 'https://elzaguan.olaclick.me
   <section class="editorial-section">
     <div class="menu-category-header">
       <h2>Nicaraguan Desserts</h2>
-      <p>Traditional sweets from our database menu</p>
+      <p>Select any dessert for full description and preparation notes</p>
     </div>
     <?php foreach ($dessertItems as $item): ?>
       <article class="menu-item-row">
         <div>
-          <div class="menu-item-title"><h3><?= Html::e((string) $item['name']) ?></h3></div>
+          <div class="menu-item-title">
+            <h3><a href="/menu/<?= Html::e((string) $item['slug']) ?>"><?= Html::e((string) $item['name']) ?></a></h3>
+          </div>
           <?php if ((string) $item['description'] !== ''): ?>
             <p><?= Html::e((string) $item['description']) ?></p>
           <?php endif; ?>
@@ -53,7 +55,9 @@ $olaClickUrl = $siteConfig['olaclick_menu_url'] ?? 'https://elzaguan.olaclick.me
     <?php foreach ($beverageItems as $item): ?>
       <article class="menu-item-row">
         <div>
-          <div class="menu-item-title"><h3><?= Html::e((string) $item['name']) ?></h3></div>
+          <div class="menu-item-title">
+            <h3><a href="/menu/<?= Html::e((string) $item['slug']) ?>"><?= Html::e((string) $item['name']) ?></a></h3>
+          </div>
           <?php if ((string) $item['description'] !== ''): ?>
             <p><?= Html::e((string) $item['description']) ?></p>
           <?php endif; ?>
@@ -63,11 +67,11 @@ $olaClickUrl = $siteConfig['olaclick_menu_url'] ?? 'https://elzaguan.olaclick.me
     <?php endforeach; ?>
 
     <p style="margin-top: 32px; font-size: 13px; color: var(--muted);">
-      Cocktails and alcoholic beverage offerings are confirmed directly in-house or via our live OlaClick catalog as updated.
+      Cocktails and bar selections are confirmed directly with our staff in the dining room.
     </p>
     <div class="hero-actions" style="margin-top: 24px;">
-      <a class="button button-copper" href="<?= Html::safeHref($olaClickUrl) ?>" target="_blank" rel="noopener noreferrer">Order Online â†—</a>
-      <a class="button button-outline" href="/menu">Full Menu â†’</a>
+      <a class="button button-copper" href="<?= Html::safeHref($whatsappUrl) ?>" target="_blank" rel="noopener noreferrer">Order via WhatsApp ↗</a>
+      <a class="button button-outline" href="/menu">Full Menu →</a>
     </div>
   </section>
 </main>

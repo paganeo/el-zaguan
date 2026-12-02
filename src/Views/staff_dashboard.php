@@ -179,7 +179,8 @@ use App\Support\Html;
                     <input type="hidden" name="csrf_token" value="<?= Html::e($csrfToken) ?>">
                     <input type="hidden" name="item_id" value="<?= (int) $item['id'] ?>">
                     <input type="text" name="price_usd" value="<?= Html::e((string) $item['price_usd']) ?>" placeholder="15.00" style="width:84px;">
-                    <input type="text" name="description" value="<?= Html::e((string) $item['description']) ?>" placeholder="Description" style="width:240px;">
+                    <input type="text" name="description" value="<?= Html::e((string) $item['description']) ?>" placeholder="Description" style="width:200px;">
+                    <input type="text" name="elaboration" value="<?= Html::e((string) ($item['elaboration'] ?? '')) ?>" placeholder="Preparation / Elaboration" style="width:240px;">
                     <label style="font-size:12px;"><input type="checkbox" name="is_available" value="1"<?= (int) $item['is_available'] === 1 ? ' checked' : '' ?>> Available</label>
                     <label style="font-size:12px;"><input type="checkbox" name="is_featured" value="1"<?= (int) $item['is_featured'] === 1 ? ' checked' : '' ?>> Featured</label>
                     <button type="submit" class="button button-dark button-sm">Update</button>

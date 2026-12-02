@@ -16,7 +16,7 @@ final class Menu
     public static function categoriesWithItems(PDO $pdo, bool $onlyAvailable = false): array
     {
         $cats = $pdo->query('SELECT id, slug, name, subtitle, sort_order FROM menu_categories WHERE is_active = 1 ORDER BY sort_order ASC, id ASC')->fetchAll();
-        $sql = 'SELECT id, category_id, name, description, price_usd, is_featured, is_available, image_path, sort_order
+        $sql = 'SELECT id, category_id, slug, name, description, elaboration, price_usd, is_featured, is_available, image_path, sort_order
                 FROM menu_items';
         if ($onlyAvailable) {
             $sql .= ' WHERE is_available = 1';
@@ -46,7 +46,7 @@ final class Menu
         }
         $placeholders = implode(',', array_fill(0, count($slugs), '?'));
         $stmt = $pdo->prepare(
-            "SELECT m.id, m.name, m.description, m.price_usd, m.is_featured, m.is_available, m.image_path, c.slug AS category_slug, c.name AS category_name
+            "SELECT m.id, m.slug, m.name, m.description, m.elaboration, m.price_usd, m.is_featured, m.is_available, m.image_path, c.slug AS category_slug, c.name AS category_name
              FROM menu_items m
              INNER JOIN menu_categories c ON c.id = m.category_id
              WHERE c.slug IN ({$placeholders}) AND m.is_available = 1
@@ -56,7 +56,42 @@ final class Menu
         return $stmt->fetchAll();
     }
 
-    public static function updateItem(PDO $pdo, int $id, string $priceUsd, bool $isAvailable, bool $isFeatured, string $description): bool
+    /**
+     * @return array<string, mixed>|null
+     */
+    public static function findBySlug(PDO $pdo, string $slug): ?array
+    {
+        $stmt = $pdo->prepare(
+            'SELECT m.id, m.category_id, m.slug, m.name, m.description, m.elaboration, m.price_usd, m.is_featured, m.is_available, m.image_path, c.slug AS category_slug, c.name AS category_name
+             FROM menu_items m
+             INNER JOIN menu_categories c ON c.id = m.category_id
+             WHERE m.slug = :slug
+             LIMIT 1'
+        );
+        $stmt->execute([':slug' => $slug]);
+        $row = $stmt->fetch();
+        return is_array($row) ? $row : null;
+    }
+
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    public static function relatedInCategory(PDO $pdo, int $categoryId, int $excludeId, int $limit = 4): array
+    {
+        $stmt = $pdo->prepare(
+            'SELECT id, slug, name, description, price_usd FROM menu_items
+             WHERE category_id = :cat_id AND id != :exclude_id AND is_available = 1
+             ORDER BY sort_order ASC, id ASC
+             LIMIT :lim'
+        );
+        $stmt->bindValue(':cat_id', $categoryId, PDO::PARAM_INT);
+        $stmt->bindValue(':exclude_id', $excludeId, PDO::PARAM_INT);
+        $stmt->bindValue(':lim', $limit, PDO::PARAM_INT);
+        $stmt->execute();
+        return $stmt->fetchAll();
+    }
+
+    public static function updateItem(PDO $pdo, int $id, string $priceUsd, bool $isAvailable, bool $isFeatured, string $description, string $elaboration = ''): bool
     {
         if ($id <= 0) {
             return false;
@@ -66,14 +101,16 @@ final class Menu
             return false;
         }
         $cleanDesc = mb_substr(trim($description), 0, 500);
+        $cleanElab = mb_substr(trim($elaboration), 0, 1000);
         $stmt = $pdo->prepare(
-            'UPDATE menu_items SET price_usd = :price, is_available = :avail, is_featured = :feat, description = :desc, updated_at = CURRENT_TIMESTAMP WHERE id = :id'
+            'UPDATE menu_items SET price_usd = :price, is_available = :avail, is_featured = :feat, description = :desc, elaboration = :elab, updated_at = CURRENT_TIMESTAMP WHERE id = :id'
         );
         return $stmt->execute([
             ':price' => $cleanPrice,
             ':avail' => $isAvailable ? 1 : 0,
             ':feat' => $isFeatured ? 1 : 0,
             ':desc' => $cleanDesc,
+            ':elab' => $cleanElab,
             ':id' => $id,
         ]);
     }

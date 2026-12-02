@@ -10,12 +10,13 @@ use App\Support\Html;
  * @var array<string, string> $siteConfig
  */
 $isHeroPage = $isHeroPage ?? false;
-$olaClickUrl = $siteConfig['olaclick_menu_url'] ?? 'https://elzaguan.olaclick.menu/products';
+$whatsappUrl = $siteConfig['whatsapp_order_url'] ?? 'https://api.whatsapp.com/send?phone=50584636975';
 $navItems = [
     '/menu' => 'Menu',
     '/steaks-and-grill' => 'Steaks & Grill',
     '/our-story' => 'Our Story',
     '/granada' => 'Granada',
+    '/guest-reviews' => 'Reviews',
     '/journal' => 'Journal',
     '/contact' => 'Contact',
 ];
@@ -37,8 +38,8 @@ $navItems = [
 
   <div class="header-actions">
     <a class="header-link" href="/#reservations">Reserve</a>
-    <a class="header-cta" href="<?= Html::safeHref($olaClickUrl) ?>" target="_blank" rel="noopener noreferrer">
-      Order Online <span aria-hidden="true">↗</span>
+    <a class="header-cta" href="<?= Html::safeHref($whatsappUrl) ?>" target="_blank" rel="noopener noreferrer">
+      Order WhatsApp <span aria-hidden="true">↗</span>
     </a>
     <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
       <span></span><span></span>
@@ -60,6 +61,6 @@ $navItems = [
     <a href="/journal">Journal</a>
     <a href="/contact">Location &amp; Contact</a>
     <a href="/#reservations">Reserve a Table</a>
-    <a href="<?= Html::safeHref($olaClickUrl) ?>" target="_blank" rel="noopener noreferrer">Order Online (OlaClick) ↗</a>
+    <a href="<?= Html::safeHref($whatsappUrl) ?>" target="_blank" rel="noopener noreferrer">Order via WhatsApp ↗</a>
   </nav>
 </div>

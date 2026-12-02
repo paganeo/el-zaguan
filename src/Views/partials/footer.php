@@ -7,10 +7,11 @@ use App\Support\Html;
 /**
  * @var array<string, string> $siteConfig
  */
-$olaClickUrl = $siteConfig['olaclick_menu_url'] ?? 'https://elzaguan.olaclick.menu/products';
+$whatsappUrl = $siteConfig['whatsapp_order_url'] ?? 'https://api.whatsapp.com/send?phone=50584636975';
 $instagramUrl = $siteConfig['instagram_url'] ?? 'https://www.instagram.com/elzaguan_granada/';
 $facebookUrl = $siteConfig['facebook_url'] ?? 'https://www.facebook.com/ElZaguanNic';
 $tripadvisorUrl = $siteConfig['tripadvisor_url'] ?? 'https://www.tripadvisor.es/Restaurant_Review-g580113-d1148320-Reviews-Restaurante_El_Zaguan-Granada_Granada_Department.html';
+$mapsUrl = $siteConfig['google_maps_url'] ?? 'https://www.google.com/maps/search/?api=1&query=11.93132936%2C-85.953472';
 $phone1 = $siteConfig['phone_primary'] ?? '+505 2552-2522';
 $phone2 = $siteConfig['phone_secondary'] ?? '+505 8886-6099';
 ?>
@@ -38,7 +39,7 @@ $phone2 = $siteConfig['phone_secondary'] ?? '+505 8886-6099';
         <li><a href="/menu">Our Menu</a></li>
         <li><a href="/steaks-and-grill">Steaks &amp; The Grill</a></li>
         <li><a href="/drinks-and-desserts">Drinks &amp; Desserts</a></li>
-        <li><a href="<?= Html::safeHref($olaClickUrl) ?>" target="_blank" rel="noopener noreferrer">Order Online ↗</a></li>
+        <li><a href="<?= Html::safeHref($whatsappUrl) ?>" target="_blank" rel="noopener noreferrer">Order via WhatsApp ↗</a></li>
       </ul>
     </div>
 
@@ -65,9 +66,10 @@ $phone2 = $siteConfig['phone_secondary'] ?? '+505 8886-6099';
 
   <div class="footer-bottom">
     <div class="footer-social">
+      <a href="<?= Html::safeHref($tripadvisorUrl) ?>" target="_blank" rel="noopener noreferrer">Tripadvisor ↗</a>
+      <a href="<?= Html::safeHref($mapsUrl) ?>" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
       <a href="<?= Html::safeHref($instagramUrl) ?>" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
       <a href="<?= Html::safeHref($facebookUrl) ?>" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
-      <a href="<?= Html::safeHref($tripadvisorUrl) ?>" target="_blank" rel="noopener noreferrer">Tripadvisor ↗</a>
       <a href="/staff/login">Staff Portal</a>
     </div>
     <p>© <?= date('Y') ?> Restaurante El Zaguán · Granada, Nicaragua</p>
