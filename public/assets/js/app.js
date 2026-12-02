@@ -1,4 +1,36 @@
 document.addEventListener('DOMContentLoaded', function () {
+  // Initialize Lucide icons
+  if (window.lucide && typeof window.lucide.createIcons === 'function') {
+    window.lucide.createIcons();
+  }
+
+  // Editorial intro preloader animation (runs once per session, skipped if reduced motion)
+  var preloader = document.getElementById('ez-preloader');
+  if (preloader) {
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var alreadySeen = false;
+    try {
+      alreadySeen = window.sessionStorage.getItem('ez_intro_seen') === '1';
+    } catch (e) {}
+
+    if (reduced || alreadySeen) {
+      preloader.classList.add('is-dismissed');
+      setTimeout(function () {
+        preloader.remove();
+      }, 50);
+    } else {
+      try {
+        window.sessionStorage.setItem('ez_intro_seen', '1');
+      } catch (e) {}
+      setTimeout(function () {
+        preloader.classList.add('is-leaving');
+        setTimeout(function () {
+          preloader.remove();
+        }, 780);
+      }, 1450);
+    }
+  }
+
   // Mobile navigation drawer
   var toggle = document.querySelector('.nav-toggle');
   var drawer = document.getElementById('mobile-drawer');
@@ -19,7 +51,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // Menu category smooth navigation
   var tabs = document.querySelectorAll('[data-menu-tab]');
   if (tabs.length) {
-    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     tabs.forEach(function (tab) {
       tab.addEventListener('click', function (e) {
         var targetId = tab.getAttribute('data-menu-tab');
@@ -28,7 +60,7 @@ document.addEventListener('DOMContentLoaded', function () {
           e.preventDefault();
           tabs.forEach(function (t) { t.classList.remove('is-active'); });
           tab.classList.add('is-active');
-          targetEl.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+          targetEl.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
         }
       });
     });

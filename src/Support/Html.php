@@ -15,11 +15,30 @@ final class Html
 
     public static function url(string $path = '/'): string
     {
-        if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://')) {
+        if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://') || str_starts_with($path, '#')) {
             return $path;
         }
-        $normalized = str_starts_with($path, '/') ? $path : '/' . $path;
-        return self::SITE_ORIGIN . $normalized;
+
+        $fragment = '';
+        $hashPos = strpos($path, '#');
+        if ($hashPos !== false) {
+            $fragment = substr($path, $hashPos);
+            $path = substr($path, 0, $hashPos);
+        }
+
+        $query = '';
+        $qPos = strpos($path, '?');
+        if ($qPos !== false) {
+            $query = substr($path, $qPos);
+            $path = substr($path, 0, $qPos);
+        }
+
+        $normalized = $path === '' ? '/' : (str_starts_with($path, '/') ? $path : '/' . $path);
+        if ($normalized !== '/' && !str_ends_with($normalized, '/') && !str_contains(basename($normalized), '.')) {
+            $normalized .= '/';
+        }
+
+        return self::SITE_ORIGIN . $normalized . $query . $fragment;
     }
 
     public static function asset(string $path): string

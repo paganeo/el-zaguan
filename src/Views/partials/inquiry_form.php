@@ -90,7 +90,7 @@ $showEventFields = $showEventFields ?? true;
     </div>
 
     <button type="submit" class="button button-dark form-submit">
-      <?= Html::e($submitLabel) ?> <span aria-hidden="true">→</span>
+      <?= Html::e($submitLabel) ?> <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i>
     </button>
   </form>
 </div>

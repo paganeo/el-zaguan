@@ -38,7 +38,7 @@ $whatsappUrl = $siteConfig['whatsapp_order_url'] ?? 'https://api.whatsapp.com/se
         </div>
         <figcaption class="food-caption">
           <span class="food-caption-cat">Signature Steakhouse</span>
-          <h3><a href="https://elzaguangranada.com/menu/filete-jalapeno-8onz">Filete Jalapeño 8 oz →</a></h3>
+          <h3><a href="https://elzaguangranada.com/menu/filete-jalapeno-8onz/">Filete Jalapeño 8 oz <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a></h3>
           <p>Beef fillet finished with jalapeño sauce, oven-broiled plantain, and potato.</p>
         </figcaption>
       </figure>
@@ -56,8 +56,8 @@ $whatsappUrl = $siteConfig['whatsapp_order_url'] ?? 'https://api.whatsapp.com/se
           Nicaraguan sides for a balanced dining experience in Granada.
         </p>
         <div class="hero-actions" style="margin-top: 12px;">
-          <a class="button button-dark" href="https://elzaguangranada.com/#reservations">Reserve a Table →</a>
-          <a class="button button-copper" href="<?= Html::safeHref($whatsappUrl) ?>" target="_blank" rel="noopener noreferrer">Order via WhatsApp ↗</a>
+          <a class="button button-dark" href="https://elzaguangranada.com/#reservations">Reserve a Table <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
+          <a class="button button-copper" href="<?= Html::safeHref($whatsappUrl) ?>" target="_blank" rel="noopener noreferrer">Order via WhatsApp <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a>
         </div>
       </div>
     </div>
@@ -72,7 +72,7 @@ $whatsappUrl = $siteConfig['whatsapp_order_url'] ?? 'https://api.whatsapp.com/se
       <article class="menu-item-row">
         <div>
           <div class="menu-item-title">
-            <h3><a href="https://elzaguangranada.com/menu/<?= Html::e((string) $item['slug']) ?>"><?= Html::e((string) $item['name']) ?></a></h3>
+            <h3><a href="https://elzaguangranada.com/menu/<?= Html::e((string) $item['slug']) ?>/"><?= Html::e((string) $item['name']) ?></a></h3>
             <?php if ((int) $item['is_featured'] === 1): ?>
               <span class="tag-featured">House Specialty</span>
             <?php endif; ?>

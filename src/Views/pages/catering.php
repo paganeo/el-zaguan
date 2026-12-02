@@ -27,7 +27,7 @@ $phone2 = $siteConfig['phone_secondary'] ?? '+505 8886-6099';
     <p class="eyebrow">Off-Site &amp; Group Service</p>
     <h1>Catering Inquiries</h1>
     <p class="page-hero-lead">
-      Bring the flavors of El ZaguÃ¡nâ€™s grilled meats and Nicaraguan dishes to your
+      Bring the flavors of El Zaguán’s grilled meats and Nicaraguan dishes to your
       family celebration, reception, or corporate gathering in Granada.
     </p>
   </section>

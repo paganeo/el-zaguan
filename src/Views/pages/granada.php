@@ -18,11 +18,11 @@ $mapsUrl = $siteConfig['google_maps_url'] ?? ReviewsData::GOOGLE_MAPS_PLACE_URL;
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <a href="https://elzaguangranada.com/">Home</a><span>/</span><span>Granada, Nicaragua</span>
     </nav>
-    <p class="eyebrow">Historic Center Â· Destination Guide</p>
+    <p class="eyebrow">Historic Center · Destination Guide</p>
     <h1>Dining in Granada, Nicaragua</h1>
     <p class="page-hero-lead">
-      Located on Av. la Sirena beside Granada Cathedral, Restaurante El ZaguÃ¡n places you
-      at the center of Nicaraguaâ€™s historic colonial city.
+      Located on Av. la Sirena beside Granada Cathedral, Restaurante El Zaguán places you
+      at the center of Nicaragua’s historic colonial city.
     </p>
   </section>
 
@@ -38,13 +38,13 @@ $mapsUrl = $siteConfig['google_maps_url'] ?? ReviewsData::GOOGLE_MAPS_PLACE_URL;
       <p class="kicker kicker-light">Beside the Cathedral</p>
       <h2>Colonial streets, local gastronomy, and warm evenings.</h2>
       <p>
-        Granadaâ€™s historic center is known for its colorful colonial facades, central
-        plazas, and walkable streets surrounding the Cathedral. Stopping at El ZaguÃ¡n
+        Granada’s historic center is known for its colorful colonial facades, central
+        plazas, and walkable streets surrounding the Cathedral. Stopping at El Zaguán
         connects a day of sightseeing with grilled meats and traditional Nicaraguan plates.
       </p>
       <div class="hero-actions">
-        <a class="button button-light" href="<?= Html::safeHref($mapsUrl) ?>" target="_blank" rel="noopener noreferrer">Open in Google Maps â†—</a>
-        <a class="button button-outline-light" href="https://elzaguangranada.com/journal/dining-guide-granada-nicaragua">Read Traveler Dining Guide â†’</a>
+        <a class="button button-light" href="<?= Html::safeHref($mapsUrl) ?>" target="_blank" rel="noopener noreferrer">Open in Google Maps <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a>
+        <a class="button button-outline-light" href="https://elzaguangranada.com/journal/dining-guide-granada-nicaragua/">Read Traveler Dining Guide <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
       </div>
     </div>
   </section>
@@ -54,12 +54,12 @@ $mapsUrl = $siteConfig['google_maps_url'] ?? ReviewsData::GOOGLE_MAPS_PLACE_URL;
       <article style="border-right-color: var(--line);">
         <span style="color: var(--copper);">01</span>
         <h3>Colonial Heritage</h3>
-        <p>Explore the plazas, historic churches, and architecture of Granadaâ€™s central district before or after your meal.</p>
+        <p>Explore the plazas, historic churches, and architecture of Granada’s central district before or after your meal.</p>
       </article>
       <article style="border-right-color: var(--line);">
         <span style="color: var(--copper);">02</span>
         <h3>Nicaraguan Food Culture</h3>
-        <p>Experience staples like VigorÃ³n Granadino, house chorizo, churrasco, and PÃ­o V in a family-run dining room.</p>
+        <p>Experience staples like Vigorón Granadino, house chorizo, churrasco, and Pío V in a family-run dining room.</p>
       </article>
       <article>
         <span style="color: var(--copper);">03</span>

@@ -45,7 +45,7 @@ $googleReviews = ReviewsData::googleMapsReviews();
         local flavors and warm hospitality since 2001.
       </p>
       <div class="hero-actions">
-        <a class="button button-light" href="https://elzaguangranada.com/menu">Explore Our Menu <span aria-hidden="true">→</span></a>
+        <a class="button button-light" href="https://elzaguangranada.com/menu/">Explore Our Menu <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
         <a class="button button-outline-light" href="#reservations">Reserve a Table</a>
       </div>
       <div class="hero-meta-strip">
@@ -82,7 +82,7 @@ $googleReviews = ReviewsData::googleMapsReviews();
           Whether you join us for an unhurried dinner in the historic center or order
           for takeaway and local delivery via WhatsApp, every dish reflects honest craftsmanship.
         </p>
-        <a class="line-link" href="https://elzaguangranada.com/our-story">Read Our Story →</a>
+        <a class="line-link" href="https://elzaguangranada.com/our-story/">Read Our Story <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
       </div>
     </div>
   </section>
@@ -112,7 +112,7 @@ $googleReviews = ReviewsData::googleMapsReviews();
         </div>
         <figcaption class="food-caption">
           <span class="food-caption-cat">Steaks &amp; Grilled Meats</span>
-          <h3><a href="https://elzaguangranada.com/menu/churrasco-maya-8onz">Churrasco Maya 8 oz →</a></h3>
+          <h3><a href="https://elzaguangranada.com/menu/churrasco-maya-8onz/">Churrasco Maya 8 oz <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a></h3>
           <p>Grilled churrasco cut paired with house-made chorizo and traditional sides.</p>
         </figcaption>
       </figure>
@@ -129,7 +129,7 @@ $googleReviews = ReviewsData::googleMapsReviews();
           </div>
           <figcaption class="food-caption">
             <span class="food-caption-cat">Signature Tenderloin</span>
-            <h3><a href="https://elzaguangranada.com/menu/filete-jalapeno-8onz">Filete Jalapeño 8 oz →</a></h3>
+            <h3><a href="https://elzaguangranada.com/menu/filete-jalapeno-8onz/">Filete Jalapeño 8 oz <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a></h3>
             <p>Beef fillet finished with jalapeño sauce, oven-broiled plantain, and potato.</p>
           </figcaption>
         </figure>
@@ -145,7 +145,7 @@ $googleReviews = ReviewsData::googleMapsReviews();
           </div>
           <figcaption class="food-caption">
             <span class="food-caption-cat">Starters &amp; Seafood</span>
-            <h3><a href="https://elzaguangranada.com/menu/ceviche">Fresh Ceviche →</a></h3>
+            <h3><a href="https://elzaguangranada.com/menu/ceviche/">Fresh Ceviche <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a></h3>
             <p>Citrus-cured seafood with avocado, red onion, and sweet corn.</p>
           </figcaption>
         </figure>
@@ -164,7 +164,7 @@ $googleReviews = ReviewsData::googleMapsReviews();
           and Nicaraguan cuisine. Over more than two decades beside the Cathedral, our
           commitment has remained straightforward: welcoming service and dependable flavor.
         </p>
-        <a class="button button-light" href="https://elzaguangranada.com/our-story">Explore Our Heritage →</a>
+        <a class="button button-light" href="https://elzaguangranada.com/our-story/">Explore Our Heritage <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
       </div>
 
       <div class="story-milestones">
@@ -189,7 +189,7 @@ $googleReviews = ReviewsData::googleMapsReviews();
         <h2 style="margin-top: 18px;">Precision, heat, and Nicaraguan character.</h2>
       </div>
       <div>
-        <a class="button button-copper" href="https://elzaguangranada.com/steaks-and-grill">Read About Our Grill →</a>
+        <a class="button button-copper" href="https://elzaguangranada.com/steaks-and-grill/">Read About Our Grill <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
       </div>
     </div>
 
@@ -229,13 +229,13 @@ $googleReviews = ReviewsData::googleMapsReviews();
         <article class="menu-preview-row">
           <span class="menu-preview-cat"><?= Html::e((string) $item['category_name']) ?></span>
           <div>
-            <h3><a href="https://elzaguangranada.com/menu/<?= Html::e((string) $item['slug']) ?>"><?= Html::e((string) $item['name']) ?></a></h3>
+            <h3><a href="https://elzaguangranada.com/menu/<?= Html::e((string) $item['slug']) ?>/"><?= Html::e((string) $item['name']) ?></a></h3>
             <?php if ((string) $item['description'] !== ''): ?>
               <p><?= Html::e((string) $item['description']) ?></p>
             <?php endif; ?>
           </div>
           <span class="menu-preview-price">
-            <a href="https://elzaguangranada.com/menu/<?= Html::e((string) $item['slug']) ?>">
+            <a href="https://elzaguangranada.com/menu/<?= Html::e((string) $item['slug']) ?>/">
               <?= (string) $item['price_usd'] !== '' ? 'US$ ' . Html::e((string) $item['price_usd']) : 'View →' ?>
             </a>
           </span>
@@ -244,9 +244,9 @@ $googleReviews = ReviewsData::googleMapsReviews();
     </div>
 
     <div class="hero-actions">
-      <a class="button button-dark" href="https://elzaguangranada.com/menu">View Complete Menu →</a>
-      <a class="button button-copper" href="<?= Html::safeHref($whatsappUrl) ?>" target="_blank" rel="noopener noreferrer">Order via WhatsApp ↗</a>
-      <a class="line-link" href="https://elzaguangranada.com/drinks-and-desserts">Drinks &amp; Desserts →</a>
+      <a class="button button-dark" href="https://elzaguangranada.com/menu/">View Complete Menu <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
+      <a class="button button-copper" href="<?= Html::safeHref($whatsappUrl) ?>" target="_blank" rel="noopener noreferrer">Order via WhatsApp <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a>
+      <a class="line-link" href="https://elzaguangranada.com/drinks-and-desserts/">Drinks &amp; Desserts <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
     </div>
   </section>
 
@@ -269,7 +269,7 @@ $googleReviews = ReviewsData::googleMapsReviews();
         for an authentic Nicaraguan meal.
       </p>
       <div>
-        <a class="button button-light" href="https://elzaguangranada.com/granada">Explore Granada Guide →</a>
+        <a class="button button-light" href="https://elzaguangranada.com/granada/">Explore Granada Guide <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
       </div>
     </div>
   </section>
@@ -282,9 +282,9 @@ $googleReviews = ReviewsData::googleMapsReviews();
         <h2 style="margin-top: 18px;">Voices from Tripadvisor &amp; Google Maps.</h2>
       </div>
       <div class="review-platforms">
-        <a class="button button-dark" href="<?= Html::safeHref($tripadvisorUrl) ?>" target="_blank" rel="noopener noreferrer">Tripadvisor ↗</a>
-        <a class="button button-outline" href="<?= Html::safeHref($mapsUrl) ?>" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
-        <a class="line-link" href="https://elzaguangranada.com/guest-reviews">All Guest Reviews →</a>
+        <a class="button button-dark" href="<?= Html::safeHref($tripadvisorUrl) ?>" target="_blank" rel="noopener noreferrer">Tripadvisor <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a>
+        <a class="button button-outline" href="<?= Html::safeHref($mapsUrl) ?>" target="_blank" rel="noopener noreferrer">Google Maps <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a>
+        <a class="line-link" href="https://elzaguangranada.com/guest-reviews/">All Guest Reviews <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
       </div>
     </div>
 
@@ -321,7 +321,7 @@ $googleReviews = ReviewsData::googleMapsReviews();
         Hosting a family celebration, business lunch, or group evening in Granada?
         Submit an inquiry to coordinate seating directly with our team.
       </p>
-      <a class="button button-dark" href="https://elzaguangranada.com/private-events">Inquire About Private Events →</a>
+      <a class="button button-dark" href="https://elzaguangranada.com/private-events/">Inquire About Private Events <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
     </div>
 
     <div class="split-panel split-panel--ivory">
@@ -331,7 +331,7 @@ $googleReviews = ReviewsData::googleMapsReviews();
         Coordinate custom grilled platters, Nicaraguan starters, and desserts for
         off-site events and celebrations in Granada.
       </p>
-      <a class="button button-dark" href="https://elzaguangranada.com/catering">Explore Catering →</a>
+      <a class="button button-dark" href="https://elzaguangranada.com/catering/">Explore Catering <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
     </div>
   </section>
 
@@ -364,9 +364,9 @@ $googleReviews = ReviewsData::googleMapsReviews();
         </div>
 
         <div class="hero-actions">
-          <a class="button button-outline" href="<?= Html::safeHref($mapsUrl) ?>" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
-          <a class="button button-outline" href="<?= Html::safeHref($tripadvisorUrl) ?>" target="_blank" rel="noopener noreferrer">Tripadvisor ↗</a>
-          <a class="line-link" href="https://elzaguangranada.com/contact">Full Location &amp; Contact Page →</a>
+          <a class="button button-outline" href="<?= Html::safeHref($mapsUrl) ?>" target="_blank" rel="noopener noreferrer">Google Maps <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a>
+          <a class="button button-outline" href="<?= Html::safeHref($tripadvisorUrl) ?>" target="_blank" rel="noopener noreferrer">Tripadvisor <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a>
+          <a class="line-link" href="https://elzaguangranada.com/contact/">Full Location &amp; Contact Page <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
         </div>
       </div>
 
@@ -452,7 +452,7 @@ $googleReviews = ReviewsData::googleMapsReviews();
           </p>
 
           <button type="submit" class="button button-dark form-submit">
-            Send Reservation Request <span aria-hidden="true">→</span>
+            Send Reservation Request <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i>
           </button>
         </form>
       </div>

@@ -47,7 +47,7 @@ $googleReviews = ReviewsData::googleMapsReviews();
           </div>
           <h3><?= Html::e($gr['author']) ?></h3>
           <p>“<?= Html::e($gr['summary']) ?>”</p>
-          <a class="line-link" href="<?= Html::safeHref($mapsUrl) ?>" target="_blank" rel="noopener noreferrer">Read on Google Maps ↗</a>
+          <a class="line-link" href="<?= Html::safeHref($mapsUrl) ?>" target="_blank" rel="noopener noreferrer">Read on Google Maps <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a>
         </article>
       <?php endforeach; ?>
     </div>
@@ -73,14 +73,14 @@ $googleReviews = ReviewsData::googleMapsReviews();
           <p style="font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); flex: 0;">
             <strong><?= Html::e($rev['author']) ?></strong>
           </p>
-          <a class="line-link" href="<?= Html::safeHref($tripadvisorUrl) ?>" target="_blank" rel="noopener noreferrer">Read on Tripadvisor ↗</a>
+          <a class="line-link" href="<?= Html::safeHref($tripadvisorUrl) ?>" target="_blank" rel="noopener noreferrer">Read on Tripadvisor <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a>
         </article>
       <?php endforeach; ?>
     </div>
 
     <div class="hero-actions" style="margin-top: 40px;">
-      <a class="button button-dark" href="<?= Html::safeHref($mapsUrl) ?>" target="_blank" rel="noopener noreferrer">Open Google Maps Listing ↗</a>
-      <a class="button button-outline" href="<?= Html::safeHref($tripadvisorUrl) ?>" target="_blank" rel="noopener noreferrer">Open Tripadvisor ↗</a>
+      <a class="button button-dark" href="<?= Html::safeHref($mapsUrl) ?>" target="_blank" rel="noopener noreferrer">Open Google Maps Listing <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a>
+      <a class="button button-outline" href="<?= Html::safeHref($tripadvisorUrl) ?>" target="_blank" rel="noopener noreferrer">Open Tripadvisor <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a>
     </div>
   </section>
 </main>

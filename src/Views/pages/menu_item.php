@@ -20,8 +20,8 @@ $deliveryInfo = $siteConfig['delivery_info'] ?? 'Dine-in, takeaway, and local de
   <section class="page-hero">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <a href="https://elzaguangranada.com/">Home</a><span>/</span>
-      <a href="https://elzaguangranada.com/menu">Our Menu</a><span>/</span>
-      <a href="https://elzaguangranada.com/menu#cat-<?= Html::e((string) $item['category_slug']) ?>"><?= Html::e((string) $item['category_name']) ?></a><span>/</span>
+      <a href="https://elzaguangranada.com/menu/">Our Menu</a><span>/</span>
+      <a href="https://elzaguangranada.com/menu/#cat-<?= Html::e((string) $item['category_slug']) ?>"><?= Html::e((string) $item['category_name']) ?></a><span>/</span>
       <span><?= Html::e((string) $item['name']) ?></span>
     </nav>
     <p class="eyebrow"><?= Html::e((string) $item['category_name']) ?></p>
@@ -79,8 +79,8 @@ $deliveryInfo = $siteConfig['delivery_info'] ?? 'Dine-in, takeaway, and local de
             <?= Html::e($deliveryInfo) ?>
           </p>
           <div class="hero-actions">
-            <a class="button button-dark" href="https://elzaguangranada.com/#reservations">Reserve a Table →</a>
-            <a class="button button-copper" href="<?= Html::safeHref($whatsappUrl) ?>" target="_blank" rel="noopener noreferrer">Order via WhatsApp ↗</a>
+            <a class="button button-dark" href="https://elzaguangranada.com/#reservations">Reserve a Table <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
+            <a class="button button-copper" href="<?= Html::safeHref($whatsappUrl) ?>" target="_blank" rel="noopener noreferrer">Order via WhatsApp <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a>
           </div>
         </div>
       </div>
@@ -91,20 +91,20 @@ $deliveryInfo = $siteConfig['delivery_info'] ?? 'Dine-in, takeaway, and local de
     <section class="editorial-section editorial-section--deep">
       <div class="menu-category-header">
         <h2>More in <?= Html::e((string) $item['category_name']) ?></h2>
-        <a class="line-link" href="https://elzaguangranada.com/menu#cat-<?= Html::e((string) $item['category_slug']) ?>">View Category →</a>
+        <a class="line-link" href="https://elzaguangranada.com/menu/#cat-<?= Html::e((string) $item['category_slug']) ?>">View Category <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
       </div>
       <?php foreach ($relatedItems as $rel): ?>
         <article class="menu-item-row">
           <div>
             <div class="menu-item-title">
-              <h3><a href="https://elzaguangranada.com/menu/<?= Html::e((string) $rel['slug']) ?>"><?= Html::e((string) $rel['name']) ?></a></h3>
+              <h3><a href="https://elzaguangranada.com/menu/<?= Html::e((string) $rel['slug']) ?>/"><?= Html::e((string) $rel['name']) ?></a></h3>
             </div>
             <?php if ((string) $rel['description'] !== ''): ?>
               <p><?= Html::e((string) $rel['description']) ?></p>
             <?php endif; ?>
           </div>
           <span class="menu-item-price">
-            <a href="https://elzaguangranada.com/menu/<?= Html::e((string) $rel['slug']) ?>">
+            <a href="https://elzaguangranada.com/menu/<?= Html::e((string) $rel['slug']) ?>/">
               <?= (string) $rel['price_usd'] !== '' ? 'US$ ' . Html::e((string) $rel['price_usd']) : 'View →' ?>
             </a>
           </span>

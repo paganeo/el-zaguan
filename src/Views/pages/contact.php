@@ -77,16 +77,16 @@ $facebookUrl = $siteConfig['facebook_url'] ?? 'https://www.facebook.com/ElZaguan
           <div class="detail-row" style="display:grid; grid-template-columns: 120px 1fr; gap:20px; padding:18px 0; border-bottom:1px solid var(--line);">
             <span style="font-size:10px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--copper);">Profiles</span>
             <p style="margin:0; font-family:var(--font-display); font-size:19px;">
-              <a class="inline-link" href="<?= Html::safeHref($tripadvisorUrl) ?>" target="_blank" rel="noopener noreferrer">Tripadvisor ↗</a> ·
-              <a class="inline-link" href="<?= Html::safeHref($instagramUrl) ?>" target="_blank" rel="noopener noreferrer">Instagram ↗</a> ·
-              <a class="inline-link" href="<?= Html::safeHref($facebookUrl) ?>" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+              <a class="inline-link" href="<?= Html::safeHref($tripadvisorUrl) ?>" target="_blank" rel="noopener noreferrer">Tripadvisor <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a> ·
+              <a class="inline-link" href="<?= Html::safeHref($instagramUrl) ?>" target="_blank" rel="noopener noreferrer">Instagram <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a> ·
+              <a class="inline-link" href="<?= Html::safeHref($facebookUrl) ?>" target="_blank" rel="noopener noreferrer">Facebook <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a>
             </p>
           </div>
         </div>
 
         <div class="hero-actions" style="margin-top: 28px;">
-          <a class="button button-dark" href="<?= Html::safeHref($mapsUrl) ?>" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
-          <a class="button button-outline" href="<?= Html::safeHref($wazeUrl) ?>" target="_blank" rel="noopener noreferrer">Waze Directions ↗</a>
+          <a class="button button-dark" href="<?= Html::safeHref($mapsUrl) ?>" target="_blank" rel="noopener noreferrer">Google Maps <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a>
+          <a class="button button-outline" href="<?= Html::safeHref($wazeUrl) ?>" target="_blank" rel="noopener noreferrer">Waze Directions <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a>
         </div>
       </div>
 

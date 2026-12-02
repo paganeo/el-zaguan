@@ -17,7 +17,7 @@ require dirname(__DIR__) . '/partials/header.php';
   <section class="page-hero">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <a href="https://elzaguangranada.com/">Home</a><span>/</span>
-      <a href="https://elzaguangranada.com/journal">Journal</a><span>/</span>
+      <a href="https://elzaguangranada.com/journal/">Journal</a><span>/</span>
       <span><?= Html::e((string) $article['category']) ?></span>
     </nav>
     <div class="journal-meta" style="color: var(--copper-light);">
@@ -38,8 +38,8 @@ require dirname(__DIR__) . '/partials/header.php';
     <?php endforeach; ?>
 
     <div style="margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line); display: flex; gap: 18px; flex-wrap: wrap;">
-      <a class="button button-dark" href="https://elzaguangranada.com/#reservations">Reserve a Table â†’</a>
-      <a class="button button-outline" href="https://elzaguangranada.com/menu">Explore Our Menu â†’</a>
+      <a class="button button-dark" href="https://elzaguangranada.com/#reservations">Reserve a Table <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
+      <a class="button button-outline" href="https://elzaguangranada.com/menu/">Explore Our Menu <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
     </div>
   </article>
 
@@ -52,9 +52,9 @@ require dirname(__DIR__) . '/partials/header.php';
             <span><?= Html::e((string) $rel['category']) ?></span>
             <span><?= Html::e((string) $rel['reading_time']) ?></span>
           </div>
-          <h3><a href="https://elzaguangranada.com/journal/<?= Html::e((string) $rel['slug']) ?>"><?= Html::e((string) $rel['title']) ?></a></h3>
+          <h3><a href="https://elzaguangranada.com/journal/<?= Html::e((string) $rel['slug']) ?>/"><?= Html::e((string) $rel['title']) ?></a></h3>
           <p><?= Html::e((string) $rel['excerpt']) ?></p>
-          <a class="line-link" href="https://elzaguangranada.com/journal/<?= Html::e((string) $rel['slug']) ?>">Read Article â†’</a>
+          <a class="line-link" href="https://elzaguangranada.com/journal/<?= Html::e((string) $rel['slug']) ?>/">Read Article <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
         </article>
       <?php endforeach; ?>
     </div>

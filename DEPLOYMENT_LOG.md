@@ -75,3 +75,15 @@
 
 ### Verification & Deployment
 - Verified `TOTAL_MENU_ITEMS=68`, clean `php -l`, local git commit, and SFTP upload to `159.69.37.190`.
+
+## 2026-12-02 (Update 7) — Calligraphic Vector Logo, Preloader Animation, Custom Scrollbar, Lucide Icons & Trailing Slashes
+
+### Changes Included
+- Created infinitely sharp vector calligraphic SVG logos (`public/assets/brand/el-zaguan-logo.svg` and `el-zaguan-logo-dark.svg`) based on the restaurant's script wordmark.
+- Added an editorial SVG stroke-drawing curtain preloader (`#ez-preloader`) in `src/Views/layout.php`, `public/assets/css/styles.css`, and `public/assets/js/app.js` (with `sessionStorage` once-per-session gating and `prefers-reduced-motion` support).
+- Styled custom copper/charcoal scrollbars in `public/assets/css/styles.css`.
+- Self-hosted `public/assets/js/lucide.min.js` and replaced all text arrows/icons across `src/Views/` with Lucide icons while fixing all UTF-8 mojibake.
+- Enforced trailing slashes (`/menu/`, `/journal/story-of-el-zaguan/`, etc.) in `Html::url()`, `sitemap.xml`, JSON-LD, and via `301` canonical redirects in `public/index.php`.
+
+### Verification & Deployment
+- Verified clean `php -l`, local git commit, and SFTP upload to `159.69.37.190`.

@@ -57,15 +57,27 @@ $method = strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET');
 if ($method === 'HEAD') {
     $method = 'GET';
 }
-$path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
-if ($path !== '/') {
-    $path = rtrim($path, '/');
-}
+$rawPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+$rawQuery = (string) (parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_QUERY) ?? '');
 
 $configuredUrl = rtrim(Env::get('APP_URL', ''), '/');
 $baseUrl = ($configuredUrl !== '' && !str_contains($configuredUrl, 'example.com'))
     ? $configuredUrl
     : 'https://elzaguangranada.com';
+
+// Enforce trailing slash on public GET page routes (SEO canonicalization)
+if ($method === 'GET'
+    && $rawPath !== '/'
+    && !str_ends_with($rawPath, '/')
+    && !str_contains(basename($rawPath), '.')
+    && !str_starts_with($rawPath, '/staff')
+    && $rawPath !== '/reservations') {
+    $target = $baseUrl . $rawPath . '/' . ($rawQuery !== '' ? '?' . $rawQuery : '');
+    header('Location: ' . $target, true, 301);
+    exit;
+}
+
+$path = $rawPath === '/' ? '/' : rtrim($rawPath, '/');
 
 // SEO: robots.txt
 if ($path === '/robots.txt' && $method === 'GET') {
@@ -90,16 +102,16 @@ if ($path === '/sitemap.xml' && $method === 'GET') {
 
     $staticUrls = [
         ['/', 'weekly', '1.0', $today],
-        ['/menu', 'weekly', '0.9', $today],
-        ['/steaks-and-grill', 'monthly', '0.8', $today],
-        ['/drinks-and-desserts', 'monthly', '0.8', $today],
-        ['/our-story', 'monthly', '0.8', $today],
-        ['/granada', 'monthly', '0.8', $today],
-        ['/guest-reviews', 'weekly', '0.8', $today],
-        ['/private-events', 'monthly', '0.7', $today],
-        ['/catering', 'monthly', '0.7', $today],
-        ['/contact', 'monthly', '0.8', $today],
-        ['/journal', 'weekly', '0.9', $today],
+        ['/menu/', 'weekly', '0.9', $today],
+        ['/steaks-and-grill/', 'monthly', '0.8', $today],
+        ['/drinks-and-desserts/', 'monthly', '0.8', $today],
+        ['/our-story/', 'monthly', '0.8', $today],
+        ['/granada/', 'monthly', '0.8', $today],
+        ['/guest-reviews/', 'weekly', '0.8', $today],
+        ['/private-events/', 'monthly', '0.7', $today],
+        ['/catering/', 'monthly', '0.7', $today],
+        ['/contact/', 'monthly', '0.8', $today],
+        ['/journal/', 'weekly', '0.9', $today],
     ];
 
     echo "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n";
@@ -119,7 +131,7 @@ if ($path === '/sitemap.xml' && $method === 'GET') {
                 continue;
             }
             echo "  <url>\n";
-            echo '    <loc>' . $xmlEsc($baseUrl . '/menu/' . $item['slug']) . "</loc>\n";
+            echo '    <loc>' . $xmlEsc($baseUrl . '/menu/' . $item['slug'] . '/') . "</loc>\n";
             echo "    <lastmod>{$today}</lastmod>\n";
             echo "    <changefreq>monthly</changefreq>\n";
             echo "    <priority>0.7</priority>\n";
@@ -129,7 +141,7 @@ if ($path === '/sitemap.xml' && $method === 'GET') {
 
     foreach (JournalData::articles() as $art) {
         echo "  <url>\n";
-        echo '    <loc>' . $xmlEsc($baseUrl . '/journal/' . $art['slug']) . "</loc>\n";
+        echo '    <loc>' . $xmlEsc($baseUrl . '/journal/' . $art['slug'] . '/') . "</loc>\n";
         echo '    <lastmod>' . $xmlEsc($art['date']) . "</lastmod>\n";
         echo "    <changefreq>monthly</changefreq>\n";
         echo "    <priority>0.8</priority>\n";
@@ -142,7 +154,8 @@ if ($path === '/sitemap.xml' && $method === 'GET') {
 $render = static function (string $view, array $vars = []) use ($rootDir, $siteConfig, $path, $baseUrl): void {
     $vars['siteConfig'] = $siteConfig;
     $vars['currentPath'] = $vars['currentPath'] ?? $path;
-    $vars['canonicalUrl'] = $vars['canonicalUrl'] ?? ($baseUrl . ($path === '/' ? '/' : $path));
+    $canonicalPath = ($path === '/' || str_starts_with($path, '/staff')) ? $path : ($path . '/');
+    $vars['canonicalUrl'] = $vars['canonicalUrl'] ?? ($baseUrl . $canonicalPath);
     $vars['ogImage'] = $vars['ogImage'] ?? ($baseUrl . '/og.png');
     if (str_starts_with($path, '/staff')) {
         $vars['robotsMeta'] = 'noindex, nofollow';
@@ -174,7 +187,7 @@ $renderHome = static function (array $extra = []) use ($render, $pdo, $baseUrl, 
         'servesCuisine' => ['Nicaraguan', 'Steakhouse', 'Grilled Meats', 'Seafood'],
         'foundingDate' => '2001',
         'acceptsReservations' => true,
-        'menu' => $baseUrl . '/menu',
+        'menu' => $baseUrl . '/menu/',
         'address' => [
             '@type' => 'PostalAddress',
             'streetAddress' => 'Av. la Sirena, east side of Granada Cathedral',
@@ -299,7 +312,7 @@ if (str_starts_with($path, '/menu/') && $method === 'GET') {
             '@type' => 'MenuItem',
             'name' => $item['name'],
             'description' => ($item['description'] !== '' ? $item['description'] . ' ' : '') . $item['elaboration'],
-            'url' => $baseUrl . '/menu/' . $item['slug'],
+            'url' => $baseUrl . '/menu/' . $item['slug'] . '/',
         ];
         if ((string) $item['price_usd'] !== '') {
             $menuItemSchema['offers'] = [
@@ -314,8 +327,8 @@ if (str_starts_with($path, '/menu/') && $method === 'GET') {
             '@type' => 'BreadcrumbList',
             'itemListElement' => [
                 ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => $baseUrl . '/'],
-                ['@type' => 'ListItem', 'position' => 2, 'name' => 'Our Menu', 'item' => $baseUrl . '/menu'],
-                ['@type' => 'ListItem', 'position' => 3, 'name' => $item['name'], 'item' => $baseUrl . '/menu/' . $item['slug']],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => 'Our Menu', 'item' => $baseUrl . '/menu/'],
+                ['@type' => 'ListItem', 'position' => 3, 'name' => $item['name'], 'item' => $baseUrl . '/menu/' . $item['slug'] . '/'],
             ],
         ];
         $render('pages/menu_item', [
@@ -523,15 +536,15 @@ if (str_starts_with($path, '/journal/') && $method === 'GET') {
             'image' => $baseUrl . $article['image'],
             'author' => ['@type' => 'Organization', 'name' => 'Restaurante El Zaguán'],
             'publisher' => ['@type' => 'Organization', 'name' => 'Restaurante El Zaguán'],
-            'mainEntityOfPage' => $baseUrl . '/journal/' . $article['slug'],
+            'mainEntityOfPage' => $baseUrl . '/journal/' . $article['slug'] . '/',
         ];
         $breadcrumbSchema = [
             '@context' => 'https://schema.org',
             '@type' => 'BreadcrumbList',
             'itemListElement' => [
                 ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => $baseUrl . '/'],
-                ['@type' => 'ListItem', 'position' => 2, 'name' => 'Journal', 'item' => $baseUrl . '/journal'],
-                ['@type' => 'ListItem', 'position' => 3, 'name' => $article['title'], 'item' => $baseUrl . '/journal/' . $article['slug']],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => 'Journal', 'item' => $baseUrl . '/journal/'],
+                ['@type' => 'ListItem', 'position' => 3, 'name' => $article['title'], 'item' => $baseUrl . '/journal/' . $article['slug'] . '/'],
             ],
         ];
         $render('pages/journal_article', [

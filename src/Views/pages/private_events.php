@@ -28,7 +28,7 @@ $phone2 = $siteConfig['phone_secondary'] ?? '+505 8886-6099';
     <h1>Private Dining &amp; Events</h1>
     <p class="page-hero-lead">
       Coordinate family gatherings, milestone celebrations, business meals, and group
-      dining at Restaurante El ZaguÃ¡n in the heart of Granada.
+      dining at Restaurante El Zaguán in the heart of Granada.
     </p>
   </section>
 
@@ -37,7 +37,7 @@ $phone2 = $siteConfig['phone_secondary'] ?? '+505 8886-6099';
       <div>
         <p class="kicker">Tailored Coordination</p>
         <h2 style="font-size: clamp(34px, 3.8vw, 52px); line-height: 1.05; margin-bottom: 20px;">
-          Host your table in Granadaâ€™s historic center.
+          Host your table in Granada’s historic center.
         </h2>
         <p class="reservations-lead">
           Whether you are organizing a family dinner, a business lunch, or a celebratory

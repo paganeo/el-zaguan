@@ -36,7 +36,7 @@ $whatsappUrl = $siteConfig['whatsapp_order_url'] ?? 'https://api.whatsapp.com/se
       <article class="menu-item-row">
         <div>
           <div class="menu-item-title">
-            <h3><a href="https://elzaguangranada.com/menu/<?= Html::e((string) $item['slug']) ?>"><?= Html::e((string) $item['name']) ?></a></h3>
+            <h3><a href="https://elzaguangranada.com/menu/<?= Html::e((string) $item['slug']) ?>/"><?= Html::e((string) $item['name']) ?></a></h3>
           </div>
           <?php if ((string) $item['description'] !== ''): ?>
             <p><?= Html::e((string) $item['description']) ?></p>
@@ -56,7 +56,7 @@ $whatsappUrl = $siteConfig['whatsapp_order_url'] ?? 'https://api.whatsapp.com/se
       <article class="menu-item-row">
         <div>
           <div class="menu-item-title">
-            <h3><a href="https://elzaguangranada.com/menu/<?= Html::e((string) $item['slug']) ?>"><?= Html::e((string) $item['name']) ?></a></h3>
+            <h3><a href="https://elzaguangranada.com/menu/<?= Html::e((string) $item['slug']) ?>/"><?= Html::e((string) $item['name']) ?></a></h3>
           </div>
           <?php if ((string) $item['description'] !== ''): ?>
             <p><?= Html::e((string) $item['description']) ?></p>
@@ -70,8 +70,8 @@ $whatsappUrl = $siteConfig['whatsapp_order_url'] ?? 'https://api.whatsapp.com/se
       Cocktails and bar selections are confirmed directly with our staff in the dining room.
     </p>
     <div class="hero-actions" style="margin-top: 24px;">
-      <a class="button button-copper" href="<?= Html::safeHref($whatsappUrl) ?>" target="_blank" rel="noopener noreferrer">Order via WhatsApp ↗</a>
-      <a class="button button-outline" href="https://elzaguangranada.com/menu">Full Menu →</a>
+      <a class="button button-copper" href="<?= Html::safeHref($whatsappUrl) ?>" target="_blank" rel="noopener noreferrer">Order via WhatsApp <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a>
+      <a class="button button-outline" href="https://elzaguangranada.com/menu/">Full Menu <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
     </div>
   </section>
 </main>

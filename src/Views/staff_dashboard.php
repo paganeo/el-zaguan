@@ -46,7 +46,7 @@ use App\Support\Html;
         <h1 id="res-heading">Guest Table Requests</h1>
       </div>
       <div class="staff-filters" aria-label="Filter reservations by status">
-        <a class="filter-pill<?= $statusFilter === null ? ' is-active' : '' ?>" href="https://elzaguangranada.com/staff">All</a>
+        <a class="filter-pill<?= $statusFilter === null ? ' is-active' : '' ?>" href="https://elzaguangranada.com/staff/">All</a>
         <?php foreach (Reservation::VALID_STATUSES as $st): ?>
           <a class="filter-pill<?= $statusFilter === $st ? ' is-active' : '' ?>" href="https://elzaguangranada.com/staff?status=<?= Html::e($st) ?>">
             <?= Html::e(ucfirst($st)) ?>

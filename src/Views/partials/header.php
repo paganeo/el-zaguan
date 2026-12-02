@@ -22,9 +22,8 @@ $navItems = [
 ];
 ?>
 <header class="site-header <?= $isHeroPage ? 'site-header--hero' : 'site-header--solid' ?>">
-  <a class="brand" href="https://elzaguangranada.com/" aria-label="Restaurante El Zaguán, home">
-    <span class="brand-mark">Z</span>
-    <span class="brand-name">El Zaguán</span>
+  <a class="brand" href="<?= Html::e(Html::url('/')) ?>" aria-label="Restaurante El Zaguán, home">
+    <img class="brand-logo" src="<?= Html::e(Html::asset('/assets/brand/el-zaguan-logo.svg')) ?>" alt="El Zaguán" width="120" height="40">
     <span class="brand-place">Granada · Nicaragua</span>
   </a>
 
@@ -37,30 +36,30 @@ $navItems = [
   </nav>
 
   <div class="header-actions">
-    <a class="header-link" href="https://elzaguangranada.com/#reservations">Reserve</a>
+    <a class="header-link" href="<?= Html::e(Html::url('/#reservations')) ?>">Reserve</a>
     <a class="header-cta" href="<?= Html::safeHref($whatsappUrl) ?>" target="_blank" rel="noopener noreferrer">
-      Order WhatsApp <span aria-hidden="true">↗</span>
+      Order WhatsApp <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i>
     </a>
     <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
-      <span></span><span></span>
+      <i data-lucide="menu" class="icon" aria-hidden="true"></i>
     </button>
   </div>
 </header>
 
 <div id="mobile-drawer" class="mobile-drawer" hidden>
   <nav aria-label="Mobile navigation">
-    <a href="https://elzaguangranada.com/">Home</a>
-    <a href="https://elzaguangranada.com/menu">Our Menu</a>
-    <a href="https://elzaguangranada.com/steaks-and-grill">Steaks &amp; The Grill</a>
-    <a href="https://elzaguangranada.com/drinks-and-desserts">Drinks &amp; Desserts</a>
-    <a href="https://elzaguangranada.com/our-story">Our Story</a>
-    <a href="https://elzaguangranada.com/granada">Granada, Nicaragua</a>
-    <a href="https://elzaguangranada.com/guest-reviews">Guest Reviews</a>
-    <a href="https://elzaguangranada.com/private-events">Private Dining &amp; Events</a>
-    <a href="https://elzaguangranada.com/catering">Catering</a>
-    <a href="https://elzaguangranada.com/journal">Journal</a>
-    <a href="https://elzaguangranada.com/contact">Location &amp; Contact</a>
-    <a href="https://elzaguangranada.com/#reservations">Reserve a Table</a>
-    <a href="<?= Html::safeHref($whatsappUrl) ?>" target="_blank" rel="noopener noreferrer">Order via WhatsApp ↗</a>
+    <a href="<?= Html::e(Html::url('/')) ?>">Home</a>
+    <a href="<?= Html::e(Html::url('/menu')) ?>">Our Menu</a>
+    <a href="<?= Html::e(Html::url('/steaks-and-grill')) ?>">Steaks &amp; The Grill</a>
+    <a href="<?= Html::e(Html::url('/drinks-and-desserts')) ?>">Drinks &amp; Desserts</a>
+    <a href="<?= Html::e(Html::url('/our-story')) ?>">Our Story</a>
+    <a href="<?= Html::e(Html::url('/granada')) ?>">Granada, Nicaragua</a>
+    <a href="<?= Html::e(Html::url('/guest-reviews')) ?>">Guest Reviews</a>
+    <a href="<?= Html::e(Html::url('/private-events')) ?>">Private Dining &amp; Events</a>
+    <a href="<?= Html::e(Html::url('/catering')) ?>">Catering</a>
+    <a href="<?= Html::e(Html::url('/journal')) ?>">Journal</a>
+    <a href="<?= Html::e(Html::url('/contact')) ?>">Location &amp; Contact</a>
+    <a href="<?= Html::e(Html::url('/#reservations')) ?>">Reserve a Table</a>
+    <a href="<?= Html::safeHref($whatsappUrl) ?>" target="_blank" rel="noopener noreferrer">Order via WhatsApp <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a>
   </nav>
 </div>

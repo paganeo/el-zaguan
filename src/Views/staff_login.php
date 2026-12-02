@@ -18,7 +18,7 @@ use App\Support\Html;
       <span class="brand-name">El Zaguán</span>
       <span class="brand-place">Staff Portal</span>
     </a>
-    <a class="line-link" href="https://elzaguangranada.com/">← Back to Public Site</a>
+    <a class="line-link" href="https://elzaguangranada.com/"><i data-lucide="arrow-left" class="icon" aria-hidden="true"></i> Back to Public Site</a>
   </header>
 
   <section class="staff-card staff-login-card" aria-labelledby="staff-login-title">
@@ -49,7 +49,7 @@ use App\Support\Html;
       </div>
 
       <button type="submit" class="button button-dark form-submit">
-        Sign In <span aria-hidden="true">→</span>
+        Sign In <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i>
       </button>
     </form>
   </section>

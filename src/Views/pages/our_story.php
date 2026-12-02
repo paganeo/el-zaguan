@@ -17,7 +17,7 @@ require dirname(__DIR__) . '/partials/header.php';
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <a href="https://elzaguangranada.com/">Home</a><span>/</span><span>Our Story</span>
     </nav>
-    <p class="eyebrow">Family Hospitality Â· Since 2001</p>
+    <p class="eyebrow">Family Hospitality · Since 2001</p>
     <h1>Our Story</h1>
     <p class="page-hero-lead">
       A family-owned restaurant beside Granada Cathedral, dedicated to grilled meats,
@@ -34,13 +34,13 @@ require dirname(__DIR__) . '/partials/header.php';
       </div>
       <div class="intro-prose">
         <p>
-          Opened in 2001 on the east side of Granada Cathedral, Restaurante El ZaguÃ¡n was
+          Opened in 2001 on the east side of Granada Cathedral, Restaurante El Zaguán was
           established as a family restaurant where guests could gather over grilled cuts
           and familiar Nicaraguan flavors.
         </p>
         <p>
-          Over the years, the restaurant has remained true to that founding focusâ€”welcoming
-          Granada families, local regulars, and travelers discovering Nicaraguaâ€™s oldest
+          Over the years, the restaurant has remained true to that founding focus—welcoming
+          Granada families, local regulars, and travelers discovering Nicaragua’s oldest
           colonial city.
         </p>
       </div>
@@ -56,7 +56,7 @@ require dirname(__DIR__) . '/partials/header.php';
           Our historical timeline is maintained directly by restaurant management to
           preserve verified milestones from 2001 to today.
         </p>
-        <a class="button button-light" href="https://elzaguangranada.com/#reservations">Reserve a Table â†’</a>
+        <a class="button button-light" href="https://elzaguangranada.com/#reservations">Reserve a Table <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
       </div>
 
       <div class="story-milestones">

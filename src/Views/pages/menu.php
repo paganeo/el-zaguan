@@ -57,7 +57,7 @@ $deliveryInfo = $siteConfig['delivery_info'] ?? 'Dine-in, takeaway, and local de
             <article class="menu-item-row">
               <div>
                 <div class="menu-item-title">
-                  <h3><a href="https://elzaguangranada.com/menu/<?= Html::e((string) $item['slug']) ?>"><?= Html::e((string) $item['name']) ?></a></h3>
+                  <h3><a href="https://elzaguangranada.com/menu/<?= Html::e((string) $item['slug']) ?>/"><?= Html::e((string) $item['name']) ?></a></h3>
                   <?php if ((int) $item['is_featured'] === 1): ?>
                     <span class="tag-featured">House Specialty</span>
                   <?php endif; ?>
@@ -69,7 +69,7 @@ $deliveryInfo = $siteConfig['delivery_info'] ?? 'Dine-in, takeaway, and local de
                   <p><?= Html::e((string) $item['description']) ?></p>
                 <?php endif; ?>
                 <p style="margin-top: 8px;">
-                  <a class="line-link" href="https://elzaguangranada.com/menu/<?= Html::e((string) $item['slug']) ?>">View Description &amp; Preparation →</a>
+                  <a class="line-link" href="https://elzaguangranada.com/menu/<?= Html::e((string) $item['slug']) ?>/">View Description &amp; Preparation <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
                 </p>
               </div>
               <span class="menu-item-price">
@@ -82,8 +82,8 @@ $deliveryInfo = $siteConfig['delivery_info'] ?? 'Dine-in, takeaway, and local de
     <?php endforeach; ?>
 
     <div class="hero-actions" style="margin-top: 48px;">
-      <a class="button button-copper" href="<?= Html::safeHref($whatsappUrl) ?>" target="_blank" rel="noopener noreferrer">Order via WhatsApp ↗</a>
-      <a class="button button-dark" href="https://elzaguangranada.com/#reservations">Reserve a Table →</a>
+      <a class="button button-copper" href="<?= Html::safeHref($whatsappUrl) ?>" target="_blank" rel="noopener noreferrer">Order via WhatsApp <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a>
+      <a class="button button-dark" href="https://elzaguangranada.com/#reservations">Reserve a Table <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
     </div>
   </section>
 </main>
