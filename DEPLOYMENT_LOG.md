@@ -30,3 +30,15 @@
 - `php -l` passed across all 41 PHP files (`ALL_SYNTAX_CLEAN`).
 - In-memory tests passed (`ALL_MENU_AND_REVIEWS_TESTS_PASSED`) and `HTTP 200` verified on `/`, `/menu`, `/menu/filete-don-bernando`, `/menu/vigoron-granadino`, `/menu/pio-v`, `/guest-reviews`, and `/contact`.
 - Committed locally and uploaded to CloudPanel via SFTP.
+
+## 2026-12-02 (Update 3) — Full Removal of Legacy Node.js Project
+
+### Changes Included
+- Removed all Node.js / Next.js / Vinext / Wrangler / Drizzle / Vite directories and config files (`app/`, `db/`, `drizzle/`, `examples/`, `node_modules/`, `tests/`, `work/`, `worker/`, `build/`, `dist/`, `.vinext/`, `.wrangler/`, `.openai/`, `package.json`, `package-lock.json`, `next.config.ts`, `vite.config.ts`, `tsconfig.json`, `drizzle.config.ts`, `eslint.config.mjs`, `postcss.config.mjs`, `dev-server*.log`).
+- Removed unused starter SVGs (`public/file.svg`, `public/globe.svg`, `public/window.svg`) and obsolete `src/Data/MenuData.php`.
+- Cleaned `.gitignore` and `README.md` for PHP-only project structure.
+
+### Verification & Deployment
+- `php -l` passed across all PHP files (`SYNTAX_OK`).
+- Verified `HTTP 200` on all main, menu, product, and journal routes and `302` redirect on `/staff`.
+- Committed locally and synced removals + updates via SFTP.
