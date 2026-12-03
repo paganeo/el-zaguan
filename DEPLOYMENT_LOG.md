@@ -73,6 +73,14 @@
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
 
+## 2026-12-02 (Update 15) — Google Search Console Verification File
+
+### Changes Included
+- Added `public/google15f7040b52a2e131.html` for Google Search Console domain verification.
+
+### Verification & Deployment
+- Committed locally, uploaded via SFTP, and verified live at `https://elzaguangranada.com/google15f7040b52a2e131.html`.
+
 ## 2026-12-02 (Update 14) — Google Tag (`GTM-P7TWPR3Q`) Installation & CSP Update
 
 ### Changes Included
@@ -81,6 +89,47 @@
 
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
+
+## 2026-12-02 (Update 15) — Google Search Console Verification File
+
+### Changes Included
+- Added `public/google15f7040b52a2e131.html` for Google Search Console domain verification.
+
+### Verification & Deployment
+- Committed locally, uploaded via SFTP, and verified live at `https://elzaguangranada.com/google15f7040b52a2e131.html`.
+
+## 2026-12-02 (Update 14) — Google Tag (`GTM-P7TWPR3Q`) Installation & CSP Update
+
+### Changes Included
+- Installed Google Tag (`https://www.googletagmanager.com/gtm.js?id=GTM-P7TWPR3Q`) and `public/assets/js/gtag-init.js` in `src/Views/layout.php` on public pages (excluded from `/staff*`).
+- Updated `Content-Security-Policy` in `src/Security/Headers.php` to allow `googletagmanager.com` and `google-analytics.com` without weakening `script-src` with `'unsafe-inline'`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
+## 2026-12-02 (Update 15) — Google Search Console Verification File
+
+### Changes Included
+- Added `public/google15f7040b52a2e131.html` for Google Search Console domain verification.
+
+### Verification & Deployment
+- Committed locally, uploaded via SFTP, and verified live at `https://elzaguangranada.com/google15f7040b52a2e131.html`.
+
+## 2026-12-02 (Update 13) — Mobile Overflow & Responsive Layout Fix
+
+### Changes Included
+- Fixed horizontal overflow on mobile viewports (`<= 720px`) in `public/assets/css/styles.css` and `src/Views/home.php` (replaced inline 3-column Google Maps review grid with responsive `.reviews-mini-grid`, hid `.header-cta` on small viewports since it is in the mobile drawer, added `min-width: 0` on grid items, stacked `.story-milestone-row`, wrapped `.breadcrumbs` and `.footer-social`, and added `overflow-x: clip` on `body`/`main`).
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
+## 2026-12-02 (Update 15) — Google Search Console Verification File
+
+### Changes Included
+- Added `public/google15f7040b52a2e131.html` for Google Search Console domain verification.
+
+### Verification & Deployment
+- Committed locally, uploaded via SFTP, and verified live at `https://elzaguangranada.com/google15f7040b52a2e131.html`.
 
 ## 2026-12-02 (Update 6) — Google Maps Place Card, Tripadvisor Photos, Full 68-Dish Menu & Real English Reviews
 
@@ -132,6 +181,14 @@
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
 
+## 2026-12-02 (Update 15) — Google Search Console Verification File
+
+### Changes Included
+- Added `public/google15f7040b52a2e131.html` for Google Search Console domain verification.
+
+### Verification & Deployment
+- Committed locally, uploaded via SFTP, and verified live at `https://elzaguangranada.com/google15f7040b52a2e131.html`.
+
 ## 2026-12-02 (Update 14) — Google Tag (`GTM-P7TWPR3Q`) Installation & CSP Update
 
 ### Changes Included
@@ -140,6 +197,31 @@
 
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
+
+## 2026-12-02 (Update 15) — Google Search Console Verification File
+
+### Changes Included
+- Added `public/google15f7040b52a2e131.html` for Google Search Console domain verification.
+
+### Verification & Deployment
+- Committed locally, uploaded via SFTP, and verified live at `https://elzaguangranada.com/google15f7040b52a2e131.html`.
+
+## 2026-12-02 (Update 14) — Google Tag (`GTM-P7TWPR3Q`) Installation & CSP Update
+
+### Changes Included
+- Installed Google Tag (`https://www.googletagmanager.com/gtm.js?id=GTM-P7TWPR3Q`) and `public/assets/js/gtag-init.js` in `src/Views/layout.php` on public pages (excluded from `/staff*`).
+- Updated `Content-Security-Policy` in `src/Security/Headers.php` to allow `googletagmanager.com` and `google-analytics.com` without weakening `script-src` with `'unsafe-inline'`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
+## 2026-12-02 (Update 15) — Google Search Console Verification File
+
+### Changes Included
+- Added `public/google15f7040b52a2e131.html` for Google Search Console domain verification.
+
+### Verification & Deployment
+- Committed locally, uploaded via SFTP, and verified live at `https://elzaguangranada.com/google15f7040b52a2e131.html`.
 
 ## 2026-12-02 (Update 12) — Official WhatsApp (`+505 8886-6099`) & Opening Hours (`12:00 – 21:00`)
 
@@ -159,6 +241,14 @@
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
 
+## 2026-12-02 (Update 15) — Google Search Console Verification File
+
+### Changes Included
+- Added `public/google15f7040b52a2e131.html` for Google Search Console domain verification.
+
+### Verification & Deployment
+- Committed locally, uploaded via SFTP, and verified live at `https://elzaguangranada.com/google15f7040b52a2e131.html`.
+
 ## 2026-12-02 (Update 14) — Google Tag (`GTM-P7TWPR3Q`) Installation & CSP Update
 
 ### Changes Included
@@ -167,6 +257,47 @@
 
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
+
+## 2026-12-02 (Update 15) — Google Search Console Verification File
+
+### Changes Included
+- Added `public/google15f7040b52a2e131.html` for Google Search Console domain verification.
+
+### Verification & Deployment
+- Committed locally, uploaded via SFTP, and verified live at `https://elzaguangranada.com/google15f7040b52a2e131.html`.
+
+## 2026-12-02 (Update 14) — Google Tag (`GTM-P7TWPR3Q`) Installation & CSP Update
+
+### Changes Included
+- Installed Google Tag (`https://www.googletagmanager.com/gtm.js?id=GTM-P7TWPR3Q`) and `public/assets/js/gtag-init.js` in `src/Views/layout.php` on public pages (excluded from `/staff*`).
+- Updated `Content-Security-Policy` in `src/Security/Headers.php` to allow `googletagmanager.com` and `google-analytics.com` without weakening `script-src` with `'unsafe-inline'`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
+## 2026-12-02 (Update 15) — Google Search Console Verification File
+
+### Changes Included
+- Added `public/google15f7040b52a2e131.html` for Google Search Console domain verification.
+
+### Verification & Deployment
+- Committed locally, uploaded via SFTP, and verified live at `https://elzaguangranada.com/google15f7040b52a2e131.html`.
+
+## 2026-12-02 (Update 13) — Mobile Overflow & Responsive Layout Fix
+
+### Changes Included
+- Fixed horizontal overflow on mobile viewports (`<= 720px`) in `public/assets/css/styles.css` and `src/Views/home.php` (replaced inline 3-column Google Maps review grid with responsive `.reviews-mini-grid`, hid `.header-cta` on small viewports since it is in the mobile drawer, added `min-width: 0` on grid items, stacked `.story-milestone-row`, wrapped `.breadcrumbs` and `.footer-social`, and added `overflow-x: clip` on `body`/`main`).
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
+## 2026-12-02 (Update 15) — Google Search Console Verification File
+
+### Changes Included
+- Added `public/google15f7040b52a2e131.html` for Google Search Console domain verification.
+
+### Verification & Deployment
+- Committed locally, uploaded via SFTP, and verified live at `https://elzaguangranada.com/google15f7040b52a2e131.html`.
 
 ## 2026-12-02 (Update 8) — In-Page Reservation Modal, Spanish WhatsApp Order Text & Page Conventions
 
@@ -205,6 +336,14 @@
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
 
+## 2026-12-02 (Update 15) — Google Search Console Verification File
+
+### Changes Included
+- Added `public/google15f7040b52a2e131.html` for Google Search Console domain verification.
+
+### Verification & Deployment
+- Committed locally, uploaded via SFTP, and verified live at `https://elzaguangranada.com/google15f7040b52a2e131.html`.
+
 ## 2026-12-02 (Update 14) — Google Tag (`GTM-P7TWPR3Q`) Installation & CSP Update
 
 ### Changes Included
@@ -213,6 +352,31 @@
 
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
+
+## 2026-12-02 (Update 15) — Google Search Console Verification File
+
+### Changes Included
+- Added `public/google15f7040b52a2e131.html` for Google Search Console domain verification.
+
+### Verification & Deployment
+- Committed locally, uploaded via SFTP, and verified live at `https://elzaguangranada.com/google15f7040b52a2e131.html`.
+
+## 2026-12-02 (Update 14) — Google Tag (`GTM-P7TWPR3Q`) Installation & CSP Update
+
+### Changes Included
+- Installed Google Tag (`https://www.googletagmanager.com/gtm.js?id=GTM-P7TWPR3Q`) and `public/assets/js/gtag-init.js` in `src/Views/layout.php` on public pages (excluded from `/staff*`).
+- Updated `Content-Security-Policy` in `src/Security/Headers.php` to allow `googletagmanager.com` and `google-analytics.com` without weakening `script-src` with `'unsafe-inline'`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
+## 2026-12-02 (Update 15) — Google Search Console Verification File
+
+### Changes Included
+- Added `public/google15f7040b52a2e131.html` for Google Search Console domain verification.
+
+### Verification & Deployment
+- Committed locally, uploaded via SFTP, and verified live at `https://elzaguangranada.com/google15f7040b52a2e131.html`.
 
 ## 2026-12-02 (Update 12) — Official WhatsApp (`+505 8886-6099`) & Opening Hours (`12:00 – 21:00`)
 
@@ -232,6 +396,14 @@
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
 
+## 2026-12-02 (Update 15) — Google Search Console Verification File
+
+### Changes Included
+- Added `public/google15f7040b52a2e131.html` for Google Search Console domain verification.
+
+### Verification & Deployment
+- Committed locally, uploaded via SFTP, and verified live at `https://elzaguangranada.com/google15f7040b52a2e131.html`.
+
 ## 2026-12-02 (Update 14) — Google Tag (`GTM-P7TWPR3Q`) Installation & CSP Update
 
 ### Changes Included
@@ -240,3 +412,44 @@
 
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
+
+## 2026-12-02 (Update 15) — Google Search Console Verification File
+
+### Changes Included
+- Added `public/google15f7040b52a2e131.html` for Google Search Console domain verification.
+
+### Verification & Deployment
+- Committed locally, uploaded via SFTP, and verified live at `https://elzaguangranada.com/google15f7040b52a2e131.html`.
+
+## 2026-12-02 (Update 13) — Mobile Overflow & Responsive Layout Fix
+
+### Changes Included
+- Fixed horizontal overflow on mobile viewports (`<= 720px`) in `public/assets/css/styles.css` and `src/Views/home.php` (replaced inline 3-column Google Maps review grid with responsive `.reviews-mini-grid`, hid `.header-cta` on small viewports since it is in the mobile drawer, added `min-width: 0` on grid items, stacked `.story-milestone-row`, wrapped `.breadcrumbs` and `.footer-social`, and added `overflow-x: clip` on `body`/`main`).
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
+## 2026-12-02 (Update 15) — Google Search Console Verification File
+
+### Changes Included
+- Added `public/google15f7040b52a2e131.html` for Google Search Console domain verification.
+
+### Verification & Deployment
+- Committed locally, uploaded via SFTP, and verified live at `https://elzaguangranada.com/google15f7040b52a2e131.html`.
+
+## 2026-12-02 (Update 14) — Google Tag (`GTM-P7TWPR3Q`) Installation & CSP Update
+
+### Changes Included
+- Installed Google Tag (`https://www.googletagmanager.com/gtm.js?id=GTM-P7TWPR3Q`) and `public/assets/js/gtag-init.js` in `src/Views/layout.php` on public pages (excluded from `/staff*`).
+- Updated `Content-Security-Policy` in `src/Security/Headers.php` to allow `googletagmanager.com` and `google-analytics.com` without weakening `script-src` with `'unsafe-inline'`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
+## 2026-12-02 (Update 15) — Google Search Console Verification File
+
+### Changes Included
+- Added `public/google15f7040b52a2e131.html` for Google Search Console domain verification.
+
+### Verification & Deployment
+- Committed locally, uploaded via SFTP, and verified live at `https://elzaguangranada.com/google15f7040b52a2e131.html`.
