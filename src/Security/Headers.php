@@ -24,12 +24,12 @@ final class Headers
             "form-action 'self'",
             "frame-ancestors 'none'",
             "object-src 'none'",
-            "script-src 'self'",
+            "script-src 'self' https://www.googletagmanager.com",
             "style-src 'self' https://fonts.googleapis.com",
             "font-src 'self' https://fonts.gstatic.com",
-            "img-src 'self' data:",
-            "frame-src https://www.google.com https://maps.google.com",
-            "connect-src 'self'",
+            "img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com",
+            "frame-src https://www.google.com https://maps.google.com https://www.googletagmanager.com",
+            "connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com",
         ]);
 
         header('Content-Security-Policy: ' . $csp);

@@ -61,6 +61,10 @@ $showPreloader = !str_starts_with($currentPath, '/staff');
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="<?= Html::e(Html::asset('/assets/css/styles.css')) ?>">
+  <?php if ($showPreloader): ?>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P7TWPR3Q"></script>
+  <script src="<?= Html::e(Html::asset('/assets/js/gtag-init.js')) ?>" defer></script>
+  <?php endif; ?>
   <?php foreach ($jsonLdSchemas as $schema): ?>
     <script type="application/ld+json"><?= json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
   <?php endforeach; ?>
