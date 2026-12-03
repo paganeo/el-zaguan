@@ -25,3 +25,8 @@ Use these rules whenever creating new pages, dish views, or sections on `https:/
 - **Trailing slashes:** All public page URLs must use `Html::url('/path')` and end with `/` (e.g., `https://elzaguangranada.com/journal/story-of-el-zaguan/`).
 - **Icons:** Use self-hosted **Lucide** icons (`<i data-lucide="icon-name" class="icon" aria-hidden="true"></i>`); avoid raw Unicode arrow symbols (`→`, `↗`, `←`) in buttons or links.
 - **Encoding:** Save all `.php` files as **UTF-8 without BOM**.
+
+## 4. Images & Aspect Ratios (Preventing Distortion)
+- Global CSS sets `img { max-width: 100%; height: auto; }` so HTML `width`/`height` attributes never stretch an image.
+- **Never** apply inline `style="width:100%; height:100%; object-fit:cover;"` inside a `max-height`-only wrapper (which distorts portrait/landscape images on Safari/iOS WebKit).
+- Instead, wrap cropped images in a container with an explicit `aspect-ratio` (e.g., `.food-img-wrap` with `aspect-ratio: 4 / 3; overflow: hidden;`) and let CSS handle `width: 100%; height: 100%; object-fit: cover;`.

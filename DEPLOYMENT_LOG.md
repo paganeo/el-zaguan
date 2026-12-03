@@ -81,6 +81,17 @@
 ### Verification & Deployment
 - Committed locally, uploaded via SFTP, and verified live at `https://elzaguangranada.com/google15f7040b52a2e131.html`.
 
+## 2026-12-02 (Update 16) — Fix Image Aspect Ratio & Stretching Across Site
+
+### Changes Included
+- Added `height: auto;` to the global `img` rule in `public/assets/css/styles.css`.
+- Removed inline `max-height: 240px` / `height: 100%` styles on `src/Views/home.php` food gallery images (`Filete Jalapeño`, `Ceviche`) that caused vertical stretching on iOS/Safari WebKit.
+- Enforced explicit `aspect-ratio: 4 / 3` (and `16 / 10` on mobile hero) on `.food-feature-card .food-img-wrap`, `.food-support-card .food-img-wrap`, and `.granada-band-photo` with `object-fit: cover`.
+- Documented image aspect-ratio rules in `PAGE_CONVENTIONS.md`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
 ## 2026-12-02 (Update 14) — Google Tag (`GTM-P7TWPR3Q`) Installation & CSP Update
 
 ### Changes Included
@@ -98,6 +109,17 @@
 ### Verification & Deployment
 - Committed locally, uploaded via SFTP, and verified live at `https://elzaguangranada.com/google15f7040b52a2e131.html`.
 
+## 2026-12-02 (Update 16) — Fix Image Aspect Ratio & Stretching Across Site
+
+### Changes Included
+- Added `height: auto;` to the global `img` rule in `public/assets/css/styles.css`.
+- Removed inline `max-height: 240px` / `height: 100%` styles on `src/Views/home.php` food gallery images (`Filete Jalapeño`, `Ceviche`) that caused vertical stretching on iOS/Safari WebKit.
+- Enforced explicit `aspect-ratio: 4 / 3` (and `16 / 10` on mobile hero) on `.food-feature-card .food-img-wrap`, `.food-support-card .food-img-wrap`, and `.granada-band-photo` with `object-fit: cover`.
+- Documented image aspect-ratio rules in `PAGE_CONVENTIONS.md`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
 ## 2026-12-02 (Update 14) — Google Tag (`GTM-P7TWPR3Q`) Installation & CSP Update
 
 ### Changes Included
@@ -114,6 +136,17 @@
 
 ### Verification & Deployment
 - Committed locally, uploaded via SFTP, and verified live at `https://elzaguangranada.com/google15f7040b52a2e131.html`.
+
+## 2026-12-02 (Update 16) — Fix Image Aspect Ratio & Stretching Across Site
+
+### Changes Included
+- Added `height: auto;` to the global `img` rule in `public/assets/css/styles.css`.
+- Removed inline `max-height: 240px` / `height: 100%` styles on `src/Views/home.php` food gallery images (`Filete Jalapeño`, `Ceviche`) that caused vertical stretching on iOS/Safari WebKit.
+- Enforced explicit `aspect-ratio: 4 / 3` (and `16 / 10` on mobile hero) on `.food-feature-card .food-img-wrap`, `.food-support-card .food-img-wrap`, and `.granada-band-photo` with `object-fit: cover`.
+- Documented image aspect-ratio rules in `PAGE_CONVENTIONS.md`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
 
 ## 2026-12-02 (Update 13) — Mobile Overflow & Responsive Layout Fix
 
@@ -130,6 +163,17 @@
 
 ### Verification & Deployment
 - Committed locally, uploaded via SFTP, and verified live at `https://elzaguangranada.com/google15f7040b52a2e131.html`.
+
+## 2026-12-02 (Update 16) — Fix Image Aspect Ratio & Stretching Across Site
+
+### Changes Included
+- Added `height: auto;` to the global `img` rule in `public/assets/css/styles.css`.
+- Removed inline `max-height: 240px` / `height: 100%` styles on `src/Views/home.php` food gallery images (`Filete Jalapeño`, `Ceviche`) that caused vertical stretching on iOS/Safari WebKit.
+- Enforced explicit `aspect-ratio: 4 / 3` (and `16 / 10` on mobile hero) on `.food-feature-card .food-img-wrap`, `.food-support-card .food-img-wrap`, and `.granada-band-photo` with `object-fit: cover`.
+- Documented image aspect-ratio rules in `PAGE_CONVENTIONS.md`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
 
 ## 2026-12-02 (Update 6) — Google Maps Place Card, Tripadvisor Photos, Full 68-Dish Menu & Real English Reviews
 
@@ -189,6 +233,17 @@
 ### Verification & Deployment
 - Committed locally, uploaded via SFTP, and verified live at `https://elzaguangranada.com/google15f7040b52a2e131.html`.
 
+## 2026-12-02 (Update 16) — Fix Image Aspect Ratio & Stretching Across Site
+
+### Changes Included
+- Added `height: auto;` to the global `img` rule in `public/assets/css/styles.css`.
+- Removed inline `max-height: 240px` / `height: 100%` styles on `src/Views/home.php` food gallery images (`Filete Jalapeño`, `Ceviche`) that caused vertical stretching on iOS/Safari WebKit.
+- Enforced explicit `aspect-ratio: 4 / 3` (and `16 / 10` on mobile hero) on `.food-feature-card .food-img-wrap`, `.food-support-card .food-img-wrap`, and `.granada-band-photo` with `object-fit: cover`.
+- Documented image aspect-ratio rules in `PAGE_CONVENTIONS.md`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
 ## 2026-12-02 (Update 14) — Google Tag (`GTM-P7TWPR3Q`) Installation & CSP Update
 
 ### Changes Included
@@ -206,6 +261,17 @@
 ### Verification & Deployment
 - Committed locally, uploaded via SFTP, and verified live at `https://elzaguangranada.com/google15f7040b52a2e131.html`.
 
+## 2026-12-02 (Update 16) — Fix Image Aspect Ratio & Stretching Across Site
+
+### Changes Included
+- Added `height: auto;` to the global `img` rule in `public/assets/css/styles.css`.
+- Removed inline `max-height: 240px` / `height: 100%` styles on `src/Views/home.php` food gallery images (`Filete Jalapeño`, `Ceviche`) that caused vertical stretching on iOS/Safari WebKit.
+- Enforced explicit `aspect-ratio: 4 / 3` (and `16 / 10` on mobile hero) on `.food-feature-card .food-img-wrap`, `.food-support-card .food-img-wrap`, and `.granada-band-photo` with `object-fit: cover`.
+- Documented image aspect-ratio rules in `PAGE_CONVENTIONS.md`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
 ## 2026-12-02 (Update 14) — Google Tag (`GTM-P7TWPR3Q`) Installation & CSP Update
 
 ### Changes Included
@@ -222,6 +288,17 @@
 
 ### Verification & Deployment
 - Committed locally, uploaded via SFTP, and verified live at `https://elzaguangranada.com/google15f7040b52a2e131.html`.
+
+## 2026-12-02 (Update 16) — Fix Image Aspect Ratio & Stretching Across Site
+
+### Changes Included
+- Added `height: auto;` to the global `img` rule in `public/assets/css/styles.css`.
+- Removed inline `max-height: 240px` / `height: 100%` styles on `src/Views/home.php` food gallery images (`Filete Jalapeño`, `Ceviche`) that caused vertical stretching on iOS/Safari WebKit.
+- Enforced explicit `aspect-ratio: 4 / 3` (and `16 / 10` on mobile hero) on `.food-feature-card .food-img-wrap`, `.food-support-card .food-img-wrap`, and `.granada-band-photo` with `object-fit: cover`.
+- Documented image aspect-ratio rules in `PAGE_CONVENTIONS.md`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
 
 ## 2026-12-02 (Update 12) — Official WhatsApp (`+505 8886-6099`) & Opening Hours (`12:00 – 21:00`)
 
@@ -249,6 +326,17 @@
 ### Verification & Deployment
 - Committed locally, uploaded via SFTP, and verified live at `https://elzaguangranada.com/google15f7040b52a2e131.html`.
 
+## 2026-12-02 (Update 16) — Fix Image Aspect Ratio & Stretching Across Site
+
+### Changes Included
+- Added `height: auto;` to the global `img` rule in `public/assets/css/styles.css`.
+- Removed inline `max-height: 240px` / `height: 100%` styles on `src/Views/home.php` food gallery images (`Filete Jalapeño`, `Ceviche`) that caused vertical stretching on iOS/Safari WebKit.
+- Enforced explicit `aspect-ratio: 4 / 3` (and `16 / 10` on mobile hero) on `.food-feature-card .food-img-wrap`, `.food-support-card .food-img-wrap`, and `.granada-band-photo` with `object-fit: cover`.
+- Documented image aspect-ratio rules in `PAGE_CONVENTIONS.md`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
 ## 2026-12-02 (Update 14) — Google Tag (`GTM-P7TWPR3Q`) Installation & CSP Update
 
 ### Changes Included
@@ -266,6 +354,17 @@
 ### Verification & Deployment
 - Committed locally, uploaded via SFTP, and verified live at `https://elzaguangranada.com/google15f7040b52a2e131.html`.
 
+## 2026-12-02 (Update 16) — Fix Image Aspect Ratio & Stretching Across Site
+
+### Changes Included
+- Added `height: auto;` to the global `img` rule in `public/assets/css/styles.css`.
+- Removed inline `max-height: 240px` / `height: 100%` styles on `src/Views/home.php` food gallery images (`Filete Jalapeño`, `Ceviche`) that caused vertical stretching on iOS/Safari WebKit.
+- Enforced explicit `aspect-ratio: 4 / 3` (and `16 / 10` on mobile hero) on `.food-feature-card .food-img-wrap`, `.food-support-card .food-img-wrap`, and `.granada-band-photo` with `object-fit: cover`.
+- Documented image aspect-ratio rules in `PAGE_CONVENTIONS.md`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
 ## 2026-12-02 (Update 14) — Google Tag (`GTM-P7TWPR3Q`) Installation & CSP Update
 
 ### Changes Included
@@ -282,6 +381,17 @@
 
 ### Verification & Deployment
 - Committed locally, uploaded via SFTP, and verified live at `https://elzaguangranada.com/google15f7040b52a2e131.html`.
+
+## 2026-12-02 (Update 16) — Fix Image Aspect Ratio & Stretching Across Site
+
+### Changes Included
+- Added `height: auto;` to the global `img` rule in `public/assets/css/styles.css`.
+- Removed inline `max-height: 240px` / `height: 100%` styles on `src/Views/home.php` food gallery images (`Filete Jalapeño`, `Ceviche`) that caused vertical stretching on iOS/Safari WebKit.
+- Enforced explicit `aspect-ratio: 4 / 3` (and `16 / 10` on mobile hero) on `.food-feature-card .food-img-wrap`, `.food-support-card .food-img-wrap`, and `.granada-band-photo` with `object-fit: cover`.
+- Documented image aspect-ratio rules in `PAGE_CONVENTIONS.md`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
 
 ## 2026-12-02 (Update 13) — Mobile Overflow & Responsive Layout Fix
 
@@ -298,6 +408,17 @@
 
 ### Verification & Deployment
 - Committed locally, uploaded via SFTP, and verified live at `https://elzaguangranada.com/google15f7040b52a2e131.html`.
+
+## 2026-12-02 (Update 16) — Fix Image Aspect Ratio & Stretching Across Site
+
+### Changes Included
+- Added `height: auto;` to the global `img` rule in `public/assets/css/styles.css`.
+- Removed inline `max-height: 240px` / `height: 100%` styles on `src/Views/home.php` food gallery images (`Filete Jalapeño`, `Ceviche`) that caused vertical stretching on iOS/Safari WebKit.
+- Enforced explicit `aspect-ratio: 4 / 3` (and `16 / 10` on mobile hero) on `.food-feature-card .food-img-wrap`, `.food-support-card .food-img-wrap`, and `.granada-band-photo` with `object-fit: cover`.
+- Documented image aspect-ratio rules in `PAGE_CONVENTIONS.md`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
 
 ## 2026-12-02 (Update 8) — In-Page Reservation Modal, Spanish WhatsApp Order Text & Page Conventions
 
@@ -344,6 +465,17 @@
 ### Verification & Deployment
 - Committed locally, uploaded via SFTP, and verified live at `https://elzaguangranada.com/google15f7040b52a2e131.html`.
 
+## 2026-12-02 (Update 16) — Fix Image Aspect Ratio & Stretching Across Site
+
+### Changes Included
+- Added `height: auto;` to the global `img` rule in `public/assets/css/styles.css`.
+- Removed inline `max-height: 240px` / `height: 100%` styles on `src/Views/home.php` food gallery images (`Filete Jalapeño`, `Ceviche`) that caused vertical stretching on iOS/Safari WebKit.
+- Enforced explicit `aspect-ratio: 4 / 3` (and `16 / 10` on mobile hero) on `.food-feature-card .food-img-wrap`, `.food-support-card .food-img-wrap`, and `.granada-band-photo` with `object-fit: cover`.
+- Documented image aspect-ratio rules in `PAGE_CONVENTIONS.md`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
 ## 2026-12-02 (Update 14) — Google Tag (`GTM-P7TWPR3Q`) Installation & CSP Update
 
 ### Changes Included
@@ -361,6 +493,17 @@
 ### Verification & Deployment
 - Committed locally, uploaded via SFTP, and verified live at `https://elzaguangranada.com/google15f7040b52a2e131.html`.
 
+## 2026-12-02 (Update 16) — Fix Image Aspect Ratio & Stretching Across Site
+
+### Changes Included
+- Added `height: auto;` to the global `img` rule in `public/assets/css/styles.css`.
+- Removed inline `max-height: 240px` / `height: 100%` styles on `src/Views/home.php` food gallery images (`Filete Jalapeño`, `Ceviche`) that caused vertical stretching on iOS/Safari WebKit.
+- Enforced explicit `aspect-ratio: 4 / 3` (and `16 / 10` on mobile hero) on `.food-feature-card .food-img-wrap`, `.food-support-card .food-img-wrap`, and `.granada-band-photo` with `object-fit: cover`.
+- Documented image aspect-ratio rules in `PAGE_CONVENTIONS.md`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
 ## 2026-12-02 (Update 14) — Google Tag (`GTM-P7TWPR3Q`) Installation & CSP Update
 
 ### Changes Included
@@ -377,6 +520,17 @@
 
 ### Verification & Deployment
 - Committed locally, uploaded via SFTP, and verified live at `https://elzaguangranada.com/google15f7040b52a2e131.html`.
+
+## 2026-12-02 (Update 16) — Fix Image Aspect Ratio & Stretching Across Site
+
+### Changes Included
+- Added `height: auto;` to the global `img` rule in `public/assets/css/styles.css`.
+- Removed inline `max-height: 240px` / `height: 100%` styles on `src/Views/home.php` food gallery images (`Filete Jalapeño`, `Ceviche`) that caused vertical stretching on iOS/Safari WebKit.
+- Enforced explicit `aspect-ratio: 4 / 3` (and `16 / 10` on mobile hero) on `.food-feature-card .food-img-wrap`, `.food-support-card .food-img-wrap`, and `.granada-band-photo` with `object-fit: cover`.
+- Documented image aspect-ratio rules in `PAGE_CONVENTIONS.md`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
 
 ## 2026-12-02 (Update 12) — Official WhatsApp (`+505 8886-6099`) & Opening Hours (`12:00 – 21:00`)
 
@@ -404,6 +558,17 @@
 ### Verification & Deployment
 - Committed locally, uploaded via SFTP, and verified live at `https://elzaguangranada.com/google15f7040b52a2e131.html`.
 
+## 2026-12-02 (Update 16) — Fix Image Aspect Ratio & Stretching Across Site
+
+### Changes Included
+- Added `height: auto;` to the global `img` rule in `public/assets/css/styles.css`.
+- Removed inline `max-height: 240px` / `height: 100%` styles on `src/Views/home.php` food gallery images (`Filete Jalapeño`, `Ceviche`) that caused vertical stretching on iOS/Safari WebKit.
+- Enforced explicit `aspect-ratio: 4 / 3` (and `16 / 10` on mobile hero) on `.food-feature-card .food-img-wrap`, `.food-support-card .food-img-wrap`, and `.granada-band-photo` with `object-fit: cover`.
+- Documented image aspect-ratio rules in `PAGE_CONVENTIONS.md`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
 ## 2026-12-02 (Update 14) — Google Tag (`GTM-P7TWPR3Q`) Installation & CSP Update
 
 ### Changes Included
@@ -420,6 +585,17 @@
 
 ### Verification & Deployment
 - Committed locally, uploaded via SFTP, and verified live at `https://elzaguangranada.com/google15f7040b52a2e131.html`.
+
+## 2026-12-02 (Update 16) — Fix Image Aspect Ratio & Stretching Across Site
+
+### Changes Included
+- Added `height: auto;` to the global `img` rule in `public/assets/css/styles.css`.
+- Removed inline `max-height: 240px` / `height: 100%` styles on `src/Views/home.php` food gallery images (`Filete Jalapeño`, `Ceviche`) that caused vertical stretching on iOS/Safari WebKit.
+- Enforced explicit `aspect-ratio: 4 / 3` (and `16 / 10` on mobile hero) on `.food-feature-card .food-img-wrap`, `.food-support-card .food-img-wrap`, and `.granada-band-photo` with `object-fit: cover`.
+- Documented image aspect-ratio rules in `PAGE_CONVENTIONS.md`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
 
 ## 2026-12-02 (Update 13) — Mobile Overflow & Responsive Layout Fix
 
@@ -437,6 +613,17 @@
 ### Verification & Deployment
 - Committed locally, uploaded via SFTP, and verified live at `https://elzaguangranada.com/google15f7040b52a2e131.html`.
 
+## 2026-12-02 (Update 16) — Fix Image Aspect Ratio & Stretching Across Site
+
+### Changes Included
+- Added `height: auto;` to the global `img` rule in `public/assets/css/styles.css`.
+- Removed inline `max-height: 240px` / `height: 100%` styles on `src/Views/home.php` food gallery images (`Filete Jalapeño`, `Ceviche`) that caused vertical stretching on iOS/Safari WebKit.
+- Enforced explicit `aspect-ratio: 4 / 3` (and `16 / 10` on mobile hero) on `.food-feature-card .food-img-wrap`, `.food-support-card .food-img-wrap`, and `.granada-band-photo` with `object-fit: cover`.
+- Documented image aspect-ratio rules in `PAGE_CONVENTIONS.md`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
 ## 2026-12-02 (Update 14) — Google Tag (`GTM-P7TWPR3Q`) Installation & CSP Update
 
 ### Changes Included
@@ -453,3 +640,14 @@
 
 ### Verification & Deployment
 - Committed locally, uploaded via SFTP, and verified live at `https://elzaguangranada.com/google15f7040b52a2e131.html`.
+
+## 2026-12-02 (Update 16) — Fix Image Aspect Ratio & Stretching Across Site
+
+### Changes Included
+- Added `height: auto;` to the global `img` rule in `public/assets/css/styles.css`.
+- Removed inline `max-height: 240px` / `height: 100%` styles on `src/Views/home.php` food gallery images (`Filete Jalapeño`, `Ceviche`) that caused vertical stretching on iOS/Safari WebKit.
+- Enforced explicit `aspect-ratio: 4 / 3` (and `16 / 10` on mobile hero) on `.food-feature-card .food-img-wrap`, `.food-support-card .food-img-wrap`, and `.granada-band-photo` with `object-fit: cover`.
+- Documented image aspect-ratio rules in `PAGE_CONVENTIONS.md`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.

@@ -120,12 +120,12 @@ $googleReviews = ReviewsData::googleMapsReviews();
 
       <div class="food-support-stack">
         <figure class="food-support-card">
-          <div class="food-img-wrap" style="max-height: 240px; overflow: hidden;">
+          <div class="food-img-wrap">
             <picture>
               <source srcset="https://elzaguangranada.com/assets/media/authentic/ta-filete-jalapeno-800w.webp" type="image/webp">
               <img src="https://elzaguangranada.com/assets/media/authentic/ta-filete-jalapeno-800w.jpg"
                    alt="Filete Jalapeño beef tenderloin served with oven-broiled plantain and potato at Restaurante El Zaguán"
-                   loading="lazy" width="800" height="600" style="width:100%; height:100%; object-fit:cover;">
+                   loading="lazy" width="800" height="600">
             </picture>
           </div>
           <figcaption class="food-caption">
@@ -136,12 +136,12 @@ $googleReviews = ReviewsData::googleMapsReviews();
         </figure>
 
         <figure class="food-support-card">
-          <div class="food-img-wrap" style="max-height: 240px; overflow: hidden;">
+          <div class="food-img-wrap">
             <picture>
               <source srcset="https://elzaguangranada.com/assets/media/authentic/ta-ceviche-800w.webp" type="image/webp">
               <img src="https://elzaguangranada.com/assets/media/authentic/ta-ceviche-800w.jpg"
                    alt="Fresh citrus-cured ceviche with avocado, red onion, and corn at Restaurante El Zaguán"
-                   loading="lazy" width="800" height="1067" style="width:100%; height:100%; object-fit:cover;">
+                   loading="lazy" width="800" height="1067">
             </picture>
           </div>
           <figcaption class="food-caption">
