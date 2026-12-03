@@ -65,6 +65,14 @@
 - Verified live on `https://elzaguangranada.com/`: `HEAD /` (`200 OK`), `GET /` (`200`), `/menu` (`200`), `/sitemap.xml` (`200`), `/robots.txt` (`200`), and `https://elzaguangranada.com/assets/css/styles.css?v=1796229131` (`200`).
 - Committed locally and uploaded via SFTP.
 
+## 2026-12-02 (Update 13) — Mobile Overflow & Responsive Layout Fix
+
+### Changes Included
+- Fixed horizontal overflow on mobile viewports (`<= 720px`) in `public/assets/css/styles.css` and `src/Views/home.php` (replaced inline 3-column Google Maps review grid with responsive `.reviews-mini-grid`, hid `.header-cta` on small viewports since it is in the mobile drawer, added `min-width: 0` on grid items, stacked `.story-milestone-row`, wrapped `.breadcrumbs` and `.footer-social`, and added `overflow-x: clip` on `body`/`main`).
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
 ## 2026-12-02 (Update 6) — Google Maps Place Card, Tripadvisor Photos, Full 68-Dish Menu & Real English Reviews
 
 ### Changes Included
@@ -125,6 +133,14 @@
 - Confirmed zero remaining `olaclick` / `ola.click` / `8463` / `8880` references in `src/` and `public/`.
 - Committed locally and uploaded via SFTP.
 
+## 2026-12-02 (Update 13) — Mobile Overflow & Responsive Layout Fix
+
+### Changes Included
+- Fixed horizontal overflow on mobile viewports (`<= 720px`) in `public/assets/css/styles.css` and `src/Views/home.php` (replaced inline 3-column Google Maps review grid with responsive `.reviews-mini-grid`, hid `.header-cta` on small viewports since it is in the mobile drawer, added `min-width: 0` on grid items, stacked `.story-milestone-row`, wrapped `.breadcrumbs` and `.footer-social`, and added `overflow-x: clip` on `body`/`main`).
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
 ## 2026-12-02 (Update 8) — In-Page Reservation Modal, Spanish WhatsApp Order Text & Page Conventions
 
 ### Changes Included
@@ -171,3 +187,11 @@
 ### Verification & Deployment
 - Confirmed zero remaining `olaclick` / `ola.click` / `8463` / `8880` references in `src/` and `public/`.
 - Committed locally and uploaded via SFTP.
+
+## 2026-12-02 (Update 13) — Mobile Overflow & Responsive Layout Fix
+
+### Changes Included
+- Fixed horizontal overflow on mobile viewports (`<= 720px`) in `public/assets/css/styles.css` and `src/Views/home.php` (replaced inline 3-column Google Maps review grid with responsive `.reviews-mini-grid`, hid `.header-cta` on small viewports since it is in the mobile drawer, added `min-width: 0` on grid items, stacked `.story-milestone-row`, wrapped `.breadcrumbs` and `.footer-social`, and added `overflow-x: clip` on `body`/`main`).
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.

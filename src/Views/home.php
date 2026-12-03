@@ -302,7 +302,7 @@ $googleReviews = ReviewsData::googleMapsReviews();
       <?php endforeach; ?>
     </div>
 
-    <div style="margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;">
+    <div class="reviews-mini-grid">
       <?php foreach (array_slice($googleReviews, 0, 3) as $gr): ?>
         <div>
           <span style="font-size: 10px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--copper);"><?= Html::e($gr['date']) ?> · <?= Html::e($gr['rating']) ?></span>
