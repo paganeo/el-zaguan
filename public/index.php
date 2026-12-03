@@ -187,6 +187,12 @@ $renderHome = static function (array $extra = []) use ($render, $pdo, $baseUrl, 
         'servesCuisine' => ['Nicaraguan', 'Steakhouse', 'Grilled Meats', 'Seafood'],
         'foundingDate' => '2001',
         'acceptsReservations' => true,
+        'openingHoursSpecification' => [
+            '@type' => 'OpeningHoursSpecification',
+            'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+            'opens' => '12:00',
+            'closes' => '21:00',
+        ],
         'menu' => $baseUrl . '/menu/',
         'address' => [
             '@type' => 'PostalAddress',

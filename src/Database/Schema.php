@@ -278,11 +278,10 @@ SQL);
                 'address' => 'Av. la Sirena, Granada, Nicaragua (east side of Granada Cathedral)',
                 'phone_primary' => '+505 2552-2522',
                 'phone_secondary' => '+505 8886-6099',
-                'whatsapp_orders' => '+505 8463-6975',
-                'whatsapp_alt' => '+505 8880-0088',
-                'whatsapp_order_url' => 'https://api.whatsapp.com/send?phone=50584636975',
+                'whatsapp_orders' => '+505 8886-6099',
+                'whatsapp_order_url' => 'https://api.whatsapp.com/send?phone=50588866099',
                 'delivery_info' => 'Dine-in, takeaway, and local delivery available.',
-                'opening_hours' => 'Daily 12:00 PM – 9:00 PM (call +505 2552-2522 to confirm holiday hours).',
+                'opening_hours' => 'Daily · 12:00 PM – 9:00 PM (12:00 – 21:00)',
                 'google_maps_url' => ReviewsData::GOOGLE_MAPS_PLACE_URL,
                 'waze_url' => 'https://waze.com/ul?ll=11.9296264,-85.9526062&navigate=yes',
                 'instagram_url' => 'https://www.instagram.com/elzaguan_granada/',
@@ -293,10 +292,14 @@ SQL);
                 $stmt->execute([':k' => $k, ':v' => $v]);
             }
         } else {
-            // Ensure existing databases get the Google Maps Place Card URL and Tripadvisor URL
+            // Ensure existing databases stay synced with verified Place URLs, WhatsApp, and Hours
             $upd = $pdo->prepare('UPDATE site_settings SET setting_value = :v WHERE setting_key = :k');
             $upd->execute([':k' => 'google_maps_url', ':v' => ReviewsData::GOOGLE_MAPS_PLACE_URL]);
             $upd->execute([':k' => 'tripadvisor_url', ':v' => ReviewsData::TRIPADVISOR_URL]);
+            $upd->execute([':k' => 'whatsapp_orders', ':v' => '+505 8886-6099']);
+            $upd->execute([':k' => 'whatsapp_order_url', ':v' => 'https://api.whatsapp.com/send?phone=50588866099']);
+            $upd->execute([':k' => 'opening_hours', ':v' => 'Daily · 12:00 PM – 9:00 PM (12:00 – 21:00)']);
+            $pdo->exec("DELETE FROM site_settings WHERE setting_key = 'whatsapp_alt'");
         }
     }
 

@@ -50,6 +50,7 @@ $googleReviews = ReviewsData::googleMapsReviews();
       </div>
       <div class="hero-meta-strip">
         <span>Av. la Sirena · Beside Granada Cathedral</span>
+        <span>Open Daily · 12:00 – 21:00</span>
         <span>Dine-In · Takeaway · Local Delivery</span>
       </div>
     </div>

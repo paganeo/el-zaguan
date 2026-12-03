@@ -17,7 +17,7 @@ Use these rules whenever creating new pages, dish views, or sections on `https:/
   - **Dish / Product pages (`/menu/{slug}/`):** Pass the dish name and USD price so the customer sends a Spanish order message for that specific dish:
     ```php
     $whatsappUrl = Html::whatsappOrderUrl((string) $item['name'], (string) $item['price_usd']);
-    // Produces: https://api.whatsapp.com/send?phone=50584636975&text=Hola%2C%20me%20gustar%C3%ADa%20ordenar%20el%20platillo%3A%20...
+    // Produces: https://api.whatsapp.com/send?phone=50588866099&text=Hola%2C%20me%20gustar%C3%ADa%20ordenar%20el%20platillo%3A%20...
     ```
   - **General pages (header, footer, menu index, category pages):** Call `Html::whatsappOrderUrl()` with no arguments to pre-fill `"Hola, me gustaría hacer un pedido en Restaurante El Zaguán."`.
 

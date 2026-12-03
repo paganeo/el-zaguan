@@ -115,6 +115,16 @@
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
 
+## 2026-12-02 (Update 12) — Official WhatsApp (`+505 8886-6099`) & Opening Hours (`12:00 – 21:00`)
+
+### Changes Included
+- Updated all WhatsApp links and `site_settings` to use exclusively `+505 8886-6099` (`50588866099`), removing all secondary/old numbers (`+505 8463-6975`, `+505 8880-0088`).
+- Updated confirmed daily opening hours (`12:00 – 21:00` / `12:00 PM – 9:00 PM`) in `src/Database/Schema.php`, `src/Views/home.php`, `src/Views/pages/contact.php`, and `Restaurant` JSON-LD `openingHoursSpecification` in `public/index.php`.
+
+### Verification & Deployment
+- Confirmed zero remaining `olaclick` / `ola.click` / `8463` / `8880` references in `src/` and `public/`.
+- Committed locally and uploaded via SFTP.
+
 ## 2026-12-02 (Update 8) — In-Page Reservation Modal, Spanish WhatsApp Order Text & Page Conventions
 
 ### Changes Included
@@ -151,3 +161,13 @@
 
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
+
+## 2026-12-02 (Update 12) — Official WhatsApp (`+505 8886-6099`) & Opening Hours (`12:00 – 21:00`)
+
+### Changes Included
+- Updated all WhatsApp links and `site_settings` to use exclusively `+505 8886-6099` (`50588866099`), removing all secondary/old numbers (`+505 8463-6975`, `+505 8880-0088`).
+- Updated confirmed daily opening hours (`12:00 – 21:00` / `12:00 PM – 9:00 PM`) in `src/Database/Schema.php`, `src/Views/home.php`, `src/Views/pages/contact.php`, and `Restaurant` JSON-LD `openingHoursSpecification` in `public/index.php`.
+
+### Verification & Deployment
+- Confirmed zero remaining `olaclick` / `ola.click` / `8463` / `8880` references in `src/` and `public/`.
+- Committed locally and uploaded via SFTP.
