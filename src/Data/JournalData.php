@@ -41,6 +41,10 @@ final class JournalData
                         'body' => 'Rather than chasing passing dining trends, the kitchen has stayed focused on recognizable plates executed with care—Filete Don Bernando, Churrasco, Parrillada, house-made chorizo, and Granada classics such as Vigorón Granadino and Pío V.',
                     ],
                     [
+                        'heading' => 'Registered Trademark, Press & SICCS Certification',
+                        'body' => 'Restaurante El Zaguán holds a registered trademark in Nicaragua protecting the exclusivity of its logo, and has been featured in international travel guides including Condé Nast Traveler (2013), Los Angeles Times (2014), Lonely Planet (2016), and The Huffington Post (2016). The restaurant also holds the SICCS quality and sustainability certificate delivered by SITCA and CATA Centroamérica.',
+                    ],
+                    [
                         'heading' => 'Serving Both Locals and Travelers',
                         'body' => 'Today, El Zaguán welcomes families, neighborhood regulars, and international visitors exploring Granada’s colonial streets, while extending the same menu to takeaway and direct local delivery.',
                     ],
@@ -230,7 +234,7 @@ final class JournalData
                 'sections' => [
                     [
                         'heading' => 'Finding Your Way Around the Center',
-                        'body' => 'Granada’s historic core is compact and walkable, with the Cathedral serving as an unmistakable orientation point. Restaurante El Zaguán sits right on Av. la Sirena on the Cathedral’s east side.',
+                        'body' => 'Selected among Lonely Planet’s Best in Travel 2027 top 50 destinations worldwide (an award received by CATA Centroamérica), Granada’s historic core is compact and walkable. Restaurante El Zaguán sits right on Av. la Sirena on the Cathedral’s east side.',
                     ],
                     [
                         'heading' => 'Dine-In, Takeaway, or Local Delivery',

@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Data\PressData;
 use App\Data\ReviewsData;
 use App\Support\Html;
 
@@ -16,6 +17,7 @@ $tripadvisorUrl = $siteConfig['tripadvisor_url'] ?? ReviewsData::TRIPADVISOR_URL
 $mapsUrl = $siteConfig['google_maps_url'] ?? ReviewsData::GOOGLE_MAPS_PLACE_URL;
 $tripadvisorReviews = ReviewsData::tripadvisorReviews();
 $googleReviews = ReviewsData::googleMapsReviews();
+$pressMentions = PressData::mentions();
 ?>
 <main>
   <section class="page-hero">
@@ -82,6 +84,27 @@ $googleReviews = ReviewsData::googleMapsReviews();
       <a class="button button-dark" href="<?= Html::safeHref($mapsUrl) ?>" target="_blank" rel="noopener noreferrer">Open Google Maps Listing <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a>
       <a class="button button-outline" href="<?= Html::safeHref($tripadvisorUrl) ?>" target="_blank" rel="noopener noreferrer">Open Tripadvisor <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a>
     </div>
+  </section>
+
+  <section class="editorial-section">
+    <div class="menu-category-header" style="margin-bottom: 24px;">
+      <h2>International Press &amp; Travel Guides</h2>
+      <a class="line-link" href="https://elzaguangranada.com/our-story/#press">Our Story &amp; Milestones <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
+    </div>
+    <?php foreach ($pressMentions as $press): ?>
+      <article class="menu-item-row">
+        <div>
+          <div class="menu-item-title">
+            <h3><a href="<?= Html::safeHref($press['url']) ?>" target="_blank" rel="noopener noreferrer"><?= Html::e($press['publication']) ?> — <?= Html::e($press['title']) ?></a></h3>
+            <span class="tag-featured"><?= Html::e($press['year']) ?></span>
+          </div>
+          <p><?= Html::e($press['summary']) ?></p>
+        </div>
+        <span class="menu-item-price" style="font-size: 14px; font-family: var(--font-sans);">
+          <a class="line-link" href="<?= Html::safeHref($press['url']) ?>" target="_blank" rel="noopener noreferrer">Read <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a>
+        </span>
+      </article>
+    <?php endforeach; ?>
   </section>
 </main>
 <?php require dirname(__DIR__) . '/partials/footer.php'; ?>

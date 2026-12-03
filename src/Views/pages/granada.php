@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Data\PressData;
 use App\Data\ReviewsData;
 use App\Support\Html;
 
@@ -45,6 +46,30 @@ $mapsUrl = $siteConfig['google_maps_url'] ?? ReviewsData::GOOGLE_MAPS_PLACE_URL;
       <div class="hero-actions">
         <a class="button button-light" href="<?= Html::safeHref($mapsUrl) ?>" target="_blank" rel="noopener noreferrer">Open in Google Maps <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a>
         <a class="button button-outline-light" href="https://elzaguangranada.com/journal/dining-guide-granada-nicaragua/">Read Traveler Dining Guide <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="editorial-section editorial-section--deep">
+    <div class="intro-layout">
+      <div class="section-label"><span>01</span> 2027 Recognition</div>
+      <div>
+        <p class="kicker">Lonely Planet · Best in Travel 2027</p>
+        <h2>Granada named among the world’s top 50 destinations for 2027.</h2>
+      </div>
+      <div class="intro-prose">
+        <p>
+          Travel specialists at <strong>Lonely Planet</strong> selected Granada, Nicaragua
+          for the <strong>Best in Travel 2027</strong> list of top global destinations, an
+          award received by <strong>CATA Centroamérica</strong>.
+        </p>
+        <p>
+          As visitors explore Granada’s colonial plazas, cathedral, and lakefront,
+          Restaurante El Zaguán welcomes travelers beside the Cathedral with traditional
+          Nicaraguan cuisine and charcoal-grilled steaks—certified under the regional
+          <strong>SICCS</strong> standard by SITCA and CATA Centroamérica.
+        </p>
+        <a class="line-link" href="<?= Html::safeHref(PressData::BEST_IN_TRAVEL_URL) ?>" target="_blank" rel="noopener noreferrer">Best in Travel Magazine <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a>
       </div>
     </div>
   </section>

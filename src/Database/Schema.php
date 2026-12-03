@@ -257,17 +257,29 @@ SQL);
     private static function seedDefaults(PDO $pdo): void
     {
         $timelineCount = (int) $pdo->query('SELECT COUNT(*) FROM timeline_events')->fetchColumn();
+        $events = [
+            ['2001', 'A Family Table in Granada', 'Restaurante El Zaguán opens on Av. la Sirena, on the east side of Granada Cathedral, with a family commitment to grilled meats and Nicaraguan cooking.', 1],
+            ['2011–2016', 'Registered Trademark & International Press', 'Restaurante El Zaguán holds a registered trademark in Nicaragua protecting the exclusivity of its logo, while earning features in Condé Nast Traveler (2013), Los Angeles Times (2014), Lonely Planet (2016), and The Huffington Post (2016).', 2],
+            ['2026–2027', 'SICCS Certification & Granada Best in Travel 2027', 'Awarded the SICCS quality & sustainability certificate by SITCA and CATA Centroamérica, welcoming travelers as Granada, Nicaragua is named among Lonely Planet’s Best in Travel 2027 top 50 destinations worldwide.', 3],
+        ];
         if ($timelineCount === 0) {
             $stmt = $pdo->prepare(
                 'INSERT INTO timeline_events (year_label, title, description, sort_order) VALUES (:year, :title, :desc, :sort)'
             );
-            $events = [
-                ['2001', 'A Family Table in Granada', 'Restaurante El Zaguán opens its doors on Av. la Sirena, on the east side of Granada Cathedral, with a family commitment to grilled meats and Nicaraguan cooking.', 1],
-                ['2001–Present', 'The Grill & Nicaraguan Classics', 'Over the years, signature cuts such as Filete Don Bernardo, Churrasco, and Parrillada have been served alongside traditional local dishes including Vigorón Granadino, house-made chorizo, and classic Nicaraguan desserts.', 2],
-                ['Today', 'Dine-In, Takeaway & Delivery', 'Welcoming families, Granada residents, and international travelers in the historic center, with dine-in service, takeaway, and direct local delivery.', 3],
-            ];
             foreach ($events as [$y, $t, $d, $s]) {
                 $stmt->execute([':year' => $y, ':title' => $t, ':desc' => $d, ':sort' => $s]);
+            }
+        } else {
+            // Sync baseline 2001 / 2011-2016 / 2026-2027 milestones if still on initial 3-row seed
+            $hasOld = (int) $pdo->query("SELECT COUNT(*) FROM timeline_events WHERE year_label = '2001–Present'")->fetchColumn();
+            if ($hasOld > 0) {
+                $pdo->exec('DELETE FROM timeline_events');
+                $stmt = $pdo->prepare(
+                    'INSERT INTO timeline_events (year_label, title, description, sort_order) VALUES (:year, :title, :desc, :sort)'
+                );
+                foreach ($events as [$y, $t, $d, $s]) {
+                    $stmt->execute([':year' => $y, ':title' => $t, ':desc' => $d, ':sort' => $s]);
+                }
             }
         }
 

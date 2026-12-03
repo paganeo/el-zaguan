@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Data\PressData;
 use App\Data\ReviewsData;
 use App\Support\Html;
 
@@ -33,6 +34,7 @@ $todayMin = (new DateTimeImmutable('now', new DateTimeZone('America/Managua')))-
 $maxDate = (new DateTimeImmutable('now', new DateTimeZone('America/Managua')))->modify('+90 days')->format('Y-m-d');
 $tripadvisorReviews = ReviewsData::tripadvisorReviews();
 $googleReviews = ReviewsData::googleMapsReviews();
+$pressMentions = PressData::mentions();
 ?>
 <main>
   <!-- 2. Cinematic Hero -->
@@ -309,6 +311,15 @@ $googleReviews = ReviewsData::googleMapsReviews();
           <h4 style="font-size: 22px; margin: 8px 0 6px;"><?= Html::e($gr['author']) ?></h4>
           <p style="margin: 0; font-size: 13px; color: var(--muted);">“<?= Html::e($gr['summary']) ?>”</p>
         </div>
+      <?php endforeach; ?>
+    </div>
+
+    <div style="margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px;">
+      <span style="font-size: 10px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--copper);">Featured In</span>
+      <?php foreach ($pressMentions as $pm): ?>
+        <a class="line-link" href="<?= Html::safeHref($pm['url']) ?>" target="_blank" rel="noopener noreferrer">
+          <?= Html::e($pm['publication']) ?> (<?= Html::e($pm['year']) ?>) <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i>
+        </a>
       <?php endforeach; ?>
     </div>
   </section>

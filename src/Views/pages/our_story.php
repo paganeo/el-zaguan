@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Data\PressData;
 use App\Support\Html;
 
 /**
@@ -11,6 +12,7 @@ use App\Support\Html;
 $currentPath = '/our-story';
 $isHeroPage = false;
 require dirname(__DIR__) . '/partials/header.php';
+$pressMentions = PressData::mentions();
 ?>
 <main>
   <section class="page-hero">
@@ -39,9 +41,10 @@ require dirname(__DIR__) . '/partials/header.php';
           and familiar Nicaraguan flavors.
         </p>
         <p>
-          Over the years, the restaurant has remained true to that founding focus—welcoming
-          Granada families, local regulars, and travelers discovering Nicaragua’s oldest
-          colonial city.
+          Restaurante El Zaguán holds a registered trademark in Nicaragua protecting the
+          exclusivity of its logo, and has been awarded the <strong>SICCS</strong> quality
+          and sustainability certificate delivered by <strong>SITCA</strong> and
+          <strong>CATA Centroamérica</strong>.
         </p>
       </div>
     </div>
@@ -53,8 +56,8 @@ require dirname(__DIR__) . '/partials/header.php';
         <div class="section-label section-label--light"><span>02</span> Timeline</div>
         <h2 style="margin-top: 18px;">Milestones of the house.</h2>
         <p>
-          Our historical timeline is maintained directly by restaurant management to
-          preserve verified milestones from 2001 to today.
+          Verified milestones from our 2001 founding beside Granada Cathedral through
+          international press features, trademark protection, and regional certification.
         </p>
         <a class="button button-light" href="#ez-reserve-modal" data-open-reserve>Reserve a Table <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
       </div>
@@ -71,6 +74,34 @@ require dirname(__DIR__) . '/partials/header.php';
         <?php endforeach; ?>
       </div>
     </div>
+  </section>
+
+  <section class="editorial-section editorial-section--deep" id="press">
+    <div class="menu-category-header" style="margin-bottom: 24px;">
+      <h2>In the Press &amp; International Guides</h2>
+      <p>Verified features and travel guides mentioning Restaurante El Zaguán</p>
+    </div>
+
+    <?php foreach ($pressMentions as $press): ?>
+      <article class="menu-item-row">
+        <div>
+          <div class="menu-item-title">
+            <h3>
+              <a href="<?= Html::safeHref($press['url']) ?>" target="_blank" rel="noopener noreferrer">
+                <?= Html::e($press['publication']) ?> — <?= Html::e($press['title']) ?>
+              </a>
+            </h3>
+            <span class="tag-featured"><?= Html::e($press['year']) ?> · <?= Html::e($press['region']) ?></span>
+          </div>
+          <p><?= Html::e($press['summary']) ?></p>
+        </div>
+        <span class="menu-item-price" style="font-size: 14px; font-family: var(--font-sans);">
+          <a class="line-link" href="<?= Html::safeHref($press['url']) ?>" target="_blank" rel="noopener noreferrer">
+            Read <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i>
+          </a>
+        </span>
+      </article>
+    <?php endforeach; ?>
   </section>
 </main>
 <?php require dirname(__DIR__) . '/partials/footer.php'; ?>

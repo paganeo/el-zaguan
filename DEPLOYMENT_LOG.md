@@ -73,6 +73,16 @@
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
 
+## 2026-12-02 (Update 17) — Press Mentions, Trademark, SICCS Certification & Granada Best in Travel 2027
+
+### Changes Included
+- Added `src/Data/PressData.php` with verified links to Condé Nast Traveler (2013), Lonely Planet (2016), Los Angeles Times (2014), The Huffington Post (2016), Rewired and Retired in Nicaragua (2011), Turismo Sin Fronteras (2026), AllRestaurants Magazine (`allrestaurants.eu`), and Best in Travel Magazine.
+- Updated `src/Database/Schema.php` timeline milestones (`2001`, `2011–2016`, `2026–2027`) with Nicaragua logo trademark protection and delivered **SICCS** certification by **SITCA** and **CATA Centroamérica**.
+- Integrated press sections and Granada Best in Travel 2027 recognition into `/our-story/`, `/granada/`, `/guest-reviews/`, `/`, and `/journal/`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
 ## 2026-12-02 (Update 15) — Google Search Console Verification File
 
 ### Changes Included
@@ -88,6 +98,16 @@
 - Removed inline `max-height: 240px` / `height: 100%` styles on `src/Views/home.php` food gallery images (`Filete Jalapeño`, `Ceviche`) that caused vertical stretching on iOS/Safari WebKit.
 - Enforced explicit `aspect-ratio: 4 / 3` (and `16 / 10` on mobile hero) on `.food-feature-card .food-img-wrap`, `.food-support-card .food-img-wrap`, and `.granada-band-photo` with `object-fit: cover`.
 - Documented image aspect-ratio rules in `PAGE_CONVENTIONS.md`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
+## 2026-12-02 (Update 17) — Press Mentions, Trademark, SICCS Certification & Granada Best in Travel 2027
+
+### Changes Included
+- Added `src/Data/PressData.php` with verified links to Condé Nast Traveler (2013), Lonely Planet (2016), Los Angeles Times (2014), The Huffington Post (2016), Rewired and Retired in Nicaragua (2011), Turismo Sin Fronteras (2026), AllRestaurants Magazine (`allrestaurants.eu`), and Best in Travel Magazine.
+- Updated `src/Database/Schema.php` timeline milestones (`2001`, `2011–2016`, `2026–2027`) with Nicaragua logo trademark protection and delivered **SICCS** certification by **SITCA** and **CATA Centroamérica**.
+- Integrated press sections and Granada Best in Travel 2027 recognition into `/our-story/`, `/granada/`, `/guest-reviews/`, `/`, and `/journal/`.
 
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
@@ -101,6 +121,16 @@
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
 
+## 2026-12-02 (Update 17) — Press Mentions, Trademark, SICCS Certification & Granada Best in Travel 2027
+
+### Changes Included
+- Added `src/Data/PressData.php` with verified links to Condé Nast Traveler (2013), Lonely Planet (2016), Los Angeles Times (2014), The Huffington Post (2016), Rewired and Retired in Nicaragua (2011), Turismo Sin Fronteras (2026), AllRestaurants Magazine (`allrestaurants.eu`), and Best in Travel Magazine.
+- Updated `src/Database/Schema.php` timeline milestones (`2001`, `2011–2016`, `2026–2027`) with Nicaragua logo trademark protection and delivered **SICCS** certification by **SITCA** and **CATA Centroamérica**.
+- Integrated press sections and Granada Best in Travel 2027 recognition into `/our-story/`, `/granada/`, `/guest-reviews/`, `/`, and `/journal/`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
 ## 2026-12-02 (Update 15) — Google Search Console Verification File
 
 ### Changes Included
@@ -116,6 +146,16 @@
 - Removed inline `max-height: 240px` / `height: 100%` styles on `src/Views/home.php` food gallery images (`Filete Jalapeño`, `Ceviche`) that caused vertical stretching on iOS/Safari WebKit.
 - Enforced explicit `aspect-ratio: 4 / 3` (and `16 / 10` on mobile hero) on `.food-feature-card .food-img-wrap`, `.food-support-card .food-img-wrap`, and `.granada-band-photo` with `object-fit: cover`.
 - Documented image aspect-ratio rules in `PAGE_CONVENTIONS.md`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
+## 2026-12-02 (Update 17) — Press Mentions, Trademark, SICCS Certification & Granada Best in Travel 2027
+
+### Changes Included
+- Added `src/Data/PressData.php` with verified links to Condé Nast Traveler (2013), Lonely Planet (2016), Los Angeles Times (2014), The Huffington Post (2016), Rewired and Retired in Nicaragua (2011), Turismo Sin Fronteras (2026), AllRestaurants Magazine (`allrestaurants.eu`), and Best in Travel Magazine.
+- Updated `src/Database/Schema.php` timeline milestones (`2001`, `2011–2016`, `2026–2027`) with Nicaragua logo trademark protection and delivered **SICCS** certification by **SITCA** and **CATA Centroamérica**.
+- Integrated press sections and Granada Best in Travel 2027 recognition into `/our-story/`, `/granada/`, `/guest-reviews/`, `/`, and `/journal/`.
 
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
@@ -129,6 +169,16 @@
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
 
+## 2026-12-02 (Update 17) — Press Mentions, Trademark, SICCS Certification & Granada Best in Travel 2027
+
+### Changes Included
+- Added `src/Data/PressData.php` with verified links to Condé Nast Traveler (2013), Lonely Planet (2016), Los Angeles Times (2014), The Huffington Post (2016), Rewired and Retired in Nicaragua (2011), Turismo Sin Fronteras (2026), AllRestaurants Magazine (`allrestaurants.eu`), and Best in Travel Magazine.
+- Updated `src/Database/Schema.php` timeline milestones (`2001`, `2011–2016`, `2026–2027`) with Nicaragua logo trademark protection and delivered **SICCS** certification by **SITCA** and **CATA Centroamérica**.
+- Integrated press sections and Granada Best in Travel 2027 recognition into `/our-story/`, `/granada/`, `/guest-reviews/`, `/`, and `/journal/`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
 ## 2026-12-02 (Update 15) — Google Search Console Verification File
 
 ### Changes Included
@@ -144,6 +194,16 @@
 - Removed inline `max-height: 240px` / `height: 100%` styles on `src/Views/home.php` food gallery images (`Filete Jalapeño`, `Ceviche`) that caused vertical stretching on iOS/Safari WebKit.
 - Enforced explicit `aspect-ratio: 4 / 3` (and `16 / 10` on mobile hero) on `.food-feature-card .food-img-wrap`, `.food-support-card .food-img-wrap`, and `.granada-band-photo` with `object-fit: cover`.
 - Documented image aspect-ratio rules in `PAGE_CONVENTIONS.md`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
+## 2026-12-02 (Update 17) — Press Mentions, Trademark, SICCS Certification & Granada Best in Travel 2027
+
+### Changes Included
+- Added `src/Data/PressData.php` with verified links to Condé Nast Traveler (2013), Lonely Planet (2016), Los Angeles Times (2014), The Huffington Post (2016), Rewired and Retired in Nicaragua (2011), Turismo Sin Fronteras (2026), AllRestaurants Magazine (`allrestaurants.eu`), and Best in Travel Magazine.
+- Updated `src/Database/Schema.php` timeline milestones (`2001`, `2011–2016`, `2026–2027`) with Nicaragua logo trademark protection and delivered **SICCS** certification by **SITCA** and **CATA Centroamérica**.
+- Integrated press sections and Granada Best in Travel 2027 recognition into `/our-story/`, `/granada/`, `/guest-reviews/`, `/`, and `/journal/`.
 
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
@@ -156,6 +216,16 @@
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
 
+## 2026-12-02 (Update 17) — Press Mentions, Trademark, SICCS Certification & Granada Best in Travel 2027
+
+### Changes Included
+- Added `src/Data/PressData.php` with verified links to Condé Nast Traveler (2013), Lonely Planet (2016), Los Angeles Times (2014), The Huffington Post (2016), Rewired and Retired in Nicaragua (2011), Turismo Sin Fronteras (2026), AllRestaurants Magazine (`allrestaurants.eu`), and Best in Travel Magazine.
+- Updated `src/Database/Schema.php` timeline milestones (`2001`, `2011–2016`, `2026–2027`) with Nicaragua logo trademark protection and delivered **SICCS** certification by **SITCA** and **CATA Centroamérica**.
+- Integrated press sections and Granada Best in Travel 2027 recognition into `/our-story/`, `/granada/`, `/guest-reviews/`, `/`, and `/journal/`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
 ## 2026-12-02 (Update 15) — Google Search Console Verification File
 
 ### Changes Included
@@ -171,6 +241,16 @@
 - Removed inline `max-height: 240px` / `height: 100%` styles on `src/Views/home.php` food gallery images (`Filete Jalapeño`, `Ceviche`) that caused vertical stretching on iOS/Safari WebKit.
 - Enforced explicit `aspect-ratio: 4 / 3` (and `16 / 10` on mobile hero) on `.food-feature-card .food-img-wrap`, `.food-support-card .food-img-wrap`, and `.granada-band-photo` with `object-fit: cover`.
 - Documented image aspect-ratio rules in `PAGE_CONVENTIONS.md`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
+## 2026-12-02 (Update 17) — Press Mentions, Trademark, SICCS Certification & Granada Best in Travel 2027
+
+### Changes Included
+- Added `src/Data/PressData.php` with verified links to Condé Nast Traveler (2013), Lonely Planet (2016), Los Angeles Times (2014), The Huffington Post (2016), Rewired and Retired in Nicaragua (2011), Turismo Sin Fronteras (2026), AllRestaurants Magazine (`allrestaurants.eu`), and Best in Travel Magazine.
+- Updated `src/Database/Schema.php` timeline milestones (`2001`, `2011–2016`, `2026–2027`) with Nicaragua logo trademark protection and delivered **SICCS** certification by **SITCA** and **CATA Centroamérica**.
+- Integrated press sections and Granada Best in Travel 2027 recognition into `/our-story/`, `/granada/`, `/guest-reviews/`, `/`, and `/journal/`.
 
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
@@ -225,6 +305,16 @@
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
 
+## 2026-12-02 (Update 17) — Press Mentions, Trademark, SICCS Certification & Granada Best in Travel 2027
+
+### Changes Included
+- Added `src/Data/PressData.php` with verified links to Condé Nast Traveler (2013), Lonely Planet (2016), Los Angeles Times (2014), The Huffington Post (2016), Rewired and Retired in Nicaragua (2011), Turismo Sin Fronteras (2026), AllRestaurants Magazine (`allrestaurants.eu`), and Best in Travel Magazine.
+- Updated `src/Database/Schema.php` timeline milestones (`2001`, `2011–2016`, `2026–2027`) with Nicaragua logo trademark protection and delivered **SICCS** certification by **SITCA** and **CATA Centroamérica**.
+- Integrated press sections and Granada Best in Travel 2027 recognition into `/our-story/`, `/granada/`, `/guest-reviews/`, `/`, and `/journal/`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
 ## 2026-12-02 (Update 15) — Google Search Console Verification File
 
 ### Changes Included
@@ -240,6 +330,16 @@
 - Removed inline `max-height: 240px` / `height: 100%` styles on `src/Views/home.php` food gallery images (`Filete Jalapeño`, `Ceviche`) that caused vertical stretching on iOS/Safari WebKit.
 - Enforced explicit `aspect-ratio: 4 / 3` (and `16 / 10` on mobile hero) on `.food-feature-card .food-img-wrap`, `.food-support-card .food-img-wrap`, and `.granada-band-photo` with `object-fit: cover`.
 - Documented image aspect-ratio rules in `PAGE_CONVENTIONS.md`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
+## 2026-12-02 (Update 17) — Press Mentions, Trademark, SICCS Certification & Granada Best in Travel 2027
+
+### Changes Included
+- Added `src/Data/PressData.php` with verified links to Condé Nast Traveler (2013), Lonely Planet (2016), Los Angeles Times (2014), The Huffington Post (2016), Rewired and Retired in Nicaragua (2011), Turismo Sin Fronteras (2026), AllRestaurants Magazine (`allrestaurants.eu`), and Best in Travel Magazine.
+- Updated `src/Database/Schema.php` timeline milestones (`2001`, `2011–2016`, `2026–2027`) with Nicaragua logo trademark protection and delivered **SICCS** certification by **SITCA** and **CATA Centroamérica**.
+- Integrated press sections and Granada Best in Travel 2027 recognition into `/our-story/`, `/granada/`, `/guest-reviews/`, `/`, and `/journal/`.
 
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
@@ -253,6 +353,16 @@
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
 
+## 2026-12-02 (Update 17) — Press Mentions, Trademark, SICCS Certification & Granada Best in Travel 2027
+
+### Changes Included
+- Added `src/Data/PressData.php` with verified links to Condé Nast Traveler (2013), Lonely Planet (2016), Los Angeles Times (2014), The Huffington Post (2016), Rewired and Retired in Nicaragua (2011), Turismo Sin Fronteras (2026), AllRestaurants Magazine (`allrestaurants.eu`), and Best in Travel Magazine.
+- Updated `src/Database/Schema.php` timeline milestones (`2001`, `2011–2016`, `2026–2027`) with Nicaragua logo trademark protection and delivered **SICCS** certification by **SITCA** and **CATA Centroamérica**.
+- Integrated press sections and Granada Best in Travel 2027 recognition into `/our-story/`, `/granada/`, `/guest-reviews/`, `/`, and `/journal/`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
 ## 2026-12-02 (Update 15) — Google Search Console Verification File
 
 ### Changes Included
@@ -268,6 +378,16 @@
 - Removed inline `max-height: 240px` / `height: 100%` styles on `src/Views/home.php` food gallery images (`Filete Jalapeño`, `Ceviche`) that caused vertical stretching on iOS/Safari WebKit.
 - Enforced explicit `aspect-ratio: 4 / 3` (and `16 / 10` on mobile hero) on `.food-feature-card .food-img-wrap`, `.food-support-card .food-img-wrap`, and `.granada-band-photo` with `object-fit: cover`.
 - Documented image aspect-ratio rules in `PAGE_CONVENTIONS.md`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
+## 2026-12-02 (Update 17) — Press Mentions, Trademark, SICCS Certification & Granada Best in Travel 2027
+
+### Changes Included
+- Added `src/Data/PressData.php` with verified links to Condé Nast Traveler (2013), Lonely Planet (2016), Los Angeles Times (2014), The Huffington Post (2016), Rewired and Retired in Nicaragua (2011), Turismo Sin Fronteras (2026), AllRestaurants Magazine (`allrestaurants.eu`), and Best in Travel Magazine.
+- Updated `src/Database/Schema.php` timeline milestones (`2001`, `2011–2016`, `2026–2027`) with Nicaragua logo trademark protection and delivered **SICCS** certification by **SITCA** and **CATA Centroamérica**.
+- Integrated press sections and Granada Best in Travel 2027 recognition into `/our-story/`, `/granada/`, `/guest-reviews/`, `/`, and `/journal/`.
 
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
@@ -281,6 +401,16 @@
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
 
+## 2026-12-02 (Update 17) — Press Mentions, Trademark, SICCS Certification & Granada Best in Travel 2027
+
+### Changes Included
+- Added `src/Data/PressData.php` with verified links to Condé Nast Traveler (2013), Lonely Planet (2016), Los Angeles Times (2014), The Huffington Post (2016), Rewired and Retired in Nicaragua (2011), Turismo Sin Fronteras (2026), AllRestaurants Magazine (`allrestaurants.eu`), and Best in Travel Magazine.
+- Updated `src/Database/Schema.php` timeline milestones (`2001`, `2011–2016`, `2026–2027`) with Nicaragua logo trademark protection and delivered **SICCS** certification by **SITCA** and **CATA Centroamérica**.
+- Integrated press sections and Granada Best in Travel 2027 recognition into `/our-story/`, `/granada/`, `/guest-reviews/`, `/`, and `/journal/`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
 ## 2026-12-02 (Update 15) — Google Search Console Verification File
 
 ### Changes Included
@@ -296,6 +426,16 @@
 - Removed inline `max-height: 240px` / `height: 100%` styles on `src/Views/home.php` food gallery images (`Filete Jalapeño`, `Ceviche`) that caused vertical stretching on iOS/Safari WebKit.
 - Enforced explicit `aspect-ratio: 4 / 3` (and `16 / 10` on mobile hero) on `.food-feature-card .food-img-wrap`, `.food-support-card .food-img-wrap`, and `.granada-band-photo` with `object-fit: cover`.
 - Documented image aspect-ratio rules in `PAGE_CONVENTIONS.md`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
+## 2026-12-02 (Update 17) — Press Mentions, Trademark, SICCS Certification & Granada Best in Travel 2027
+
+### Changes Included
+- Added `src/Data/PressData.php` with verified links to Condé Nast Traveler (2013), Lonely Planet (2016), Los Angeles Times (2014), The Huffington Post (2016), Rewired and Retired in Nicaragua (2011), Turismo Sin Fronteras (2026), AllRestaurants Magazine (`allrestaurants.eu`), and Best in Travel Magazine.
+- Updated `src/Database/Schema.php` timeline milestones (`2001`, `2011–2016`, `2026–2027`) with Nicaragua logo trademark protection and delivered **SICCS** certification by **SITCA** and **CATA Centroamérica**.
+- Integrated press sections and Granada Best in Travel 2027 recognition into `/our-story/`, `/granada/`, `/guest-reviews/`, `/`, and `/journal/`.
 
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
@@ -318,6 +458,16 @@
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
 
+## 2026-12-02 (Update 17) — Press Mentions, Trademark, SICCS Certification & Granada Best in Travel 2027
+
+### Changes Included
+- Added `src/Data/PressData.php` with verified links to Condé Nast Traveler (2013), Lonely Planet (2016), Los Angeles Times (2014), The Huffington Post (2016), Rewired and Retired in Nicaragua (2011), Turismo Sin Fronteras (2026), AllRestaurants Magazine (`allrestaurants.eu`), and Best in Travel Magazine.
+- Updated `src/Database/Schema.php` timeline milestones (`2001`, `2011–2016`, `2026–2027`) with Nicaragua logo trademark protection and delivered **SICCS** certification by **SITCA** and **CATA Centroamérica**.
+- Integrated press sections and Granada Best in Travel 2027 recognition into `/our-story/`, `/granada/`, `/guest-reviews/`, `/`, and `/journal/`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
 ## 2026-12-02 (Update 15) — Google Search Console Verification File
 
 ### Changes Included
@@ -333,6 +483,16 @@
 - Removed inline `max-height: 240px` / `height: 100%` styles on `src/Views/home.php` food gallery images (`Filete Jalapeño`, `Ceviche`) that caused vertical stretching on iOS/Safari WebKit.
 - Enforced explicit `aspect-ratio: 4 / 3` (and `16 / 10` on mobile hero) on `.food-feature-card .food-img-wrap`, `.food-support-card .food-img-wrap`, and `.granada-band-photo` with `object-fit: cover`.
 - Documented image aspect-ratio rules in `PAGE_CONVENTIONS.md`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
+## 2026-12-02 (Update 17) — Press Mentions, Trademark, SICCS Certification & Granada Best in Travel 2027
+
+### Changes Included
+- Added `src/Data/PressData.php` with verified links to Condé Nast Traveler (2013), Lonely Planet (2016), Los Angeles Times (2014), The Huffington Post (2016), Rewired and Retired in Nicaragua (2011), Turismo Sin Fronteras (2026), AllRestaurants Magazine (`allrestaurants.eu`), and Best in Travel Magazine.
+- Updated `src/Database/Schema.php` timeline milestones (`2001`, `2011–2016`, `2026–2027`) with Nicaragua logo trademark protection and delivered **SICCS** certification by **SITCA** and **CATA Centroamérica**.
+- Integrated press sections and Granada Best in Travel 2027 recognition into `/our-story/`, `/granada/`, `/guest-reviews/`, `/`, and `/journal/`.
 
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
@@ -346,6 +506,16 @@
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
 
+## 2026-12-02 (Update 17) — Press Mentions, Trademark, SICCS Certification & Granada Best in Travel 2027
+
+### Changes Included
+- Added `src/Data/PressData.php` with verified links to Condé Nast Traveler (2013), Lonely Planet (2016), Los Angeles Times (2014), The Huffington Post (2016), Rewired and Retired in Nicaragua (2011), Turismo Sin Fronteras (2026), AllRestaurants Magazine (`allrestaurants.eu`), and Best in Travel Magazine.
+- Updated `src/Database/Schema.php` timeline milestones (`2001`, `2011–2016`, `2026–2027`) with Nicaragua logo trademark protection and delivered **SICCS** certification by **SITCA** and **CATA Centroamérica**.
+- Integrated press sections and Granada Best in Travel 2027 recognition into `/our-story/`, `/granada/`, `/guest-reviews/`, `/`, and `/journal/`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
 ## 2026-12-02 (Update 15) — Google Search Console Verification File
 
 ### Changes Included
@@ -361,6 +531,16 @@
 - Removed inline `max-height: 240px` / `height: 100%` styles on `src/Views/home.php` food gallery images (`Filete Jalapeño`, `Ceviche`) that caused vertical stretching on iOS/Safari WebKit.
 - Enforced explicit `aspect-ratio: 4 / 3` (and `16 / 10` on mobile hero) on `.food-feature-card .food-img-wrap`, `.food-support-card .food-img-wrap`, and `.granada-band-photo` with `object-fit: cover`.
 - Documented image aspect-ratio rules in `PAGE_CONVENTIONS.md`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
+## 2026-12-02 (Update 17) — Press Mentions, Trademark, SICCS Certification & Granada Best in Travel 2027
+
+### Changes Included
+- Added `src/Data/PressData.php` with verified links to Condé Nast Traveler (2013), Lonely Planet (2016), Los Angeles Times (2014), The Huffington Post (2016), Rewired and Retired in Nicaragua (2011), Turismo Sin Fronteras (2026), AllRestaurants Magazine (`allrestaurants.eu`), and Best in Travel Magazine.
+- Updated `src/Database/Schema.php` timeline milestones (`2001`, `2011–2016`, `2026–2027`) with Nicaragua logo trademark protection and delivered **SICCS** certification by **SITCA** and **CATA Centroamérica**.
+- Integrated press sections and Granada Best in Travel 2027 recognition into `/our-story/`, `/granada/`, `/guest-reviews/`, `/`, and `/journal/`.
 
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
@@ -374,6 +554,16 @@
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
 
+## 2026-12-02 (Update 17) — Press Mentions, Trademark, SICCS Certification & Granada Best in Travel 2027
+
+### Changes Included
+- Added `src/Data/PressData.php` with verified links to Condé Nast Traveler (2013), Lonely Planet (2016), Los Angeles Times (2014), The Huffington Post (2016), Rewired and Retired in Nicaragua (2011), Turismo Sin Fronteras (2026), AllRestaurants Magazine (`allrestaurants.eu`), and Best in Travel Magazine.
+- Updated `src/Database/Schema.php` timeline milestones (`2001`, `2011–2016`, `2026–2027`) with Nicaragua logo trademark protection and delivered **SICCS** certification by **SITCA** and **CATA Centroamérica**.
+- Integrated press sections and Granada Best in Travel 2027 recognition into `/our-story/`, `/granada/`, `/guest-reviews/`, `/`, and `/journal/`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
 ## 2026-12-02 (Update 15) — Google Search Console Verification File
 
 ### Changes Included
@@ -389,6 +579,16 @@
 - Removed inline `max-height: 240px` / `height: 100%` styles on `src/Views/home.php` food gallery images (`Filete Jalapeño`, `Ceviche`) that caused vertical stretching on iOS/Safari WebKit.
 - Enforced explicit `aspect-ratio: 4 / 3` (and `16 / 10` on mobile hero) on `.food-feature-card .food-img-wrap`, `.food-support-card .food-img-wrap`, and `.granada-band-photo` with `object-fit: cover`.
 - Documented image aspect-ratio rules in `PAGE_CONVENTIONS.md`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
+## 2026-12-02 (Update 17) — Press Mentions, Trademark, SICCS Certification & Granada Best in Travel 2027
+
+### Changes Included
+- Added `src/Data/PressData.php` with verified links to Condé Nast Traveler (2013), Lonely Planet (2016), Los Angeles Times (2014), The Huffington Post (2016), Rewired and Retired in Nicaragua (2011), Turismo Sin Fronteras (2026), AllRestaurants Magazine (`allrestaurants.eu`), and Best in Travel Magazine.
+- Updated `src/Database/Schema.php` timeline milestones (`2001`, `2011–2016`, `2026–2027`) with Nicaragua logo trademark protection and delivered **SICCS** certification by **SITCA** and **CATA Centroamérica**.
+- Integrated press sections and Granada Best in Travel 2027 recognition into `/our-story/`, `/granada/`, `/guest-reviews/`, `/`, and `/journal/`.
 
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
@@ -401,6 +601,16 @@
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
 
+## 2026-12-02 (Update 17) — Press Mentions, Trademark, SICCS Certification & Granada Best in Travel 2027
+
+### Changes Included
+- Added `src/Data/PressData.php` with verified links to Condé Nast Traveler (2013), Lonely Planet (2016), Los Angeles Times (2014), The Huffington Post (2016), Rewired and Retired in Nicaragua (2011), Turismo Sin Fronteras (2026), AllRestaurants Magazine (`allrestaurants.eu`), and Best in Travel Magazine.
+- Updated `src/Database/Schema.php` timeline milestones (`2001`, `2011–2016`, `2026–2027`) with Nicaragua logo trademark protection and delivered **SICCS** certification by **SITCA** and **CATA Centroamérica**.
+- Integrated press sections and Granada Best in Travel 2027 recognition into `/our-story/`, `/granada/`, `/guest-reviews/`, `/`, and `/journal/`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
 ## 2026-12-02 (Update 15) — Google Search Console Verification File
 
 ### Changes Included
@@ -416,6 +626,16 @@
 - Removed inline `max-height: 240px` / `height: 100%` styles on `src/Views/home.php` food gallery images (`Filete Jalapeño`, `Ceviche`) that caused vertical stretching on iOS/Safari WebKit.
 - Enforced explicit `aspect-ratio: 4 / 3` (and `16 / 10` on mobile hero) on `.food-feature-card .food-img-wrap`, `.food-support-card .food-img-wrap`, and `.granada-band-photo` with `object-fit: cover`.
 - Documented image aspect-ratio rules in `PAGE_CONVENTIONS.md`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
+## 2026-12-02 (Update 17) — Press Mentions, Trademark, SICCS Certification & Granada Best in Travel 2027
+
+### Changes Included
+- Added `src/Data/PressData.php` with verified links to Condé Nast Traveler (2013), Lonely Planet (2016), Los Angeles Times (2014), The Huffington Post (2016), Rewired and Retired in Nicaragua (2011), Turismo Sin Fronteras (2026), AllRestaurants Magazine (`allrestaurants.eu`), and Best in Travel Magazine.
+- Updated `src/Database/Schema.php` timeline milestones (`2001`, `2011–2016`, `2026–2027`) with Nicaragua logo trademark protection and delivered **SICCS** certification by **SITCA** and **CATA Centroamérica**.
+- Integrated press sections and Granada Best in Travel 2027 recognition into `/our-story/`, `/granada/`, `/guest-reviews/`, `/`, and `/journal/`.
 
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
@@ -457,6 +677,16 @@
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
 
+## 2026-12-02 (Update 17) — Press Mentions, Trademark, SICCS Certification & Granada Best in Travel 2027
+
+### Changes Included
+- Added `src/Data/PressData.php` with verified links to Condé Nast Traveler (2013), Lonely Planet (2016), Los Angeles Times (2014), The Huffington Post (2016), Rewired and Retired in Nicaragua (2011), Turismo Sin Fronteras (2026), AllRestaurants Magazine (`allrestaurants.eu`), and Best in Travel Magazine.
+- Updated `src/Database/Schema.php` timeline milestones (`2001`, `2011–2016`, `2026–2027`) with Nicaragua logo trademark protection and delivered **SICCS** certification by **SITCA** and **CATA Centroamérica**.
+- Integrated press sections and Granada Best in Travel 2027 recognition into `/our-story/`, `/granada/`, `/guest-reviews/`, `/`, and `/journal/`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
 ## 2026-12-02 (Update 15) — Google Search Console Verification File
 
 ### Changes Included
@@ -472,6 +702,16 @@
 - Removed inline `max-height: 240px` / `height: 100%` styles on `src/Views/home.php` food gallery images (`Filete Jalapeño`, `Ceviche`) that caused vertical stretching on iOS/Safari WebKit.
 - Enforced explicit `aspect-ratio: 4 / 3` (and `16 / 10` on mobile hero) on `.food-feature-card .food-img-wrap`, `.food-support-card .food-img-wrap`, and `.granada-band-photo` with `object-fit: cover`.
 - Documented image aspect-ratio rules in `PAGE_CONVENTIONS.md`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
+## 2026-12-02 (Update 17) — Press Mentions, Trademark, SICCS Certification & Granada Best in Travel 2027
+
+### Changes Included
+- Added `src/Data/PressData.php` with verified links to Condé Nast Traveler (2013), Lonely Planet (2016), Los Angeles Times (2014), The Huffington Post (2016), Rewired and Retired in Nicaragua (2011), Turismo Sin Fronteras (2026), AllRestaurants Magazine (`allrestaurants.eu`), and Best in Travel Magazine.
+- Updated `src/Database/Schema.php` timeline milestones (`2001`, `2011–2016`, `2026–2027`) with Nicaragua logo trademark protection and delivered **SICCS** certification by **SITCA** and **CATA Centroamérica**.
+- Integrated press sections and Granada Best in Travel 2027 recognition into `/our-story/`, `/granada/`, `/guest-reviews/`, `/`, and `/journal/`.
 
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
@@ -485,6 +725,16 @@
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
 
+## 2026-12-02 (Update 17) — Press Mentions, Trademark, SICCS Certification & Granada Best in Travel 2027
+
+### Changes Included
+- Added `src/Data/PressData.php` with verified links to Condé Nast Traveler (2013), Lonely Planet (2016), Los Angeles Times (2014), The Huffington Post (2016), Rewired and Retired in Nicaragua (2011), Turismo Sin Fronteras (2026), AllRestaurants Magazine (`allrestaurants.eu`), and Best in Travel Magazine.
+- Updated `src/Database/Schema.php` timeline milestones (`2001`, `2011–2016`, `2026–2027`) with Nicaragua logo trademark protection and delivered **SICCS** certification by **SITCA** and **CATA Centroamérica**.
+- Integrated press sections and Granada Best in Travel 2027 recognition into `/our-story/`, `/granada/`, `/guest-reviews/`, `/`, and `/journal/`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
 ## 2026-12-02 (Update 15) — Google Search Console Verification File
 
 ### Changes Included
@@ -500,6 +750,16 @@
 - Removed inline `max-height: 240px` / `height: 100%` styles on `src/Views/home.php` food gallery images (`Filete Jalapeño`, `Ceviche`) that caused vertical stretching on iOS/Safari WebKit.
 - Enforced explicit `aspect-ratio: 4 / 3` (and `16 / 10` on mobile hero) on `.food-feature-card .food-img-wrap`, `.food-support-card .food-img-wrap`, and `.granada-band-photo` with `object-fit: cover`.
 - Documented image aspect-ratio rules in `PAGE_CONVENTIONS.md`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
+## 2026-12-02 (Update 17) — Press Mentions, Trademark, SICCS Certification & Granada Best in Travel 2027
+
+### Changes Included
+- Added `src/Data/PressData.php` with verified links to Condé Nast Traveler (2013), Lonely Planet (2016), Los Angeles Times (2014), The Huffington Post (2016), Rewired and Retired in Nicaragua (2011), Turismo Sin Fronteras (2026), AllRestaurants Magazine (`allrestaurants.eu`), and Best in Travel Magazine.
+- Updated `src/Database/Schema.php` timeline milestones (`2001`, `2011–2016`, `2026–2027`) with Nicaragua logo trademark protection and delivered **SICCS** certification by **SITCA** and **CATA Centroamérica**.
+- Integrated press sections and Granada Best in Travel 2027 recognition into `/our-story/`, `/granada/`, `/guest-reviews/`, `/`, and `/journal/`.
 
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
@@ -513,6 +773,16 @@
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
 
+## 2026-12-02 (Update 17) — Press Mentions, Trademark, SICCS Certification & Granada Best in Travel 2027
+
+### Changes Included
+- Added `src/Data/PressData.php` with verified links to Condé Nast Traveler (2013), Lonely Planet (2016), Los Angeles Times (2014), The Huffington Post (2016), Rewired and Retired in Nicaragua (2011), Turismo Sin Fronteras (2026), AllRestaurants Magazine (`allrestaurants.eu`), and Best in Travel Magazine.
+- Updated `src/Database/Schema.php` timeline milestones (`2001`, `2011–2016`, `2026–2027`) with Nicaragua logo trademark protection and delivered **SICCS** certification by **SITCA** and **CATA Centroamérica**.
+- Integrated press sections and Granada Best in Travel 2027 recognition into `/our-story/`, `/granada/`, `/guest-reviews/`, `/`, and `/journal/`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
 ## 2026-12-02 (Update 15) — Google Search Console Verification File
 
 ### Changes Included
@@ -528,6 +798,16 @@
 - Removed inline `max-height: 240px` / `height: 100%` styles on `src/Views/home.php` food gallery images (`Filete Jalapeño`, `Ceviche`) that caused vertical stretching on iOS/Safari WebKit.
 - Enforced explicit `aspect-ratio: 4 / 3` (and `16 / 10` on mobile hero) on `.food-feature-card .food-img-wrap`, `.food-support-card .food-img-wrap`, and `.granada-band-photo` with `object-fit: cover`.
 - Documented image aspect-ratio rules in `PAGE_CONVENTIONS.md`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
+## 2026-12-02 (Update 17) — Press Mentions, Trademark, SICCS Certification & Granada Best in Travel 2027
+
+### Changes Included
+- Added `src/Data/PressData.php` with verified links to Condé Nast Traveler (2013), Lonely Planet (2016), Los Angeles Times (2014), The Huffington Post (2016), Rewired and Retired in Nicaragua (2011), Turismo Sin Fronteras (2026), AllRestaurants Magazine (`allrestaurants.eu`), and Best in Travel Magazine.
+- Updated `src/Database/Schema.php` timeline milestones (`2001`, `2011–2016`, `2026–2027`) with Nicaragua logo trademark protection and delivered **SICCS** certification by **SITCA** and **CATA Centroamérica**.
+- Integrated press sections and Granada Best in Travel 2027 recognition into `/our-story/`, `/granada/`, `/guest-reviews/`, `/`, and `/journal/`.
 
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
@@ -550,6 +830,16 @@
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
 
+## 2026-12-02 (Update 17) — Press Mentions, Trademark, SICCS Certification & Granada Best in Travel 2027
+
+### Changes Included
+- Added `src/Data/PressData.php` with verified links to Condé Nast Traveler (2013), Lonely Planet (2016), Los Angeles Times (2014), The Huffington Post (2016), Rewired and Retired in Nicaragua (2011), Turismo Sin Fronteras (2026), AllRestaurants Magazine (`allrestaurants.eu`), and Best in Travel Magazine.
+- Updated `src/Database/Schema.php` timeline milestones (`2001`, `2011–2016`, `2026–2027`) with Nicaragua logo trademark protection and delivered **SICCS** certification by **SITCA** and **CATA Centroamérica**.
+- Integrated press sections and Granada Best in Travel 2027 recognition into `/our-story/`, `/granada/`, `/guest-reviews/`, `/`, and `/journal/`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
 ## 2026-12-02 (Update 15) — Google Search Console Verification File
 
 ### Changes Included
@@ -565,6 +855,16 @@
 - Removed inline `max-height: 240px` / `height: 100%` styles on `src/Views/home.php` food gallery images (`Filete Jalapeño`, `Ceviche`) that caused vertical stretching on iOS/Safari WebKit.
 - Enforced explicit `aspect-ratio: 4 / 3` (and `16 / 10` on mobile hero) on `.food-feature-card .food-img-wrap`, `.food-support-card .food-img-wrap`, and `.granada-band-photo` with `object-fit: cover`.
 - Documented image aspect-ratio rules in `PAGE_CONVENTIONS.md`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
+## 2026-12-02 (Update 17) — Press Mentions, Trademark, SICCS Certification & Granada Best in Travel 2027
+
+### Changes Included
+- Added `src/Data/PressData.php` with verified links to Condé Nast Traveler (2013), Lonely Planet (2016), Los Angeles Times (2014), The Huffington Post (2016), Rewired and Retired in Nicaragua (2011), Turismo Sin Fronteras (2026), AllRestaurants Magazine (`allrestaurants.eu`), and Best in Travel Magazine.
+- Updated `src/Database/Schema.php` timeline milestones (`2001`, `2011–2016`, `2026–2027`) with Nicaragua logo trademark protection and delivered **SICCS** certification by **SITCA** and **CATA Centroamérica**.
+- Integrated press sections and Granada Best in Travel 2027 recognition into `/our-story/`, `/granada/`, `/guest-reviews/`, `/`, and `/journal/`.
 
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
@@ -578,6 +878,16 @@
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
 
+## 2026-12-02 (Update 17) — Press Mentions, Trademark, SICCS Certification & Granada Best in Travel 2027
+
+### Changes Included
+- Added `src/Data/PressData.php` with verified links to Condé Nast Traveler (2013), Lonely Planet (2016), Los Angeles Times (2014), The Huffington Post (2016), Rewired and Retired in Nicaragua (2011), Turismo Sin Fronteras (2026), AllRestaurants Magazine (`allrestaurants.eu`), and Best in Travel Magazine.
+- Updated `src/Database/Schema.php` timeline milestones (`2001`, `2011–2016`, `2026–2027`) with Nicaragua logo trademark protection and delivered **SICCS** certification by **SITCA** and **CATA Centroamérica**.
+- Integrated press sections and Granada Best in Travel 2027 recognition into `/our-story/`, `/granada/`, `/guest-reviews/`, `/`, and `/journal/`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
 ## 2026-12-02 (Update 15) — Google Search Console Verification File
 
 ### Changes Included
@@ -593,6 +903,16 @@
 - Removed inline `max-height: 240px` / `height: 100%` styles on `src/Views/home.php` food gallery images (`Filete Jalapeño`, `Ceviche`) that caused vertical stretching on iOS/Safari WebKit.
 - Enforced explicit `aspect-ratio: 4 / 3` (and `16 / 10` on mobile hero) on `.food-feature-card .food-img-wrap`, `.food-support-card .food-img-wrap`, and `.granada-band-photo` with `object-fit: cover`.
 - Documented image aspect-ratio rules in `PAGE_CONVENTIONS.md`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
+## 2026-12-02 (Update 17) — Press Mentions, Trademark, SICCS Certification & Granada Best in Travel 2027
+
+### Changes Included
+- Added `src/Data/PressData.php` with verified links to Condé Nast Traveler (2013), Lonely Planet (2016), Los Angeles Times (2014), The Huffington Post (2016), Rewired and Retired in Nicaragua (2011), Turismo Sin Fronteras (2026), AllRestaurants Magazine (`allrestaurants.eu`), and Best in Travel Magazine.
+- Updated `src/Database/Schema.php` timeline milestones (`2001`, `2011–2016`, `2026–2027`) with Nicaragua logo trademark protection and delivered **SICCS** certification by **SITCA** and **CATA Centroamérica**.
+- Integrated press sections and Granada Best in Travel 2027 recognition into `/our-story/`, `/granada/`, `/guest-reviews/`, `/`, and `/journal/`.
 
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
@@ -605,6 +925,16 @@
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
 
+## 2026-12-02 (Update 17) — Press Mentions, Trademark, SICCS Certification & Granada Best in Travel 2027
+
+### Changes Included
+- Added `src/Data/PressData.php` with verified links to Condé Nast Traveler (2013), Lonely Planet (2016), Los Angeles Times (2014), The Huffington Post (2016), Rewired and Retired in Nicaragua (2011), Turismo Sin Fronteras (2026), AllRestaurants Magazine (`allrestaurants.eu`), and Best in Travel Magazine.
+- Updated `src/Database/Schema.php` timeline milestones (`2001`, `2011–2016`, `2026–2027`) with Nicaragua logo trademark protection and delivered **SICCS** certification by **SITCA** and **CATA Centroamérica**.
+- Integrated press sections and Granada Best in Travel 2027 recognition into `/our-story/`, `/granada/`, `/guest-reviews/`, `/`, and `/journal/`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
 ## 2026-12-02 (Update 15) — Google Search Console Verification File
 
 ### Changes Included
@@ -620,6 +950,16 @@
 - Removed inline `max-height: 240px` / `height: 100%` styles on `src/Views/home.php` food gallery images (`Filete Jalapeño`, `Ceviche`) that caused vertical stretching on iOS/Safari WebKit.
 - Enforced explicit `aspect-ratio: 4 / 3` (and `16 / 10` on mobile hero) on `.food-feature-card .food-img-wrap`, `.food-support-card .food-img-wrap`, and `.granada-band-photo` with `object-fit: cover`.
 - Documented image aspect-ratio rules in `PAGE_CONVENTIONS.md`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
+## 2026-12-02 (Update 17) — Press Mentions, Trademark, SICCS Certification & Granada Best in Travel 2027
+
+### Changes Included
+- Added `src/Data/PressData.php` with verified links to Condé Nast Traveler (2013), Lonely Planet (2016), Los Angeles Times (2014), The Huffington Post (2016), Rewired and Retired in Nicaragua (2011), Turismo Sin Fronteras (2026), AllRestaurants Magazine (`allrestaurants.eu`), and Best in Travel Magazine.
+- Updated `src/Database/Schema.php` timeline milestones (`2001`, `2011–2016`, `2026–2027`) with Nicaragua logo trademark protection and delivered **SICCS** certification by **SITCA** and **CATA Centroamérica**.
+- Integrated press sections and Granada Best in Travel 2027 recognition into `/our-story/`, `/granada/`, `/guest-reviews/`, `/`, and `/journal/`.
 
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
@@ -633,6 +973,16 @@
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
 
+## 2026-12-02 (Update 17) — Press Mentions, Trademark, SICCS Certification & Granada Best in Travel 2027
+
+### Changes Included
+- Added `src/Data/PressData.php` with verified links to Condé Nast Traveler (2013), Lonely Planet (2016), Los Angeles Times (2014), The Huffington Post (2016), Rewired and Retired in Nicaragua (2011), Turismo Sin Fronteras (2026), AllRestaurants Magazine (`allrestaurants.eu`), and Best in Travel Magazine.
+- Updated `src/Database/Schema.php` timeline milestones (`2001`, `2011–2016`, `2026–2027`) with Nicaragua logo trademark protection and delivered **SICCS** certification by **SITCA** and **CATA Centroamérica**.
+- Integrated press sections and Granada Best in Travel 2027 recognition into `/our-story/`, `/granada/`, `/guest-reviews/`, `/`, and `/journal/`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
 ## 2026-12-02 (Update 15) — Google Search Console Verification File
 
 ### Changes Included
@@ -648,6 +998,16 @@
 - Removed inline `max-height: 240px` / `height: 100%` styles on `src/Views/home.php` food gallery images (`Filete Jalapeño`, `Ceviche`) that caused vertical stretching on iOS/Safari WebKit.
 - Enforced explicit `aspect-ratio: 4 / 3` (and `16 / 10` on mobile hero) on `.food-feature-card .food-img-wrap`, `.food-support-card .food-img-wrap`, and `.granada-band-photo` with `object-fit: cover`.
 - Documented image aspect-ratio rules in `PAGE_CONVENTIONS.md`.
+
+### Verification & Deployment
+- Verified `php -l`, committed locally, and uploaded via SFTP.
+
+## 2026-12-02 (Update 17) — Press Mentions, Trademark, SICCS Certification & Granada Best in Travel 2027
+
+### Changes Included
+- Added `src/Data/PressData.php` with verified links to Condé Nast Traveler (2013), Lonely Planet (2016), Los Angeles Times (2014), The Huffington Post (2016), Rewired and Retired in Nicaragua (2011), Turismo Sin Fronteras (2026), AllRestaurants Magazine (`allrestaurants.eu`), and Best in Travel Magazine.
+- Updated `src/Database/Schema.php` timeline milestones (`2001`, `2011–2016`, `2026–2027`) with Nicaragua logo trademark protection and delivered **SICCS** certification by **SITCA** and **CATA Centroamérica**.
+- Integrated press sections and Granada Best in Travel 2027 recognition into `/our-story/`, `/granada/`, `/guest-reviews/`, `/`, and `/journal/`.
 
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
