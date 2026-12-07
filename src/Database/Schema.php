@@ -20,6 +20,7 @@ final class Schema
         }
 
         self::ensureMenuColumns($pdo, $driver);
+        self::ensureTimelineColumns($pdo, $driver);
         self::seedDefaults($pdo);
         self::syncTripadvisorCatalog($pdo);
     }
@@ -102,6 +103,8 @@ CREATE TABLE IF NOT EXISTS timeline_events (
     year_label TEXT NOT NULL,
     title TEXT NOT NULL,
     description TEXT NOT NULL,
+    source_label TEXT NOT NULL DEFAULT '',
+    source_url TEXT NOT NULL DEFAULT '',
     sort_order INTEGER NOT NULL DEFAULT 0
 );
 SQL);
@@ -202,6 +205,8 @@ CREATE TABLE IF NOT EXISTS timeline_events (
     year_label VARCHAR(40) NOT NULL,
     title VARCHAR(160) NOT NULL,
     description TEXT NOT NULL,
+    source_label VARCHAR(200) NOT NULL DEFAULT '',
+    source_url VARCHAR(500) NOT NULL DEFAULT '',
     sort_order INT NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 SQL);
@@ -254,31 +259,75 @@ SQL);
         }
     }
 
+    private static function ensureTimelineColumns(PDO $pdo, string $driver): void
+    {
+        $cols = [];
+        if ($driver === 'mysql') {
+            $rows = $pdo->query("SHOW COLUMNS FROM timeline_events")->fetchAll();
+            foreach ($rows as $r) {
+                $cols[] = (string) $r['Field'];
+            }
+        } else {
+            $rows = $pdo->query("PRAGMA table_info(timeline_events)")->fetchAll();
+            foreach ($rows as $r) {
+                $cols[] = (string) $r['name'];
+            }
+        }
+
+        if (!in_array('source_label', $cols, true)) {
+            $pdo->exec($driver === 'mysql'
+                ? "ALTER TABLE timeline_events ADD COLUMN source_label VARCHAR(200) NOT NULL DEFAULT '' AFTER description"
+                : "ALTER TABLE timeline_events ADD COLUMN source_label TEXT NOT NULL DEFAULT ''");
+        }
+        if (!in_array('source_url', $cols, true)) {
+            $pdo->exec($driver === 'mysql'
+                ? "ALTER TABLE timeline_events ADD COLUMN source_url VARCHAR(500) NOT NULL DEFAULT '' AFTER source_label"
+                : "ALTER TABLE timeline_events ADD COLUMN source_url TEXT NOT NULL DEFAULT ''");
+        }
+    }
+
     private static function seedDefaults(PDO $pdo): void
     {
         $timelineCount = (int) $pdo->query('SELECT COUNT(*) FROM timeline_events')->fetchColumn();
         $events = [
-            ['2001', 'A Family Table in Granada', 'Restaurante El Zaguán opens on Av. la Sirena, on the east side of Granada Cathedral, with a family commitment to grilled meats and Nicaraguan cooking.', 1],
-            ['2011–2016', 'Registered Trademark & International Press', 'Restaurante El Zaguán holds a registered trademark in Nicaragua protecting the exclusivity of its logo, while earning features in Condé Nast Traveler (2013), Los Angeles Times (2014), Lonely Planet (2016), and The Huffington Post (2016).', 2],
-            ['2026–2027', 'SICCS Certification & Granada Best in Travel 2027', 'Awarded the SICCS quality & sustainability certificate by SITCA and CATA Centroamérica, welcoming travelers as Granada, Nicaragua is named among Lonely Planet’s Best in Travel 2027 top 50 destinations worldwide.', 3],
+            ['2001', 'A Family Table in Granada', 'Restaurante El Zaguán opens on Av. la Sirena, on the east side of Granada Cathedral, with a family commitment to grilled meats and Nicaraguan cooking.', '', '', 1],
+            ['2003', 'Plans to expand El Zaguán', 'In 2003, Nicaragua’s tourism institute (INTUR) approved plans to expand El Zaguán. The proposed expansion included an event room designed to accommodate 60 guests.', 'Read the official notice in La Gaceta (Spanish PDF)', 'https://sajurin.enriquebolanos.org/docs/Gaceta%20No.%20188%20lunes%2006%20de%20Octubre%20de%202003.pdf#page=8', 2],
+            ['2011–2016', 'Registered Trademark & International Press', 'Restaurante El Zaguán holds a registered trademark in Nicaragua protecting the exclusivity of its logo, while earning features in Condé Nast Traveler (2013), Los Angeles Times (2014), Lonely Planet (2016), and The Huffington Post (2016).', '', '', 3],
+            ['2026–2027', 'SICCS Certification & Granada Best in Travel 2027', 'Awarded the SICCS quality & sustainability certificate by SITCA and CATA Centroamérica, welcoming travelers as Granada, Nicaragua is named among Lonely Planet’s Best in Travel 2027 top 50 destinations worldwide.', '', '', 4],
         ];
         if ($timelineCount === 0) {
             $stmt = $pdo->prepare(
-                'INSERT INTO timeline_events (year_label, title, description, sort_order) VALUES (:year, :title, :desc, :sort)'
+                'INSERT INTO timeline_events (year_label, title, description, source_label, source_url, sort_order) VALUES (:year, :title, :desc, :slabel, :surl, :sort)'
             );
-            foreach ($events as [$y, $t, $d, $s]) {
-                $stmt->execute([':year' => $y, ':title' => $t, ':desc' => $d, ':sort' => $s]);
+            foreach ($events as [$y, $t, $d, $sl, $su, $s]) {
+                $stmt->execute([':year' => $y, ':title' => $t, ':desc' => $d, ':slabel' => $sl, ':surl' => $su, ':sort' => $s]);
             }
         } else {
-            // Sync baseline 2001 / 2011-2016 / 2026-2027 milestones if still on initial 3-row seed
             $hasOld = (int) $pdo->query("SELECT COUNT(*) FROM timeline_events WHERE year_label = '2001–Present'")->fetchColumn();
             if ($hasOld > 0) {
                 $pdo->exec('DELETE FROM timeline_events');
                 $stmt = $pdo->prepare(
-                    'INSERT INTO timeline_events (year_label, title, description, sort_order) VALUES (:year, :title, :desc, :sort)'
+                    'INSERT INTO timeline_events (year_label, title, description, source_label, source_url, sort_order) VALUES (:year, :title, :desc, :slabel, :surl, :sort)'
                 );
-                foreach ($events as [$y, $t, $d, $s]) {
-                    $stmt->execute([':year' => $y, ':title' => $t, ':desc' => $d, ':sort' => $s]);
+                foreach ($events as [$y, $t, $d, $sl, $su, $s]) {
+                    $stmt->execute([':year' => $y, ':title' => $t, ':desc' => $d, ':slabel' => $sl, ':surl' => $su, ':sort' => $s]);
+                }
+            } else {
+                $has2003 = (int) $pdo->query("SELECT COUNT(*) FROM timeline_events WHERE year_label = '2003'")->fetchColumn();
+                if ($has2003 === 0) {
+                    $pdo->exec("UPDATE timeline_events SET sort_order = 3 WHERE year_label = '2011–2016'");
+                    $pdo->exec("UPDATE timeline_events SET sort_order = 4 WHERE year_label = '2026–2027'");
+                    $ins2003 = $pdo->prepare(
+                        'INSERT INTO timeline_events (year_label, title, description, source_label, source_url, sort_order) VALUES (:year, :title, :desc, :slabel, :surl, :sort)'
+                    );
+                    $ins2003->execute([
+                        ':year' => $events[1][0],
+                        ':title' => $events[1][1],
+                        ':desc' => $events[1][2],
+                        ':slabel' => $events[1][3],
+                        ':surl' => $events[1][4],
+                        ':sort' => $events[1][5],
+                    ]);
                 }
             }
         }

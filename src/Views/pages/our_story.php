@@ -69,6 +69,11 @@ $pressMentions = PressData::mentions();
             <div>
               <strong><?= Html::e((string) $ev['title']) ?></strong>
               <p><?= Html::e((string) $ev['description']) ?></p>
+              <?php if (!empty($ev['source_url']) && !empty($ev['source_label'])): ?>
+                <a class="line-link" style="margin-top: 10px;" href="<?= Html::safeHref((string) $ev['source_url']) ?>" target="_blank" rel="noopener noreferrer">
+                  <?= Html::e((string) $ev['source_label']) ?> <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i>
+                </a>
+              <?php endif; ?>
             </div>
           </div>
         <?php endforeach; ?>

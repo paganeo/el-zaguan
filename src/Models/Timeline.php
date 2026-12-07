@@ -13,7 +13,7 @@ final class Timeline
      */
     public static function all(PDO $pdo): array
     {
-        $stmt = $pdo->query('SELECT id, year_label, title, description, sort_order FROM timeline_events ORDER BY sort_order ASC, id ASC');
+        $stmt = $pdo->query('SELECT id, year_label, title, description, source_label, source_url, sort_order FROM timeline_events ORDER BY sort_order ASC, id ASC');
         return $stmt ? $stmt->fetchAll() : [];
     }
 

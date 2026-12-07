@@ -65,6 +65,16 @@
 - Verified live on `https://elzaguangranada.com/`: `HEAD /` (`200 OK`), `GET /` (`200`), `/menu` (`200`), `/sitemap.xml` (`200`), `/robots.txt` (`200`), and `https://elzaguangranada.com/assets/css/styles.css?v=1796229131` (`200`).
 - Committed locally and uploaded via SFTP.
 
+## 2026-12-07 (Update 18) — 2003 INTUR Expansion Plan Timeline Entry & La Gaceta Source Link
+
+### Changes Included
+- Added `source_label` and `source_url` columns to `timeline_events` in `src/Database/Schema.php` and `src/Models/Timeline.php` (with idempotent migration for existing databases).
+- Inserted the chronological `2003 | Plans to expand El Zaguán` entry (INTUR approval for proposed expansion including a 60-guest event room) and the source link `Read the official notice in La Gaceta (Spanish PDF)` (`https://sajurin.enriquebolanos.org/docs/Gaceta%20No.%20188%20lunes%2006%20de%20Octubre%20de%202003.pdf#page=8`).
+- Updated `src/Views/pages/our_story.php` and `src/Views/home.php` to display the source link directly below the entry.
+
+### Verification & Deployment
+- Verified `php -l`, idempotent DB migration, live rendering on `/our-story/` and `/`, and SFTP upload.
+
 ## 2026-12-02 (Update 13) — Mobile Overflow & Responsive Layout Fix
 
 ### Changes Included
@@ -450,6 +460,16 @@
 - Confirmed zero remaining `olaclick` / `ola.click` / `8463` / `8880` references in `src/` and `public/`.
 - Committed locally and uploaded via SFTP.
 
+## 2026-12-07 (Update 18) — 2003 INTUR Expansion Plan Timeline Entry & La Gaceta Source Link
+
+### Changes Included
+- Added `source_label` and `source_url` columns to `timeline_events` in `src/Database/Schema.php` and `src/Models/Timeline.php` (with idempotent migration for existing databases).
+- Inserted the chronological `2003 | Plans to expand El Zaguán` entry (INTUR approval for proposed expansion including a 60-guest event room) and the source link `Read the official notice in La Gaceta (Spanish PDF)` (`https://sajurin.enriquebolanos.org/docs/Gaceta%20No.%20188%20lunes%2006%20de%20Octubre%20de%202003.pdf#page=8`).
+- Updated `src/Views/pages/our_story.php` and `src/Views/home.php` to display the source link directly below the entry.
+
+### Verification & Deployment
+- Verified `php -l`, idempotent DB migration, live rendering on `/our-story/` and `/`, and SFTP upload.
+
 ## 2026-12-02 (Update 13) — Mobile Overflow & Responsive Layout Fix
 
 ### Changes Included
@@ -821,6 +841,16 @@
 ### Verification & Deployment
 - Confirmed zero remaining `olaclick` / `ola.click` / `8463` / `8880` references in `src/` and `public/`.
 - Committed locally and uploaded via SFTP.
+
+## 2026-12-07 (Update 18) — 2003 INTUR Expansion Plan Timeline Entry & La Gaceta Source Link
+
+### Changes Included
+- Added `source_label` and `source_url` columns to `timeline_events` in `src/Database/Schema.php` and `src/Models/Timeline.php` (with idempotent migration for existing databases).
+- Inserted the chronological `2003 | Plans to expand El Zaguán` entry (INTUR approval for proposed expansion including a 60-guest event room) and the source link `Read the official notice in La Gaceta (Spanish PDF)` (`https://sajurin.enriquebolanos.org/docs/Gaceta%20No.%20188%20lunes%2006%20de%20Octubre%20de%202003.pdf#page=8`).
+- Updated `src/Views/pages/our_story.php` and `src/Views/home.php` to display the source link directly below the entry.
+
+### Verification & Deployment
+- Verified `php -l`, idempotent DB migration, live rendering on `/our-story/` and `/`, and SFTP upload.
 
 ## 2026-12-02 (Update 13) — Mobile Overflow & Responsive Layout Fix
 
