@@ -1176,3 +1176,23 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--font-display); font-weight: 400; 
     transform: none !important;
   }
 }
+
+/* === Product Page Hero Meta: Inline Prices + Availability Below === */
+.menu-item-hero-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.menu-item-hero-meta .dual-price {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.menu-item-availability {
+  font-family: var(--font-sans, sans-serif);
+  font-size: 13.5px;
+  letter-spacing: 0.02em;
+  color: rgba(243, 239, 230, 0.82);
+}

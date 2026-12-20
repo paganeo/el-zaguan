@@ -35,9 +35,9 @@ $deliveryInfo = $siteConfig['delivery_info'] ?? 'Dine-in, takeaway, and local de
       <?php endif; ?>
       <?= Html::renderDietaryIcons((string) ($item['dietary_tags'] ?? '')) ?>
     </h1>
-    <div class="page-hero-lead" style="display:flex; align-items:center; gap:20px; flex-wrap:wrap;">
+    <div class="page-hero-lead menu-item-hero-meta">
       <?= Html::renderDualPrice((string) $item['price_usd'], (string) ($item['price_usd_alt'] ?? ''), (string) ($item['portion_label'] ?? '')) ?>
-      <span>· <?= (int) $item['is_available'] === 1 ? 'Available for Dine-In, Takeaway &amp; Delivery' : 'Currently Unavailable' ?></span>
+      <span class="menu-item-availability"><?= (int) $item['is_available'] === 1 ? 'Available for Dine-In, Takeaway &amp; Delivery' : 'Currently Unavailable' ?></span>
     </div>
   </section>
 

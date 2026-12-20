@@ -24,8 +24,7 @@ $navItems = [
 ?>
 <header class="site-header <?= $isHeroPage ? 'site-header--hero' : 'site-header--solid' ?>">
   <a class="brand" href="<?= Html::e(Html::url('/')) ?>" aria-label="Restaurante El Zaguán, home">
-    <img class="brand-logo" src="<?= Html::e(Html::asset('/assets/brand/el-zaguan-logo.svg')) ?>" alt="El Zaguán" width="120" height="40">
-    <span class="brand-place">Granada · Nicaragua</span>
+    <img class="brand-logo" src="<?= Html::e(Html::asset('/assets/brand/el-zaguan-logo.svg')) ?>" alt="El Zaguán" width="120" height="48">
   </a>
 
   <nav class="site-nav" aria-label="Primary navigation">
