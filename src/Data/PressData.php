@@ -70,6 +70,14 @@ final class PressData
                 'summary' => 'Listed in AllRestaurants’ international gastronomy guide for Granada, Nicaragua.',
                 'url' => 'https://allrestaurants.eu/en/restaurants/american/en-nicaragua/en-granada-nic/el-zaguan-1',
             ],
+            [
+                'publication' => 'Granada Ciudad Creativa',
+                'region' => 'Granada, Nicaragua',
+                'year' => '2026',
+                'title' => 'Restaurante El Zaguán — Granada Creative City Profile',
+                'summary' => 'Featured in the official Granada Ciudad Creativa guide highlighting local gastronomy and cultural heritage.',
+                'url' => 'https://granadaciudadcreativa.com/restaurante-el-zaguan/',
+            ],
         ];
     }
 }
