@@ -438,9 +438,14 @@ $pressMentions = PressData::mentions();
             </div>
 
             <div class="form-row">
-              <label for="requested_time">Time *</label>
-              <input type="time" id="requested_time" name="requested_time" required
-                     value="<?= Html::e($formOld['requested_time'] ?? '') ?>">
+              <label for="requested_time">Time (12:00 PM – 11:00 PM) *</label>
+              <select id="requested_time" name="requested_time" required>
+                <option value="">Select time</option>
+                <?php $selectedTime = (string) ($formOld['requested_time'] ?? ''); ?>
+                <?php foreach (\App\Models\Reservation::timeSlots() as $val => $label): ?>
+                  <option value="<?= Html::e($val) ?>"<?= $selectedTime === $val ? ' selected' : '' ?>><?= Html::e($label) ?></option>
+                <?php endforeach; ?>
+              </select>
               <?php if (!empty($formErrors['requested_time'])): ?>
                 <span class="field-error"><?= Html::e($formErrors['requested_time']) ?></span>
               <?php endif; ?>
