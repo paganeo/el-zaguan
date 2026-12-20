@@ -38,7 +38,7 @@ $phone2 = $siteConfig['phone_secondary'] ?? '+505 8886-6099';
       <ul>
         <li><a href="<?= Html::e(Html::url('/menu')) ?>">Our Menu</a></li>
         <li><a href="<?= Html::e(Html::url('/steaks-and-grill')) ?>">Steaks &amp; The Grill</a></li>
-        <li><a href="<?= Html::e(Html::url('/drinks-and-desserts')) ?>">Drinks &amp; Desserts</a></li>
+        <li><a href="<?= Html::e(Html::url('/beverages')) ?>">Beverages &amp; Bar</a></li>
         <li><a href="<?= Html::safeHref($whatsappUrl) ?>" target="_blank" rel="noopener noreferrer">Order via WhatsApp <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a></li>
       </ul>
     </div>
@@ -70,6 +70,7 @@ $phone2 = $siteConfig['phone_secondary'] ?? '+505 8886-6099';
       <a href="<?= Html::safeHref($mapsUrl) ?>" target="_blank" rel="noopener noreferrer">Google Maps <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a>
       <a href="<?= Html::safeHref($instagramUrl) ?>" target="_blank" rel="noopener noreferrer">Instagram <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a>
       <a href="<?= Html::safeHref($facebookUrl) ?>" target="_blank" rel="noopener noreferrer">Facebook <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a>
+      <a href="<?= Html::e(Html::url('/contact/#privacy')) ?>">Privacy Notice</a>
       <a href="<?= Html::e(Html::url('/staff/login')) ?>">Staff Portal</a>
     </div>
     <p>© <?= date('Y') ?> Restaurante El Zaguán · Granada, Nicaragua</p>

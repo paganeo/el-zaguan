@@ -13,6 +13,7 @@ $isHeroPage = $isHeroPage ?? false;
 $whatsappUrl = Html::whatsappOrderUrl();
 $navItems = [
     '/menu' => 'Menu',
+    '/beverages' => 'Beverages',
     '/steaks-and-grill' => 'Steaks & Grill',
     '/our-story' => 'Our Story',
     '/granada' => 'Granada',
@@ -32,6 +33,9 @@ $navItems = [
       <a href="<?= Html::e(Html::url($href)) ?>"<?= $currentPath === $href ? ' aria-current="page" class="is-active"' : '' ?>>
         <?= Html::e($label) ?>
       </a>
+      <?php if ($href === '/menu'): ?>
+        <a href="#ez-reserve-modal" data-open-reserve>Reserve</a>
+      <?php endif; ?>
     <?php endforeach; ?>
   </nav>
 
@@ -50,8 +54,9 @@ $navItems = [
   <nav aria-label="Mobile navigation">
     <a href="<?= Html::e(Html::url('/')) ?>">Home</a>
     <a href="<?= Html::e(Html::url('/menu')) ?>">Our Menu</a>
+    <a href="<?= Html::e(Html::url('/beverages')) ?>">Beverages &amp; Bar</a>
+    <a href="#ez-reserve-modal" data-open-reserve>Reserve</a>
     <a href="<?= Html::e(Html::url('/steaks-and-grill')) ?>">Steaks &amp; The Grill</a>
-    <a href="<?= Html::e(Html::url('/drinks-and-desserts')) ?>">Drinks &amp; Desserts</a>
     <a href="<?= Html::e(Html::url('/our-story')) ?>">Our Story</a>
     <a href="<?= Html::e(Html::url('/granada')) ?>">Granada, Nicaragua</a>
     <a href="<?= Html::e(Html::url('/guest-reviews')) ?>">Guest Reviews</a>
@@ -59,7 +64,6 @@ $navItems = [
     <a href="<?= Html::e(Html::url('/catering')) ?>">Catering</a>
     <a href="<?= Html::e(Html::url('/journal')) ?>">Journal</a>
     <a href="<?= Html::e(Html::url('/contact')) ?>">Location &amp; Contact</a>
-    <a href="#ez-reserve-modal" data-open-reserve>Reserve a Table</a>
     <a href="<?= Html::safeHref($whatsappUrl) ?>" target="_blank" rel="noopener noreferrer">Order via WhatsApp <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a>
   </nav>
 </div>

@@ -28,7 +28,7 @@ $modalMaxDate = (new DateTimeImmutable('now', $tz))->modify('+90 days')->format(
       Submitting this form sends a reservation request—your table is confirmed only after restaurant staff accepts it.
     </p>
 
-    <form method="post" action="https://elzaguangranada.com/reservations" class="res-form" novalidate>
+    <form method="post" action="/reservations" class="res-form" novalidate>
       <input type="hidden" name="csrf_token" value="<?= Html::e($modalCsrf) ?>">
       <input type="hidden" name="form_rendered_at" value="<?= (int) $modalRenderedAt ?>">
 
@@ -42,9 +42,15 @@ $modalMaxDate = (new DateTimeImmutable('now', $tz))->modify('+90 days')->format(
         <input type="text" id="modal_guest_name" name="guest_name" required maxlength="120" placeholder="e.g., Maria Gonzalez">
       </div>
 
-      <div class="form-row">
-        <label for="modal_contact_value">Phone Number or Email *</label>
-        <input type="text" id="modal_contact_value" name="contact_value" required maxlength="160" placeholder="+505 8888 0000 or name@example.com">
+      <div class="form-split">
+        <div class="form-row">
+          <label for="modal_contact_email">Email Address *</label>
+          <input type="email" id="modal_contact_email" name="contact_email" required maxlength="160" autocomplete="email" placeholder="name@example.com">
+        </div>
+        <div class="form-row">
+          <label for="modal_contact_phone">Phone Number *</label>
+          <input type="tel" id="modal_contact_phone" name="contact_phone" required maxlength="40" autocomplete="tel" placeholder="+505 8888 0000">
+        </div>
       </div>
 
       <div class="form-split">

@@ -24,15 +24,22 @@ $phone2 = $siteConfig['phone_secondary'] ?? '+505 8886-6099';
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <a href="https://elzaguangranada.com/">Home</a><span>/</span><span>Private Dining &amp; Events</span>
     </nav>
-    <p class="eyebrow">Gatherings &amp; Celebrations</p>
+    <p class="eyebrow">Gatherings &amp; Celebrations · Granada, Nicaragua</p>
     <h1>Private Dining &amp; Events</h1>
     <p class="page-hero-lead">
       Coordinate family gatherings, milestone celebrations, business meals, and group
-      dining at Restaurante El Zaguán in the heart of Granada.
+      dining at Restaurante El Zaguán in the heart of Granada, Nicaragua.
     </p>
   </section>
 
   <section class="editorial-section">
+    <div style="margin-bottom: 40px; padding-bottom: 32px; border-bottom: 1px solid var(--line); max-width: 780px;">
+      <h2 style="font-size: 26px; margin-bottom: 10px;">Where can I book a group dinner in Granada?</h2>
+      <p style="font-size: 15px; line-height: 1.7; color: #4A453E; margin: 0;">
+        You can request group dining availability at Restaurante El Zaguán on Av. la Sirena, east side of Granada Cathedral in Granada, Nicaragua. Submit your preferred date, estimated guest count, and occasion using the inquiry form below (or call <?= Html::e($phone1) ?> / <?= Html::e($phone2) ?>); seating capacity, deposit requirements, and group menu policies are confirmed directly by our staff.
+      </p>
+    </div>
+
     <div class="reservations-grid">
       <div>
         <p class="kicker">Tailored Coordination</p>

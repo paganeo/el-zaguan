@@ -9,7 +9,10 @@ use App\Support\Html;
  * @var array<int, array<string, mixed>> $relatedItems
  * @var array<string, string> $siteConfig
  */
-$currentPath = '/menu';
+$isBeverage = ($item['section_group'] ?? 'food') === 'beverage';
+$currentPath = $isBeverage ? '/beverages' : '/menu';
+$parentUrl = $isBeverage ? Html::url('/beverages') : Html::url('/menu');
+$parentLabel = $isBeverage ? 'Beverages & Bar' : 'Our Menu';
 $isHeroPage = false;
 require dirname(__DIR__) . '/partials/header.php';
 
@@ -19,17 +22,23 @@ $deliveryInfo = $siteConfig['delivery_info'] ?? 'Dine-in, takeaway, and local de
 <main>
   <section class="page-hero">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="https://elzaguangranada.com/">Home</a><span>/</span>
-      <a href="https://elzaguangranada.com/menu/">Our Menu</a><span>/</span>
-      <a href="https://elzaguangranada.com/menu/#cat-<?= Html::e((string) $item['category_slug']) ?>"><?= Html::e((string) $item['category_name']) ?></a><span>/</span>
+      <a href="<?= Html::e(Html::url('/')) ?>">Home</a><span>/</span>
+      <a href="<?= Html::e($parentUrl) ?>"><?= Html::e($parentLabel) ?></a><span>/</span>
+      <a href="<?= Html::e($parentUrl . '#cat-' . (string) $item['category_slug']) ?>"><?= Html::e((string) $item['category_name']) ?></a><span>/</span>
       <span><?= Html::e((string) $item['name']) ?></span>
     </nav>
     <p class="eyebrow"><?= Html::e((string) $item['category_name']) ?></p>
-    <h1><?= Html::e((string) $item['name']) ?></h1>
-    <p class="page-hero-lead">
-      <?= (string) $item['price_usd'] !== '' ? 'US$ ' . Html::e((string) $item['price_usd']) : 'Ask Staff for Pricing' ?>
-      · <?= (int) $item['is_available'] === 1 ? 'Available for Dine-In, Takeaway &amp; Delivery' : 'Currently Unavailable' ?>
-    </p>
+    <h1 style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+      <?= Html::e((string) $item['name']) ?>
+      <?php if ((string) ($item['portion_label'] ?? '') !== ''): ?>
+        <span class="tag-portion" style="font-size:12px;"><?= Html::e((string) $item['portion_label']) ?></span>
+      <?php endif; ?>
+      <?= Html::renderDietaryIcons((string) ($item['dietary_tags'] ?? '')) ?>
+    </h1>
+    <div class="page-hero-lead" style="display:flex; align-items:center; gap:20px; flex-wrap:wrap;">
+      <?= Html::renderDualPrice((string) $item['price_usd'], (string) ($item['price_usd_alt'] ?? ''), (string) ($item['portion_label'] ?? '')) ?>
+      <span>· <?= (int) $item['is_available'] === 1 ? 'Available for Dine-In, Takeaway &amp; Delivery' : 'Currently Unavailable' ?></span>
+    </div>
   </section>
 
   <section class="editorial-section">
@@ -47,19 +56,33 @@ $deliveryInfo = $siteConfig['delivery_info'] ?? 'Dine-in, takeaway, and local de
             <p>Photographed at Restaurante El Zaguán in Granada, Nicaragua.</p>
           </figcaption>
         </figure>
+      <?php elseif (($item['brand_logo'] ?? '') === 'flor-de-cana'): ?>
+        <div class="food-support-card">
+          <div class="food-placeholder" style="min-height: 320px; background: #F7F9FB;">
+            <img src="<?= Html::e(Html::asset('/assets/brand/flor-de-cana-logo.svg')) ?>" alt="Flor de Caña Rum Est. 1890" width="260" height="101">
+            <strong style="margin-top: 18px;"><?= Html::e((string) $item['name']) ?></strong>
+          </div>
+        </div>
+      <?php elseif (($item['brand_logo'] ?? '') === 'flor-de-cana-seltzer'): ?>
+        <div class="food-support-card">
+          <div class="food-placeholder" style="min-height: 320px; background: #F7F9FB;">
+            <img src="<?= Html::e(Html::asset('/assets/brand/flor-de-cana-seltzer-logo.svg')) ?>" alt="Flor de Caña Premium Seltzer" width="290" height="76">
+            <strong style="margin-top: 18px;"><?= Html::e((string) $item['name']) ?></strong>
+          </div>
+        </div>
       <?php else: ?>
         <div class="food-support-card">
           <div class="food-placeholder" style="min-height: 360px;">
             <span><?= Html::e((string) $item['category_name']) ?></span>
             <strong><?= Html::e((string) $item['name']) ?></strong>
-            <small>Kitchen photography pending — prepared fresh to order at Restaurante El Zaguán.</small>
+            <small>Prepared fresh to order at Restaurante El Zaguán.</small>
           </div>
         </div>
       <?php endif; ?>
 
       <div style="display:flex; flex-direction:column; justify-content:center; gap:24px;">
         <div>
-          <p class="kicker">Dish Overview</p>
+          <p class="kicker"><?= $isBeverage ? 'Drink Overview' : 'Dish Overview' ?></p>
           <h2 style="font-size: 36px; margin-bottom: 12px;">Description</h2>
           <p style="font-family: var(--font-display); font-size: 21px; line-height: 1.55; color: #3A3630; margin: 0;">
             <?= (string) $item['description'] !== '' ? Html::e((string) $item['description']) : Html::e((string) $item['name']) . ' from our ' . Html::e((string) $item['category_name']) . ' selection.' ?>
@@ -67,16 +90,22 @@ $deliveryInfo = $siteConfig['delivery_info'] ?? 'Dine-in, takeaway, and local de
         </div>
 
         <div style="padding-top: 20px; border-top: 1px solid var(--line);">
-          <p class="kicker">Kitchen Craft</p>
-          <h2 style="font-size: 36px; margin-bottom: 12px;">Preparation &amp; Elaboration</h2>
+          <p class="kicker"><?= $isBeverage ? 'Service Notes' : 'Kitchen Craft' ?></p>
+          <h2 style="font-size: 36px; margin-bottom: 12px;"><?= $isBeverage ? 'How It Is Served' : 'Preparation &amp; Elaboration' ?></h2>
           <p style="font-size: 15px; line-height: 1.75; color: #4A453E; margin: 0;">
             <?= Html::e((string) $item['elaboration']) ?>
           </p>
         </div>
 
+        <?php if (!$isBeverage && (string) ($item['dietary_tags'] ?? '') !== ''): ?>
+          <div style="padding-top: 16px; border-top: 1px solid var(--line);">
+            <?= Html::renderDietaryLegend() ?>
+          </div>
+        <?php endif; ?>
+
         <div style="padding-top: 20px; border-top: 1px solid var(--line);">
           <p style="font-size: 13px; color: var(--muted); margin: 0 0 18px;">
-            <?= Html::e($deliveryInfo) ?>
+            <?= Html::e($deliveryInfo) ?> Taxes not included. The official currency is the Nicaraguan córdoba (C$ / NIO); US dollars (US$) are accepted at the official BCN exchange rate of <strong>36.6243</strong>. International cards accepted.
           </p>
           <div class="hero-actions">
             <a class="button button-dark" href="#ez-reserve-modal" data-open-reserve>Reserve a Table <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
@@ -91,23 +120,24 @@ $deliveryInfo = $siteConfig['delivery_info'] ?? 'Dine-in, takeaway, and local de
     <section class="editorial-section editorial-section--deep">
       <div class="menu-category-header">
         <h2>More in <?= Html::e((string) $item['category_name']) ?></h2>
-        <a class="line-link" href="https://elzaguangranada.com/menu/#cat-<?= Html::e((string) $item['category_slug']) ?>">View Category <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
+        <a class="line-link" href="<?= Html::e($parentUrl . '#cat-' . (string) $item['category_slug']) ?>">View Category <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
       </div>
       <?php foreach ($relatedItems as $rel): ?>
         <article class="menu-item-row">
           <div>
             <div class="menu-item-title">
-              <h3><a href="https://elzaguangranada.com/menu/<?= Html::e((string) $rel['slug']) ?>/"><?= Html::e((string) $rel['name']) ?></a></h3>
+              <h3><a href="<?= Html::e(Html::url('/menu/' . (string) $rel['slug'])) ?>"><?= Html::e((string) $rel['name']) ?></a></h3>
+              <?= Html::renderDietaryIcons((string) ($rel['dietary_tags'] ?? '')) ?>
             </div>
             <?php if ((string) $rel['description'] !== ''): ?>
               <p><?= Html::e((string) $rel['description']) ?></p>
             <?php endif; ?>
           </div>
-          <span class="menu-item-price">
-            <a href="https://elzaguangranada.com/menu/<?= Html::e((string) $rel['slug']) ?>/">
-              <?= (string) $rel['price_usd'] !== '' ? 'US$ ' . Html::e((string) $rel['price_usd']) : 'View →' ?>
+          <div class="menu-item-price">
+            <a href="<?= Html::e(Html::url('/menu/' . (string) $rel['slug'])) ?>">
+              <?= Html::renderDualPrice((string) $rel['price_usd'], (string) ($rel['price_usd_alt'] ?? ''), (string) ($rel['portion_label'] ?? '')) ?>
             </a>
-          </span>
+          </div>
         </article>
       <?php endforeach; ?>
     </section>

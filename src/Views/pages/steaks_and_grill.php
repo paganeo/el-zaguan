@@ -18,28 +18,46 @@ $whatsappUrl = Html::whatsappOrderUrl();
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <a href="https://elzaguangranada.com/">Home</a><span>/</span><span>Steaks &amp; The Grill</span>
     </nav>
-    <p class="eyebrow">Culinary Specialization</p>
+    <p class="eyebrow">Culinary Specialization · Granada, Nicaragua</p>
     <h1>Steaks &amp; The Art of the Grill</h1>
     <p class="page-hero-lead">
-      Since 2001, grilled meats have anchored Restaurante El Zaguán’s kitchen—bringing
-      classic cuts, churrasco, and shared parrillada platters to the heart of Granada.
+      Since 2001, grilled meats have anchored Restaurante El Zaguán’s kitchen on Av. la Sirena in Granada, Nicaragua—bringing
+      classic cuts, churrasco, and shared parrillada platters to the table.
     </p>
   </section>
 
-  <section class="editorial-section">
+  <section class="editorial-section" aria-label="Grill Questions">
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; margin-bottom: 44px; padding-bottom: 36px; border-bottom: 1px solid var(--line);">
+      <div>
+        <h2 style="font-size: 22px; margin-bottom: 8px;">Where can I try Nicaraguan churrasco in Granada?</h2>
+        <p style="font-size: 14px; line-height: 1.65; color: #4A453E; margin: 0;">
+          You can try classic 8 oz <a class="inline-link" href="https://elzaguangranada.com/menu/churrasco/">Churrasco</a> at Restaurante El Zaguán on Av. la Sirena, east side of Granada Cathedral in Granada, Nicaragua. Our kitchen grills hand-cut beef over open heat for dine-in, takeaway, or local WhatsApp delivery.
+        </p>
+      </div>
+      <div>
+        <h2 style="font-size: 22px; margin-bottom: 8px;">What is Churrasco Maya?</h2>
+        <p style="font-size: 14px; line-height: 1.65; color: #4A453E; margin: 0;">
+          <a class="inline-link" href="<?= Html::e(Html::url('/menu/churrasco-maya')) ?>">Churrasco Maya 8 oz</a> pairs an 8 oz char-grilled beef churrasco cut with creole sausage, fried cheese, rice and beans, and caramelized sweet plantains.
+        </p>
+      </div>
+      <div>
+        <h2 style="font-size: 22px; margin-bottom: 8px;">What can we order to share?</h2>
+        <p style="font-size: 14px; line-height: 1.65; color: #4A453E; margin: 0;">
+          For sharing across the table, guests can order our <a class="inline-link" href="<?= Html::e(Html::url('/menu/parrillada')) ?>">Parrillada</a> mixed-grill platter or <a class="inline-link" href="<?= Html::e(Html::url('/menu/chorizo-el-zaguan')) ?>">Chorizo El Zaguán (8oz &amp; 16oz)</a>.
+        </p>
+      </div>
+    </div>
+
     <div class="food-magazine-grid">
       <figure class="food-feature-card">
         <div class="food-img-wrap">
-          <picture>
-            <source srcset="https://elzaguangranada.com/assets/media/authentic/ta-filete-jalapeno-1200w.webp" type="image/webp">
-            <img src="https://elzaguangranada.com/assets/media/authentic/ta-filete-jalapeno-1200w.jpg"
-                 alt="Filete Jalapeño grilled beef tenderloin served with oven-broiled plantain and potato at Restaurante El Zaguán" width="1200" height="900">
-          </picture>
+          <img src="<?= Html::e(Html::asset('/assets/media/corte-res-romero.jpg')) ?>"
+               alt="Char-grilled beef steak with fresh rosemary, roasted potato, and ripe plantain at Restaurante El Zaguán" width="1080" height="1920">
         </div>
         <figcaption class="food-caption">
           <span class="food-caption-cat">Signature Steakhouse</span>
-          <h3><a href="https://elzaguangranada.com/menu/filete-jalapeno-8onz/">Filete Jalapeño 8 oz <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a></h3>
-          <p>Beef fillet finished with jalapeño sauce, oven-broiled plantain, and potato.</p>
+          <h3><a href="<?= Html::e(Html::url('/menu/churrasco')) ?>">Churrasco &amp; Grilled Cuts <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a></h3>
+          <p>Hand-cut steaks seared over charcoal with grilled potato and ripe plantains.</p>
         </figcaption>
       </figure>
 
@@ -72,7 +90,11 @@ $whatsappUrl = Html::whatsappOrderUrl();
       <article class="menu-item-row">
         <div>
           <div class="menu-item-title">
-            <h3><a href="https://elzaguangranada.com/menu/<?= Html::e((string) $item['slug']) ?>/"><?= Html::e((string) $item['name']) ?></a></h3>
+            <h3><a href="<?= Html::e(Html::url('/menu/' . (string) $item['slug'])) ?>"><?= Html::e((string) $item['name']) ?></a></h3>
+            <?php if ((string) ($item['portion_label'] ?? '') !== ''): ?>
+              <span class="tag-portion"><?= Html::e((string) $item['portion_label']) ?></span>
+            <?php endif; ?>
+            <?= Html::renderDietaryIcons((string) ($item['dietary_tags'] ?? '')) ?>
             <?php if ((int) $item['is_featured'] === 1): ?>
               <span class="tag-featured">House Specialty</span>
             <?php endif; ?>
@@ -81,7 +103,9 @@ $whatsappUrl = Html::whatsappOrderUrl();
             <p><?= Html::e((string) $item['description']) ?></p>
           <?php endif; ?>
         </div>
-        <span class="menu-item-price">US$ <?= Html::e((string) $item['price_usd']) ?></span>
+        <div class="menu-item-price">
+          <?= Html::renderDualPrice((string) $item['price_usd'], (string) ($item['price_usd_alt'] ?? ''), (string) ($item['portion_label'] ?? '')) ?>
+        </div>
       </article>
     <?php endforeach; ?>
   </section>

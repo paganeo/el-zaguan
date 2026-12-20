@@ -42,9 +42,9 @@ $pressMentions = PressData::mentions();
         </p>
         <p>
           Restaurante El Zaguán holds a registered trademark in Nicaragua protecting the
-          exclusivity of its logo, and has been awarded the <strong>SICCS</strong> quality
-          and sustainability certificate delivered by <strong>SITCA</strong> and
-          <strong>CATA Centroamérica</strong>.
+          exclusivity of its logo, and is currently in the process of obtaining the
+          <strong>SICCS</strong> quality and sustainability certification from
+          <strong>SITCA</strong> and <strong>CATA Centroamérica</strong>.
         </p>
       </div>
     </div>
@@ -57,7 +57,7 @@ $pressMentions = PressData::mentions();
         <h2 style="margin-top: 18px;">Milestones of the house.</h2>
         <p>
           Verified milestones from our 2001 founding beside Granada Cathedral through
-          international press features, trademark protection, and regional certification.
+          international press features, trademark protection, and ongoing regional certification.
         </p>
         <a class="button button-light" href="#ez-reserve-modal" data-open-reserve>Reserve a Table <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
       </div>

@@ -29,7 +29,7 @@ final class JournalData
                 'date' => '2026-11-18',
                 'reading_time' => '4 min read',
                 'excerpt' => 'Located on Av. la Sirena beside Granada Cathedral, El Zaguán has built its table around grilled meats, Nicaraguan cooking, and family hospitality since 2001.',
-                'image' => '/assets/media/authentic/granada-cathedral-landmark-1200w.webp',
+                'image' => '/assets/media/hero-el-zaguan-facade.jpg',
                 'image_alt' => 'Granada Cathedral near Restaurante El Zaguán on Av. la Sirena',
                 'sections' => [
                     [
@@ -41,8 +41,8 @@ final class JournalData
                         'body' => 'Rather than chasing passing dining trends, the kitchen has stayed focused on recognizable plates executed with care—Filete Don Bernando, Churrasco, Parrillada, house-made chorizo, and Granada classics such as Vigorón Granadino and Pío V.',
                     ],
                     [
-                        'heading' => 'Registered Trademark, Press & SICCS Certification',
-                        'body' => 'Restaurante El Zaguán holds a registered trademark in Nicaragua protecting the exclusivity of its logo, and has been featured in international travel guides including Condé Nast Traveler (2013), Los Angeles Times (2014), Lonely Planet (2016), and The Huffington Post (2016). The restaurant also holds the SICCS quality and sustainability certificate delivered by SITCA and CATA Centroamérica.',
+                        'heading' => 'Registered Trademark, Press & SICCS Certification (In Progress)',
+                        'body' => 'Restaurante El Zaguán holds a registered trademark in Nicaragua protecting the exclusivity of its logo, and has been featured in international travel guides including Condé Nast Traveler (2013), Los Angeles Times (2014), Lonely Planet (2016), and The Huffington Post (2016). The restaurant is also in the process of obtaining the SICCS quality and sustainability certification from SITCA and CATA Centroamérica.',
                     ],
                     [
                         'heading' => 'Serving Both Locals and Travelers',
@@ -57,7 +57,7 @@ final class JournalData
                 'date' => '2026-11-12',
                 'reading_time' => '5 min read',
                 'excerpt' => 'From yuca-based vigorón and house chorizo to citrus-cured ceviche and sweet desserts, Nicaraguan cuisine balances heartiness with bright contrast.',
-                'image' => '/assets/media/authentic/el-zaguan-steak-overhead-2026-07-12-1200w.webp',
+                'image' => '/assets/media/tomates-asados-hierbas.jpg',
                 'image_alt' => 'Plated steak medallion served at Restaurante El Zaguán in Granada',
                 'sections' => [
                     [
@@ -66,7 +66,7 @@ final class JournalData
                     ],
                     [
                         'heading' => 'Plates Served at Our Table',
-                        'body' => 'Guests starting a meal often begin with Vigorón Granadino, Chorizo el Zaguán, or fresh Ceviche before moving to plates such as Nicaraguita, Costilla Hermoseada, or Costa Brava Corvina.',
+                        'body' => 'Guests starting a meal often begin with Vigorón Granadino, Chorizo el Zaguán, or fresh Ceviche before moving to plates such as Nicaraguita, Costilla Hermoseada, or Corvina en Papillote.',
                     ],
                     [
                         'heading' => 'Finishing with Classic Sweets',
@@ -81,7 +81,7 @@ final class JournalData
                 'date' => '2026-11-05',
                 'reading_time' => '4 min read',
                 'excerpt' => 'Why the grill remains the centerpiece of El Zaguán’s kitchen—from Churrasco and Filete Mignon to shared Parrillada platters.',
-                'image' => '/assets/media/authentic/el-zaguan-steak-dining-2026-07-12-1200w.webp',
+                'image' => '/assets/media/parrilla-llamas.jpg',
                 'image_alt' => 'Grilled steak dish served at Restaurante El Zaguán',
                 'sections' => [
                     [
@@ -105,7 +105,7 @@ final class JournalData
                 'date' => '2026-10-28',
                 'reading_time' => '5 min read',
                 'excerpt' => 'An introduction to Granada’s defining dishes—from vigorón in the historic center to grilled meats and tropical fruit refreshments.',
-                'image' => '/assets/media/authentic/granada-cathedral-landmark-1200w.webp',
+                'image' => '/assets/media/hero-el-zaguan-facade.jpg',
                 'image_alt' => 'Historic center and Cathedral of Granada, Nicaragua',
                 'sections' => [
                     [
@@ -129,7 +129,7 @@ final class JournalData
                 'date' => '2026-10-20',
                 'reading_time' => '3 min read',
                 'excerpt' => 'Three humble ingredients—yuca, chicharrón, and cabbage slaw—form one of Granada’s most recognizable culinary symbols.',
-                'image' => '/assets/media/authentic/el-zaguan-steak-overhead-2026-07-12-1200w.webp',
+                'image' => '/assets/media/chorizo-el-zaguan-cenital.jpg',
                 'image_alt' => 'Culinary plating at Restaurante El Zaguán in Granada',
                 'sections' => [
                     [
@@ -149,7 +149,7 @@ final class JournalData
                 'date' => '2026-10-14',
                 'reading_time' => '4 min read',
                 'excerpt' => 'Just off the east side of Granada Cathedral on Av. la Sirena, El Zaguán offers a welcoming pause from exploring the historic center.',
-                'image' => '/assets/media/authentic/granada-cathedral-landmark-1200w.webp',
+                'image' => '/assets/media/hero-el-zaguan-facade.jpg',
                 'image_alt' => 'Granada Cathedral in the historic center of Granada, Nicaragua',
                 'sections' => [
                     [
@@ -169,7 +169,7 @@ final class JournalData
                 'date' => '2026-10-06',
                 'reading_time' => '4 min read',
                 'excerpt' => 'A closer look at the six traditional desserts on our menu—Pío V, Buñuelos, Tres Leches, Flan de Coco, Icacos de Miel, and Mousse de Calala.',
-                'image' => '/assets/media/authentic/el-zaguan-steak-dining-2026-07-12-1200w.webp',
+                'image' => '/assets/media/corte-res-romero.jpg',
                 'image_alt' => 'Dining table at Restaurante El Zaguán in Granada',
                 'sections' => [
                     [
@@ -189,7 +189,7 @@ final class JournalData
                 'date' => '2026-09-29',
                 'reading_time' => '4 min read',
                 'excerpt' => 'How to request a table, coordinate group dining, or plan a family celebration at Restaurante El Zaguán.',
-                'image' => '/assets/media/authentic/el-zaguan-steak-dining-2026-07-12-1200w.webp',
+                'image' => '/assets/media/corte-res-romero.jpg',
                 'image_alt' => 'Evening steak dinner at Restaurante El Zaguán',
                 'sections' => [
                     [
@@ -209,7 +209,7 @@ final class JournalData
                 'date' => '2026-09-21',
                 'reading_time' => '3 min read',
                 'excerpt' => 'From brewed coffee to espresso after dinner, unhurried conversation over a warm cup is part of Nicaraguan dining culture.',
-                'image' => '/assets/media/authentic/el-zaguan-steak-overhead-2026-07-12-1200w.webp',
+                'image' => '/assets/media/chorizo-el-zaguan-cenital.jpg',
                 'image_alt' => 'Table service at Restaurante El Zaguán in Granada',
                 'sections' => [
                     [
@@ -224,21 +224,44 @@ final class JournalData
             ],
             [
                 'slug' => 'dining-guide-granada-nicaragua',
-                'title' => 'A Guide to Dining in Granada for International Travelers',
+                'title' => 'Where to Eat in Granada, Nicaragua: A Practical Dining Guide',
                 'category' => 'Granada Guide',
-                'date' => '2026-09-15',
-                'reading_time' => '5 min read',
-                'excerpt' => 'Practical tips for visitors dining in Granada’s historic center—how to find Av. la Sirena, order online, or request a table.',
-                'image' => '/assets/media/authentic/granada-cathedral-landmark-1200w.webp',
-                'image_alt' => 'Granada Cathedral landmark near Restaurante El Zaguán',
+                'date' => '2026-12-07',
+                'reading_time' => '6 min read',
+                'excerpt' => 'Published by Restaurante El Zaguán: practical dining advice by area, occasion, and budget in Granada, Nicaragua, plus regional dishes to try.',
+                'image' => '/assets/media/hero-el-zaguan-facade.jpg',
+                'image_alt' => 'Granada Cathedral landmark near Restaurante El Zaguán in Granada, Nicaragua',
                 'sections' => [
                     [
-                        'heading' => 'Finding Your Way Around the Center',
-                        'body' => 'Selected among Lonely Planet’s Best in Travel 2027 top 50 destinations worldwide (an award received by CATA Centroamérica), Granada’s historic core is compact and walkable. Restaurante El Zaguán sits right on Av. la Sirena on the Cathedral’s east side.',
+                        'heading' => 'Editor’s Note & Transparency',
+                        'body' => 'This dining guide is published by Restaurante El Zaguán, a family-owned restaurant located on Av. la Sirena beside Granada Cathedral since 2001. We share practical local context for visitors alongside clear distinctions between Granada’s broader culinary traditions and the dishes served in our own kitchen.',
                     ],
                     [
-                        'heading' => 'Dine-In, Takeaway, or Local Delivery',
-                        'body' => 'Whether you prefer sitting down for a full grilled dinner, picking up takeaway, or ordering delivery to your accommodation via WhatsApp, our menu is listed transparently in US dollars.',
+                        'heading' => 'Where should I eat in Granada, Nicaragua?',
+                        'body' => 'Granada’s historic center is compact and walkable, with dining concentrated around Parque Central (Central Park), Granada Cathedral, and the pedestrian corridor of Calle La Calzada. For grilled meats and traditional Nicaraguan plates right beside the Cathedral, visit Restaurante El Zaguán on Av. la Sirena; around the plaza and side streets you will also find casual cafés, bakeries, and traditional market comedores suited to every budget.',
+                        'links' => [
+                            ['label' => 'Directions to El Zaguán', 'url' => 'https://elzaguangranada.com/contact/#directions'],
+                            ['label' => 'Browse El Zaguán Menu', 'url' => 'https://elzaguangranada.com/menu/'],
+                        ],
+                    ],
+                    [
+                        'heading' => 'What local dishes should I try?',
+                        'body' => 'According to INTUR’s official Granada gastronomy guide, Granada’s signature dishes include vigorón (yuca, chicharrón, and cabbage salad), vigorón’s lakeside neighbor guapote, indio viejo, baho, nacatamales, and sweet treats like cajeta and buñuelos. At Restaurante El Zaguán, we serve regional staples such as Vigorón Granadino, Guapote, and Buñuelos alongside our charcoal-grilled steaks and house-made chorizo, while dishes like baho or nacatamales are best sought out at traditional local comedores and market stalls.',
+                        'links' => [
+                            ['label' => 'INTUR Granada Gastronomy Guide', 'url' => 'https://www.mapanicaragua.com/gastronomia-de-granada/'],
+                            ['label' => 'Vigorón Granadino at El Zaguán', 'url' => 'https://elzaguangranada.com/menu/vigoron-granadino/'],
+                        ],
+                    ],
+                    [
+                        'heading' => 'Where can I have dinner near Calle La Calzada?',
+                        'body' => 'Calle La Calzada runs east from Granada Cathedral toward Lake Nicaragua and offers lively open-air terraces, bars, and casual dinner spots for groups and evening strolls. If you prefer a calmer, family-style table just steps away from the Cathedral’s east side before or after walking La Calzada, Restaurante El Zaguán is open daily from 12:00 PM to 9:00 PM on Av. la Sirena.',
+                        'links' => [
+                            ['label' => 'Request a Table at El Zaguán', 'url' => 'https://elzaguangranada.com/#reservations'],
+                        ],
+                    ],
+                    [
+                        'heading' => 'Planning by Occasion & Budget',
+                        'body' => 'For quick, budget-friendly local lunches, look to Granada’s municipal market and neighborhood comedores; for mid-range cafés or casual drinks, explore the streets off Central Park; and for unhurried sit-down dinners, family gatherings, or group celebrations, reserve ahead or order takeaway and local delivery directly.',
                     ],
                 ],
             ],

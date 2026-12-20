@@ -24,8 +24,8 @@ $whatsapp = $siteConfig['whatsapp_orders'] ?? '+505 8886-6099';
 $whatsappUrl = Html::whatsappOrderUrl();
 $hours = $siteConfig['opening_hours'] ?? 'Daily · 12:00 PM – 9:00 PM (12:00 – 21:00)';
 $deliveryInfo = $siteConfig['delivery_info'] ?? 'Dine-in, takeaway, and local delivery available (30–90 min estimated delivery, starting from US$ 0.75).';
-$mapsUrl = $siteConfig['google_maps_url'] ?? 'https://www.google.com/maps/search/?api=1&query=11.93132936%2C-85.953472';
-$wazeUrl = $siteConfig['waze_url'] ?? 'https://waze.com/ul?ll=11.93132936,-85.953472&navigate=yes';
+$mapsUrl = $siteConfig['google_maps_url'] ?? \App\Data\ReviewsData::GOOGLE_MAPS_PLACE_URL;
+$wazeUrl = $siteConfig['waze_url'] ?? 'https://waze.com/ul?ll=11.9296264,-85.9526062&navigate=yes';
 $tripadvisorUrl = $siteConfig['tripadvisor_url'] ?? 'https://www.tripadvisor.es/Restaurant_Review-g580113-d1148320-Reviews-Restaurante_El_Zaguan-Granada_Granada_Department.html';
 $instagramUrl = $siteConfig['instagram_url'] ?? 'https://www.instagram.com/elzaguan_granada/';
 $facebookUrl = $siteConfig['facebook_url'] ?? 'https://www.facebook.com/ElZaguanNic';
@@ -43,7 +43,34 @@ $facebookUrl = $siteConfig['facebook_url'] ?? 'https://www.facebook.com/ElZaguan
     </p>
   </section>
 
-  <section class="editorial-section">
+  <section class="editorial-section" id="directions">
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-bottom: 44px; padding-bottom: 36px; border-bottom: 1px solid var(--line);">
+      <div>
+        <h2 style="font-size: 22px; margin-bottom: 8px;">Is El Zaguán open for lunch and dinner?</h2>
+        <p style="font-size: 14px; line-height: 1.65; color: #4A453E; margin: 0;">
+          Yes. Restaurante El Zaguán is open daily from 12:00 PM to 9:00 PM (12:00 – 21:00) for both lunch and dinner in Granada, Nicaragua.
+        </p>
+      </div>
+      <div>
+        <h2 style="font-size: 22px; margin-bottom: 8px;">How do I request a table?</h2>
+        <p style="font-size: 14px; line-height: 1.65; color: #4A453E; margin: 0;">
+          Use our <a class="inline-link" href="#ez-reserve-modal" data-open-reserve>online reservation request form</a> or call <?= Html::e($phone1) ?> / <?= Html::e($phone2) ?>. Table reservations are separate from takeaway or delivery orders, which are placed via <a class="inline-link" href="<?= Html::safeHref($whatsappUrl) ?>" target="_blank" rel="noopener noreferrer">WhatsApp</a>.
+        </p>
+      </div>
+      <div>
+        <h2 style="font-size: 22px; margin-bottom: 8px;">When is my reservation confirmed?</h2>
+        <p style="font-size: 14px; line-height: 1.65; color: #4A453E; margin: 0;">
+          Submitting the online form sends a table request—it is not an instant booking. Your reservation is confirmed only after our host staff reviews and accepts your request and follows up with you.
+        </p>
+      </div>
+      <div>
+        <h2 style="font-size: 22px; margin-bottom: 8px;">How do I get there from Central Park?</h2>
+        <p style="font-size: 14px; line-height: 1.65; color: #4A453E; margin: 0;">
+          From Granada’s Central Park (Parque Central Colón), walk past the Cathedral to Av. la Sirena on the Cathedral’s east side. You can also open our verified pin on <a class="inline-link" href="<?= Html::safeHref($mapsUrl) ?>" target="_blank" rel="noopener noreferrer">Google Maps</a> or <a class="inline-link" href="<?= Html::safeHref($wazeUrl) ?>" target="_blank" rel="noopener noreferrer">Waze</a>.
+        </p>
+      </div>
+    </div>
+
     <div class="reservations-grid">
       <div>
         <div class="details-list" style="border-top: 1px solid var(--line);">
@@ -99,6 +126,17 @@ $facebookUrl = $siteConfig['facebook_url'] ?? 'https://www.facebook.com/ElZaguan
         require dirname(__DIR__) . '/partials/inquiry_form.php';
         ?>
       </div>
+    </div>
+
+    <div id="privacy" style="margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line); max-width: 820px;">
+      <p class="kicker">Publisher &amp; Privacy Notice</p>
+      <h2 style="font-size: 26px; margin-bottom: 10px;">Who publishes this site and how guest data is handled</h2>
+      <p style="font-size: 14px; line-height: 1.7; color: #4A453E; margin: 0 0 10px;">
+        This website is published by <strong>Restaurante El Zaguán</strong> (Av. la Sirena, east side of Granada Cathedral, Granada, Nicaragua; <?= Html::e($phone1) ?> / <?= Html::e($phone2) ?>).
+      </p>
+      <p style="font-size: 14px; line-height: 1.7; color: #4A453E; margin: 0;">
+        Information submitted through the reservation request or contact/event forms is used solely by restaurant staff to review and coordinate your request; reservation records are purged 90 days after the requested date. Public pages load Google Tag Manager (GTM-P7TWPR3Q) and Google Fonts, and no payment cards or public user accounts are processed on this website.
+      </p>
     </div>
   </section>
 </main>

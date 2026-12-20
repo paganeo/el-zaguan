@@ -103,8 +103,8 @@ if ($path === '/sitemap.xml' && $method === 'GET') {
     $staticUrls = [
         ['/', 'weekly', '1.0', $today],
         ['/menu/', 'weekly', '0.9', $today],
+        ['/beverages/', 'weekly', '0.9', $today],
         ['/steaks-and-grill/', 'monthly', '0.8', $today],
-        ['/drinks-and-desserts/', 'monthly', '0.8', $today],
         ['/our-story/', 'monthly', '0.8', $today],
         ['/granada/', 'monthly', '0.8', $today],
         ['/guest-reviews/', 'weekly', '0.8', $today],
@@ -151,7 +151,70 @@ if ($path === '/sitemap.xml' && $method === 'GET') {
     exit;
 }
 
-$render = static function (string $view, array $vars = []) use ($rootDir, $siteConfig, $path, $baseUrl): void {
+$restaurantSchema = [
+    '@context' => 'https://schema.org',
+    '@type' => 'Restaurant',
+    '@id' => $baseUrl . '/#restaurant',
+    'name' => 'Restaurante El Zaguán',
+    'description' => 'Family restaurant in Granada, Nicaragua specializing in grilled meats and traditional Nicaraguan dishes on Av. la Sirena, east side of Granada Cathedral.',
+    'url' => $baseUrl . '/',
+    'image' => [
+        $baseUrl . '/og.png',
+        $baseUrl . '/assets/media/authentic/ta-interior-grill-room-1200w.jpg',
+    ],
+    'telephone' => $siteConfig['phone_primary'] ?? '+505 2552-2522',
+    'servesCuisine' => ['Nicaraguan', 'Steakhouse', 'Grilled Meats', 'Seafood'],
+    'foundingDate' => '2001',
+    'acceptsReservations' => true,
+    'openingHoursSpecification' => [
+        '@type' => 'OpeningHoursSpecification',
+        'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        'opens' => '12:00',
+        'closes' => '21:00',
+    ],
+    'menu' => $baseUrl . '/menu/',
+    'address' => [
+        '@type' => 'PostalAddress',
+        'streetAddress' => 'Av. la Sirena, east side of Granada Cathedral',
+        'addressLocality' => 'Granada',
+        'addressRegion' => 'Granada',
+        'addressCountry' => 'NI',
+    ],
+    'geo' => [
+        '@type' => 'GeoCoordinates',
+        'latitude' => 11.9296264,
+        'longitude' => -85.9526062,
+    ],
+    'hasMap' => $siteConfig['google_maps_url'] ?? ReviewsData::GOOGLE_MAPS_PLACE_URL,
+    'sameAs' => [
+        $siteConfig['instagram_url'] ?? 'https://www.instagram.com/elzaguan_granada/',
+        $siteConfig['facebook_url'] ?? 'https://www.facebook.com/ElZaguanNic',
+        $siteConfig['tripadvisor_url'] ?? ReviewsData::TRIPADVISOR_URL,
+    ],
+];
+
+$websiteSchema = [
+    '@context' => 'https://schema.org',
+    '@type' => 'WebSite',
+    '@id' => $baseUrl . '/#website',
+    'url' => $baseUrl . '/',
+    'name' => 'Restaurante El Zaguán',
+    'inLanguage' => 'en',
+    'publisher' => ['@id' => $baseUrl . '/#restaurant'],
+];
+
+$makeBreadcrumbs = static function (string $name, string $routePath) use ($baseUrl): array {
+    return [
+        '@context' => 'https://schema.org',
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => [
+            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => $baseUrl . '/'],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => $name, 'item' => $baseUrl . $routePath],
+        ],
+    ];
+};
+
+$render = static function (string $view, array $vars = []) use ($rootDir, $siteConfig, $path, $baseUrl, $restaurantSchema): void {
     $vars['siteConfig'] = $siteConfig;
     $vars['currentPath'] = $vars['currentPath'] ?? $path;
     $canonicalPath = ($path === '/' || str_starts_with($path, '/staff')) ? $path : ($path . '/');
@@ -159,6 +222,19 @@ $render = static function (string $view, array $vars = []) use ($rootDir, $siteC
     $vars['ogImage'] = $vars['ogImage'] ?? ($baseUrl . '/og.png');
     if (str_starts_with($path, '/staff')) {
         $vars['robotsMeta'] = 'noindex, nofollow';
+    } else {
+        $existingSchemas = $vars['jsonLdSchemas'] ?? [];
+        $hasRestaurant = false;
+        foreach ($existingSchemas as $s) {
+            if (($s['@type'] ?? '') === 'Restaurant') {
+                $hasRestaurant = true;
+                break;
+            }
+        }
+        if (!$hasRestaurant) {
+            array_unshift($existingSchemas, $restaurantSchema);
+        }
+        $vars['jsonLdSchemas'] = $existingSchemas;
     }
     extract($vars, EXTR_SKIP);
     ob_start();
@@ -167,55 +243,14 @@ $render = static function (string $view, array $vars = []) use ($rootDir, $siteC
     require $rootDir . '/src/Views/layout.php';
 };
 
-$renderHome = static function (array $extra = []) use ($render, $pdo, $baseUrl, $siteConfig): void {
+$renderHome = static function (array $extra = []) use ($render, $pdo, $restaurantSchema, $websiteSchema): void {
     $featured = array_values(array_filter(
-        Menu::itemsByCategorySlugs($pdo, ['starters', 'steaks-and-grill', 'nicaraguan-specialties', 'seafood', 'desserts']),
+        Menu::itemsByCategorySlugs($pdo, ['appetizers', 'veal-steaks', 'seafood-and-fish', 'desserts']),
         static fn (array $item): bool => (int) $item['is_featured'] === 1
     ));
-    $restaurantSchema = [
-        '@context' => 'https://schema.org',
-        '@type' => 'Restaurant',
-        '@id' => $baseUrl . '/#restaurant',
-        'name' => 'Restaurante El Zaguán',
-        'description' => 'Family restaurant in Granada, Nicaragua specializing in grilled meats and traditional Nicaraguan dishes on Av. la Sirena, east side of Granada Cathedral.',
-        'url' => $baseUrl . '/',
-        'image' => [
-            $baseUrl . '/og.png',
-            $baseUrl . '/assets/media/authentic/ta-interior-grill-room-1200w.jpg',
-        ],
-        'telephone' => $siteConfig['phone_primary'] ?? '+505 2552-2522',
-        'servesCuisine' => ['Nicaraguan', 'Steakhouse', 'Grilled Meats', 'Seafood'],
-        'foundingDate' => '2001',
-        'acceptsReservations' => true,
-        'openingHoursSpecification' => [
-            '@type' => 'OpeningHoursSpecification',
-            'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-            'opens' => '12:00',
-            'closes' => '21:00',
-        ],
-        'menu' => $baseUrl . '/menu/',
-        'address' => [
-            '@type' => 'PostalAddress',
-            'streetAddress' => 'Av. la Sirena, east side of Granada Cathedral',
-            'addressLocality' => 'Granada',
-            'addressRegion' => 'Granada',
-            'addressCountry' => 'NI',
-        ],
-        'geo' => [
-            '@type' => 'GeoCoordinates',
-            'latitude' => 11.9296264,
-            'longitude' => -85.9526062,
-        ],
-        'hasMap' => $siteConfig['google_maps_url'] ?? ReviewsData::GOOGLE_MAPS_PLACE_URL,
-        'sameAs' => [
-            $siteConfig['instagram_url'] ?? 'https://www.instagram.com/elzaguan_granada/',
-            $siteConfig['facebook_url'] ?? 'https://www.facebook.com/ElZaguanNic',
-            $siteConfig['tripadvisor_url'] ?? ReviewsData::TRIPADVISOR_URL,
-        ],
-    ];
     $defaults = [
-        'pageTitle' => 'Restaurante El Zaguán | Grilled Meats & Nicaraguan Cuisine in Granada',
-        'pageDescription' => 'An authentic dining experience in the heart of Granada, celebrating grilled meats, local flavors and warm hospitality since 2001.',
+        'pageTitle' => 'Restaurante El Zaguán | Grilled Meats & Nicaraguan Cuisine in Granada, Nicaragua',
+        'pageDescription' => 'Family restaurant on Av. la Sirena, east side of Granada Cathedral in Granada, Nicaragua, serving charcoal-grilled steaks and Nicaraguan dishes since 2001.',
         'bodyClass' => '',
         'csrfToken' => Csrf::token(),
         'formRenderedAt' => (int) ($_SESSION['form_rendered_at'] ?? time()),
@@ -226,7 +261,7 @@ $renderHome = static function (array $extra = []) use ($render, $pdo, $baseUrl, 
         'rateLimitError' => null,
         'featuredMenuItems' => array_slice($featured, 0, 8),
         'timelineEvents' => Timeline::all($pdo),
-        'jsonLdSchemas' => [$restaurantSchema],
+        'jsonLdSchemas' => [$websiteSchema, $restaurantSchema],
     ];
     $render('home', array_merge($defaults, $extra));
 };
@@ -257,7 +292,8 @@ if ($path === '/reservations' && $method === 'POST') {
 
     $formOld = [
         'guest_name' => (string) ($_POST['guest_name'] ?? ''),
-        'contact_value' => (string) ($_POST['contact_value'] ?? ''),
+        'contact_email' => (string) ($_POST['contact_email'] ?? ''),
+        'contact_phone' => (string) ($_POST['contact_phone'] ?? ''),
         'requested_date' => (string) ($_POST['requested_date'] ?? ''),
         'requested_time' => (string) ($_POST['requested_time'] ?? ''),
         'party_size' => (string) ($_POST['party_size'] ?? '2'),
@@ -303,8 +339,19 @@ if ($path === '/reservations' && $method === 'POST') {
 if ($path === '/menu' && $method === 'GET') {
     $render('pages/menu', [
         'pageTitle' => 'Our Menu | Restaurante El Zaguán — Granada, Nicaragua',
-        'pageDescription' => 'Explore the full menu of Restaurante El Zaguán: steaks, churrasco, Nicaraguan specialties, seafood, desserts, and beverages.',
-        'menuCategories' => Menu::categoriesWithItems($pdo, false),
+        'pageDescription' => 'Explore the food and dessert menu of Restaurante El Zaguán: appetizers, salads, soups, steaks, chicken, pork, seafood, fettuccine, and desserts.',
+        'menuCategories' => Menu::categoriesWithItems($pdo, false, 'food'),
+        'jsonLdSchemas' => [$makeBreadcrumbs('Our Menu', '/menu/')],
+    ]);
+    exit;
+}
+
+if ($path === '/beverages' && $method === 'GET') {
+    $render('pages/beverages', [
+        'pageTitle' => 'Beverages & Bar | Restaurante El Zaguán — Granada, Nicaragua',
+        'pageDescription' => 'Explore our full drinks menu: natural fruit refreshments, coffee, national and foreign beers, Flor de Caña rums and seltzers, wines, cocktails, and digestifs.',
+        'beverageCategories' => Menu::categoriesWithItems($pdo, false, 'beverage'),
+        'jsonLdSchemas' => [$makeBreadcrumbs('Beverages & Bar', '/beverages/')],
     ]);
     exit;
 }
@@ -351,28 +398,25 @@ if (str_starts_with($path, '/menu/') && $method === 'GET') {
 
 if ($path === '/steaks-and-grill' && $method === 'GET') {
     $render('pages/steaks_and_grill', [
-        'pageTitle' => 'Steaks & The Art of the Grill | Restaurante El Zaguán',
-        'pageDescription' => 'Discover Restaurante El Zaguán’s grilled meat specialization in Granada, Nicaragua: Filete Don Bernando, Churrasco, Filete Mignon, and Parrillada.',
-        'grillItems' => Menu::itemsByCategorySlugs($pdo, ['steaks-and-grill']),
+        'pageTitle' => 'Steaks & The Art of the Grill | Restaurante El Zaguán — Granada, Nicaragua',
+        'pageDescription' => 'Try Nicaraguan churrasco, Churrasco Maya, and shared Parrillada platters at Restaurante El Zaguán in Granada, Nicaragua.',
+        'grillItems' => Menu::itemsByCategorySlugs($pdo, ['veal-steaks']),
+        'jsonLdSchemas' => [$makeBreadcrumbs('Steaks & The Grill', '/steaks-and-grill/')],
     ]);
     exit;
 }
 
 if ($path === '/drinks-and-desserts' && $method === 'GET') {
-    $render('pages/drinks_and_desserts', [
-        'pageTitle' => 'Drinks & Desserts | Restaurante El Zaguán — Granada',
-        'pageDescription' => 'Traditional Nicaraguan desserts, natural fruit drinks, brewed coffee, and espresso at Restaurante El Zaguán.',
-        'dessertItems' => Menu::itemsByCategorySlugs($pdo, ['desserts']),
-        'beverageItems' => Menu::itemsByCategorySlugs($pdo, ['beverages']),
-    ]);
+    header('Location: ' . $baseUrl . '/beverages/', true, 301);
     exit;
 }
 
 if ($path === '/our-story' && $method === 'GET') {
     $render('pages/our_story', [
-        'pageTitle' => 'Our Story | Restaurante El Zaguán — Since 2001',
-        'pageDescription' => 'Learn about Restaurante El Zaguán, a family-owned restaurant beside Granada Cathedral serving grilled meats and Nicaraguan dishes since 2001.',
+        'pageTitle' => 'Our Story | Restaurante El Zaguán — Granada, Nicaragua (Since 2001)',
+        'pageDescription' => 'Learn about Restaurante El Zaguán, a family-owned restaurant beside Granada Cathedral in Granada, Nicaragua serving grilled meats and Nicaraguan dishes since 2001.',
         'timelineEvents' => Timeline::all($pdo),
+        'jsonLdSchemas' => [$makeBreadcrumbs('Our Story', '/our-story/')],
     ]);
     exit;
 }
@@ -381,14 +425,16 @@ if ($path === '/granada' && $method === 'GET') {
     $render('pages/granada', [
         'pageTitle' => 'Dining in Granada, Nicaragua | Restaurante El Zaguán',
         'pageDescription' => 'Visit Restaurante El Zaguán on Av. la Sirena beside Granada Cathedral—where colonial heritage meets Nicaraguan gastronomy.',
+        'jsonLdSchemas' => [$makeBreadcrumbs('Granada, Nicaragua', '/granada/')],
     ]);
     exit;
 }
 
 if ($path === '/guest-reviews' && $method === 'GET') {
     $render('pages/guest_reviews', [
-        'pageTitle' => 'Guest Reviews | Restaurante El Zaguán — Granada',
-        'pageDescription' => 'Read independent guest reviews of Restaurante El Zaguán on Tripadvisor and Google Maps.',
+        'pageTitle' => 'Guest Reviews | Restaurante El Zaguán — Granada, Nicaragua',
+        'pageDescription' => 'Read independent guest reviews of Restaurante El Zaguán in Granada, Nicaragua on Tripadvisor and Google Maps.',
+        'jsonLdSchemas' => [$makeBreadcrumbs('Guest Reviews', '/guest-reviews/')],
     ]);
     exit;
 }
@@ -398,20 +444,20 @@ $inquiryPages = [
     '/private-events' => [
         'type' => 'private_event',
         'view' => 'pages/private_events',
-        'title' => 'Private Dining & Events | Restaurante El Zaguán',
-        'desc' => 'Plan family gatherings, celebrations, business meals, and group dining at Restaurante El Zaguán in Granada.',
+        'title' => 'Private Dining & Group Events | Restaurante El Zaguán — Granada, Nicaragua',
+        'desc' => 'Request group dinner availability for family gatherings, celebrations, and business meals at Restaurante El Zaguán in Granada, Nicaragua.',
     ],
     '/catering' => [
         'type' => 'catering',
         'view' => 'pages/catering',
-        'title' => 'Catering Services | Restaurante El Zaguán — Granada',
+        'title' => 'Catering Services | Restaurante El Zaguán — Granada, Nicaragua',
         'desc' => 'Inquire about custom catering for family celebrations and events in Granada, Nicaragua.',
     ],
     '/contact' => [
         'type' => 'contact',
         'view' => 'pages/contact',
-        'title' => 'Location & Contact | Restaurante El Zaguán — Granada',
-        'desc' => 'Address on Av. la Sirena beside Granada Cathedral, phone numbers, WhatsApp, maps, and contact form.',
+        'title' => 'Location, Hours & Contact | Restaurante El Zaguán — Granada, Nicaragua',
+        'desc' => 'Open daily 12:00 PM – 9:00 PM on Av. la Sirena beside Granada Cathedral in Granada, Nicaragua. View directions, phones, WhatsApp, and table request details.',
     ],
 ];
 
@@ -540,8 +586,8 @@ if (str_starts_with($path, '/journal/') && $method === 'GET') {
             'description' => $article['excerpt'],
             'datePublished' => $article['date'],
             'image' => $baseUrl . $article['image'],
-            'author' => ['@type' => 'Organization', 'name' => 'Restaurante El Zaguán'],
-            'publisher' => ['@type' => 'Organization', 'name' => 'Restaurante El Zaguán'],
+            'author' => ['@id' => $baseUrl . '/#restaurant'],
+            'publisher' => ['@id' => $baseUrl . '/#restaurant'],
             'mainEntityOfPage' => $baseUrl . '/journal/' . $article['slug'] . '/',
         ];
         $breadcrumbSchema = [
@@ -636,7 +682,7 @@ if ($path === '/staff/logout' && $method === 'POST') {
 }
 
 if ($path === '/staff' && $method === 'GET') {
-    StaffAuth::requireLogin();
+    $isLoggedIn = StaffAuth::isLoggedIn();
     header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
 
     $statusParam = isset($_GET['status']) ? strtolower(trim((string) $_GET['status'])) : null;
@@ -651,12 +697,13 @@ if ($path === '/staff' && $method === 'GET') {
         'pageTitle' => 'Staff Portal | Restaurante El Zaguán',
         'pageDescription' => 'Private reservation and content management.',
         'bodyClass' => 'staff-body',
-        'staffName' => StaffAuth::currentStaffName(),
+        'isReadOnly' => !$isLoggedIn,
+        'staffName' => $isLoggedIn ? StaffAuth::currentStaffName() : '',
         'csrfToken' => Csrf::token(),
         'reservations' => Reservation::listForStaff($pdo, $statusFilter),
-        'inquiries' => Inquiry::listForStaff($pdo),
-        'menuCategories' => Menu::categoriesWithItems($pdo, false),
-        'timelineEvents' => Timeline::all($pdo),
+        'inquiries' => $isLoggedIn ? Inquiry::listForStaff($pdo) : [],
+        'menuCategories' => $isLoggedIn ? Menu::categoriesWithItems($pdo, false) : [],
+        'timelineEvents' => $isLoggedIn ? Timeline::all($pdo) : [],
         'statusFilter' => $statusFilter,
         'flashMessage' => $flash,
     ]);
@@ -664,7 +711,6 @@ if ($path === '/staff' && $method === 'GET') {
 }
 
 if ($path === '/staff/reservations/status' && $method === 'POST') {
-    StaffAuth::requireLogin();
     if (!Csrf::verify($_POST['csrf_token'] ?? null)) {
         http_response_code(403);
         exit('Invalid CSRF token.');
@@ -674,8 +720,8 @@ if ($path === '/staff/reservations/status' && $method === 'POST') {
     $staffNote = isset($_POST['staff_note']) ? (string) $_POST['staff_note'] : null;
 
     $_SESSION['staff_flash'] = Reservation::updateStatus($pdo, $id, $status, $staffNote)
-        ? "Reservation #{$id} updated to " . ucfirst($status) . '.'
-        : 'Could not update reservation status.';
+        ? "Reservación #{$id} actualizada correctamente."
+        : 'No se pudo actualizar el estado de la reservación.';
 
     $returnFilter = strtolower(trim((string) ($_POST['return_filter'] ?? '')));
     $redirect = in_array($returnFilter, Reservation::VALID_STATUSES, true) ? '/staff?status=' . urlencode($returnFilter) : '/staff';
@@ -692,8 +738,8 @@ if ($path === '/staff/inquiries/status' && $method === 'POST') {
     $id = (int) ($_POST['inquiry_id'] ?? 0);
     $status = strtolower(trim((string) ($_POST['status'] ?? '')));
     $_SESSION['staff_flash'] = Inquiry::updateStatus($pdo, $id, $status)
-        ? "Inquiry #{$id} updated."
-        : 'Could not update inquiry.';
+        ? "Consulta #{$id} actualizada correctamente."
+        : 'No se pudo actualizar la consulta.';
     header('Location: /staff', true, 303);
     exit;
 }
@@ -702,19 +748,49 @@ if ($path === '/staff/menu/update' && $method === 'POST') {
     StaffAuth::requireLogin();
     if (!Csrf::verify($_POST['csrf_token'] ?? null)) {
         http_response_code(403);
-        exit('Invalid CSRF token.');
+        exit('Token CSRF inválido.');
     }
     $id = (int) ($_POST['item_id'] ?? 0);
     $price = (string) ($_POST['price_usd'] ?? '');
+    $priceAlt = isset($_POST['price_usd_alt']) ? (string) $_POST['price_usd_alt'] : null;
+    $portion = isset($_POST['portion_label']) ? (string) $_POST['portion_label'] : null;
     $desc = (string) ($_POST['description'] ?? '');
     $elab = (string) ($_POST['elaboration'] ?? '');
     $avail = !empty($_POST['is_available']);
     $feat = !empty($_POST['is_featured']);
 
-    $_SESSION['staff_flash'] = Menu::updateItem($pdo, $id, $price, $avail, $feat, $desc, $elab)
-        ? "Menu item #{$id} updated."
-        : 'Invalid price format. Use numbers like 15.00.';
-    header('Location: /staff', true, 303);
+    $_SESSION['staff_flash'] = Menu::updateItem($pdo, $id, $price, $avail, $feat, $desc, $elab, $priceAlt, $portion)
+        ? "Platillo/bebida #{$id} actualizado correctamente."
+        : 'Formato de precio inválido. Usa números como 15.00.';
+    header('Location: /staff#menu-admin-heading', true, 303);
+    exit;
+}
+
+if ($path === '/staff/menu/create' && $method === 'POST') {
+    StaffAuth::requireLogin();
+    if (!Csrf::verify($_POST['csrf_token'] ?? null)) {
+        http_response_code(403);
+        exit('Token CSRF inválido.');
+    }
+    $newId = Menu::createItem($pdo, $_POST);
+    $_SESSION['staff_flash'] = $newId !== false
+        ? "Nuevo platillo/bebida #{$newId} agregado al menú."
+        : 'No se pudo agregar el ítem. Verifica categoría, nombre y precio en US$ (ej. 12.50).';
+    header('Location: /staff#menu-admin-heading', true, 303);
+    exit;
+}
+
+if ($path === '/staff/menu/delete' && $method === 'POST') {
+    StaffAuth::requireLogin();
+    if (!Csrf::verify($_POST['csrf_token'] ?? null)) {
+        http_response_code(403);
+        exit('Token CSRF inválido.');
+    }
+    $id = (int) ($_POST['item_id'] ?? 0);
+    $_SESSION['staff_flash'] = Menu::deleteItem($pdo, $id)
+        ? "Platillo/bebida #{$id} eliminado del menú."
+        : 'No se pudo eliminar el ítem.';
+    header('Location: /staff#menu-admin-heading', true, 303);
     exit;
 }
 
@@ -731,8 +807,8 @@ if ($path === '/staff/timeline/save' && $method === 'POST') {
     $desc = (string) ($_POST['description'] ?? '');
 
     $_SESSION['staff_flash'] = Timeline::save($pdo, $id, $year, $title, $desc, $sort)
-        ? 'Timeline milestone saved.'
-        : 'All timeline fields are required.';
+        ? 'Hito histórico guardado correctamente.'
+        : 'Todos los campos de la línea de tiempo son obligatorios.';
     header('Location: /staff', true, 303);
     exit;
 }

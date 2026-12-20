@@ -1,0 +1,60 @@
+# Restaurante El Zaguán
+
+> Family-owned restaurant in Granada, Nicaragua (established 2001), located on Av. la Sirena on the east side of Granada Cathedral. Specializes in charcoal-grilled steaks, Nicaraguan churrasco, house-made chorizo, fresh seafood, and traditional Nicaraguan cuisine.
+
+## Verified Restaurant Facts
+
+- **Name:** Restaurante El Zaguán
+- **Established:** 2001
+- **Location:** Av. la Sirena, east side of Granada Cathedral, Granada, Nicaragua (steps from Parque Central Colón)
+- **Coordinates:** 11.9296264, -85.9526062
+- **Hours:** Daily, 12:00 PM – 9:00 PM (12:00 – 21:00) for lunch and dinner
+- **Phones:** +505 2552-2522 / +505 8886-6099
+- **WhatsApp (Takeaway & Local Delivery):** +505 8886-6099 (https://api.whatsapp.com/send?phone=50588866099)
+- **Currency & Payments:** The official currency is the Nicaraguan córdoba (C$ / NIO), and US dollars (US$) are also accepted. Change may be given in córdobas at the official Banco Central de Nicaragua (BCN) exchange rate of 36.6243 (C$ 36.6243 per US$ 1). International cards are accepted, as well as prepayment to gift a dinner to family members.
+- **Menu Pricing Note:** Listed prices reflect the 2026-12-02 catalog sync and are pending final dine-in menu verification against the selected dine-in menu photograph; confirm current dine-in and takeaway/delivery prices directly with staff.
+- **Reservations Policy:** Submitting the online reservation form sends a table request (not an instant booking). Reservations are confirmed only after restaurant staff review and accept the request. Table reservations are separate from WhatsApp takeaway and delivery orders.
+- **Dietary & Allergen Note:** The kitchen specializes in grilled meats and Nicaraguan classics alongside select salads, starters, and sides. Confirm vegetarian, vegan, gluten-free, ingredient, substitution, and allergen-safety details directly with staff before ordering.
+- **Group Dining & Private Events:** Request availability via `/private-events/` with preferred date, estimated guest count, and occasion. Seating capacity, deposit requirements, and group policies are confirmed directly by staff.
+
+## Primary Pages
+
+- [Home](https://elzaguangranada.com/): Overview of Restaurante El Zaguán near Granada Cathedral, signature dishes, story timeline, and online table request form.
+- [Our Menu](https://elzaguangranada.com/menu/): Full 10-category menu catalog (62 dishes), currency/dietary FAQs, and links to individual dish detail pages.
+- [Steaks & The Art of the Grill](https://elzaguangranada.com/steaks-and-grill/): Nicaraguan churrasco, Churrasco Maya 8 oz, Filete Jalapeño 8 oz, and sharing options (Parrillada, Chorizo El Zaguán 1 Libra).
+- [Drinks & Desserts](https://elzaguangranada.com/drinks-and-desserts/): Traditional Nicaraguan desserts (Tres Leches, Flan de Coco, Buñuelos), natural fruit drinks, brewed coffee, and espresso.
+- [Location & Contact](https://elzaguangranada.com/contact/): Address, hours, walking directions from Central Park, Google Maps & Waze links, phone/WhatsApp details, and contact form.
+- [Private Dining & Events](https://elzaguangranada.com/private-events/): Group dining inquiry form and coordination details.
+- [Catering Services](https://elzaguangranada.com/catering/): Off-site catering inquiries in Granada, Nicaragua.
+- [Our Story](https://elzaguangranada.com/our-story/): Family restaurant history since 2001, including the 2003 INTUR expansion plan notice in La Gaceta No. 188, international press mentions (2011–2016), and 2026–2027 SICCS / Granada Best in Travel 2027 milestones.
+- [Dining in Granada, Nicaragua](https://elzaguangranada.com/granada/): Historic center context beside Granada Cathedral.
+- [Guest Reviews](https://elzaguangranada.com/guest-reviews/): Selected English reviews and links to Tripadvisor and Google Maps.
+
+## Journal & Local Guides
+
+- [Journal Index](https://elzaguangranada.com/journal/): Editorial articles on Nicaraguan gastronomy, grilled meats, and Granada travel.
+- [Where to Eat in Granada, Nicaragua: A Practical Dining Guide](https://elzaguangranada.com/journal/dining-guide-granada-nicaragua/): Published by Restaurante El Zaguán; practical dining options by area (Central Park, Granada Cathedral, Calle La Calzada), occasion, and budget, distinguishing regional Nicaraguan specialties from dishes served at El Zaguán, with context from INTUR's Granada gastronomy guide.
+
+## Featured Dish Pages
+
+- [Churrasco 8 oz](https://elzaguangranada.com/menu/churrasco/): Classic 8 oz Nicaraguan grilled churrasco cut.
+- [Churrasco Maya 8 oz](https://elzaguangranada.com/menu/churrasco-maya-8onz/): 8 oz grilled churrasco paired with house-made chorizo and traditional accompaniments.
+- [Parrillada](https://elzaguangranada.com/menu/parrillada/): Mixed-grill platter prepared to order for sharing.
+- [Chorizo El Zaguán (1 Libra)](https://elzaguangranada.com/menu/chorizo-el-zaguan-1-libra/): One pound of house-seasoned grilled chorizo for the table.
+- [Filete Jalapeño 8 oz](https://elzaguangranada.com/menu/filete-jalapeno-8onz/): Beef tenderloin finished with jalapeño sauce, oven-broiled plantain, and potato.
+- [Vigorón Granadino](https://elzaguangranada.com/menu/vigoron-granadino/): Steamed yuca, crisp chicharrón, and cabbage curtido.
+- [Fresh Ceviche](https://elzaguangranada.com/menu/ceviche/): Citrus-cured seafood with avocado, red onion, and sweet corn.
+
+## Official Profiles & Primary Sources
+
+- [Google Maps Place Card](https://www.google.com/maps/place/Restaurante+El+Zagu%C3%A1n/@11.9296264,-85.9551811,17z/data=!3m1!4b1!4m6!3m5!1s0x8f740cef6c717b99:0x5761aa588816c8d5!8m2!3d11.9296264!4d-85.9526062!16s%2Fg%2F11c0phhbzd)
+- [Tripadvisor Listing](https://www.tripadvisor.com/Restaurant_Review-g580113-d1148320-Reviews-Restaurante_El_Zaguan-Granada_Granada_Department.html)
+- [Instagram (@elzaguan_granada)](https://www.instagram.com/elzaguan_granada/)
+- [Facebook (ElZaguanNic)](https://www.facebook.com/ElZaguanNic)
+- [La Gaceta No. 188 (Oct 6, 2003, p. 8) — INTUR Expansion Plan Notice (Spanish PDF)](https://sajurin.enriquebolanos.org/docs/Gaceta%20No.%20188%20lunes%2006%20de%20Octubre%20de%202003.pdf#page=8)
+- [INTUR Granada Gastronomy Guide](https://www.mapanicaragua.com/gastronomia-de-granada/)
+
+## Technical Discovery
+
+- [XML Sitemap](https://elzaguangranada.com/sitemap.xml)
+- [Robots Policy](https://elzaguangranada.com/robots.txt)

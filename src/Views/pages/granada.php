@@ -29,11 +29,8 @@ $mapsUrl = $siteConfig['google_maps_url'] ?? ReviewsData::GOOGLE_MAPS_PLACE_URL;
 
   <section class="granada-band">
     <div class="granada-band-photo">
-      <picture>
-        <source srcset="https://elzaguangranada.com/assets/media/authentic/ta-courtyard-arches-1200w.webp" type="image/webp">
-        <img src="https://elzaguangranada.com/assets/media/authentic/ta-courtyard-arches-1200w.jpg"
-             alt="Colonial courtyard with arches and wooden tables at Restaurante El Zaguán in Granada, Nicaragua" width="1200" height="1600">
-      </picture>
+      <img src="<?= Html::e(Html::asset('/assets/media/hero-el-zaguan-facade.jpg')) ?>"
+           alt="Colonial facade of Restaurante El Zaguán in Granada, Nicaragua" width="1600" height="900">
     </div>
     <div class="granada-band-copy">
       <p class="kicker kicker-light">Beside the Cathedral</p>
@@ -66,8 +63,9 @@ $mapsUrl = $siteConfig['google_maps_url'] ?? ReviewsData::GOOGLE_MAPS_PLACE_URL;
         <p>
           As visitors explore Granada’s colonial plazas, cathedral, and lakefront,
           Restaurante El Zaguán welcomes travelers beside the Cathedral with traditional
-          Nicaraguan cuisine and charcoal-grilled steaks—certified under the regional
-          <strong>SICCS</strong> standard by SITCA and CATA Centroamérica.
+          Nicaraguan cuisine and charcoal-grilled steaks—currently in the process of
+          obtaining the regional <strong>SICCS</strong> certification from SITCA and
+          CATA Centroamérica.
         </p>
         <a class="line-link" href="<?= Html::safeHref(PressData::BEST_IN_TRAVEL_URL) ?>" target="_blank" rel="noopener noreferrer">Best in Travel Magazine <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a>
       </div>

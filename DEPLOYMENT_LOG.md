@@ -1041,3 +1041,60 @@
 
 ### Verification & Deployment
 - Verified `php -l`, committed locally, and uploaded via SFTP.
+
+
+## 2026-12-20 — PDF Menu Replacement, Dedicated Beverages Page, Spanish Staff Dashboard & Full Photo Refresh
+
+### User Requests Documented
+1. **Reemplazo completo del menú desde el PDF** (`src/Data/MenuCatalogData.php`, `src/Database/Schema.php`, `src/Models/Menu.php`):
+   - Eliminado todo el catálogo anterior de Tripadvisor para evitar conflictos y sincronizado con el nuevo menú oficial del PDF (versión `2026-12-20-pdf-v3`).
+   - Omitidos todos los ítems sin precio (`$0000` o `$` en blanco): *Fettuccine Carbonara*, *Refresco Cacao*, *Refresco Coyolito*, aguas Luna y Evian, *Jack Daniel's*, vinos blancos/tintos sin precio, *Rosé Wines*, *Aperol* y *Marie Brizard Blue Curacao*.
+   - Corregidos errores tipográficos (*Carpaccio*, *Ensalada Tabulé*, *Churrasco Maya*, *Cola de Langosta*, *Micheladas*, *Toña Ultra*, *Absolut*, *Baileys*, *Brandy Torres*, *Cappuccino*, *Espresso*, *Latte*, *Mythos*, etc.).
+   - Mantenido todo el sitio y descripciones en **inglés**, conservando los nombres de platillos y bebidas en **español**.
+   - **Comida y postres (`/menu/`):** 9 categorías, 56 platillos (*Appetizers, Salads, Soups, Veal Steaks & Grill, Chicken, Pork, Seafood and Fish, Fettuccine, Desserts*).
+   - **Bebidas y bar (`/beverages/`):** 13 categorías, 106 ítems (*Beverages, Coffee, National Beer, Foreign Beers, Seltzers, Flor de Caña Shots, Tequila Shots, Vodka Shots, Whisky, White Wines & Sparkling, Red Wines, Cocktails, Appetizers and Digestifs*).
+
+2. **Precio dual legal (USD principal + Córdobas) e iconos dietéticos** (`src/Support/Html.php`, `public/assets/css/styles.css`):
+   - Añadida tasa oficial BCN `USD_TO_NIO_RATE = 36.6243`.
+   - `Html::renderDualPrice()` muestra `US$` destacado y el equivalente en córdobas (`C$`) más pequeño debajo, con soporte para rangos (`8oz & 16oz`, `8oz & 12oz`) y variantes copa/jarra (sangrías).
+   - `Html::renderDietaryIcons()` y `Html::renderDietaryLegend()` con los 4 iconos SVG oficiales: **Without Wheat**, **Dairy-Free**, **Vegetarian** y **Vegan**.
+
+3. **Nueva página de Bebidas y logos de Flor de Caña** (`src/Views/pages/beverages.php`, `public/assets/brand/`, `public/index.php`):
+   - Creada ruta dedicada `/beverages/`, agregada al header, menú móvil, footer y `sitemap.xml`.
+   - Redirección `301` desde `/drinks-and-desserts/` hacia `/beverages/`.
+   - Creados logos vectoriales `public/assets/brand/flor-de-cana-logo.svg` y `public/assets/brand/flor-de-cana-seltzer-logo.svg`.
+   - Incluido el recuadro de sabores de *Flor de Caña Premium Seltzer* y el aviso legal `+18 El consumo excesivo de este producto perjudica la salud.`.
+
+4. **Dashboard del personal en español con alta y baja de menú** (`src/Views/staff_dashboard.php`, `src/Views/staff_login.php`, `src/Models/Menu.php`, `public/index.php`):
+   - Traducidos completamente al español el panel del personal, login, estados, filtros y mensajes `staff_flash`.
+   - Agregadas funciones `Menu::createItem()` (`POST /staff/menu/create`) y `Menu::deleteItem()` (`POST /staff/menu/delete`) con formulario completo para crear platillos/bebidas y botón **Eliminar** con confirmación.
+   - `Menu::updateItem()` ampliado para editar segundo precio US$ y etiqueta de porción.
+
+5. **Eliminación de todas las fotos anteriores y nueva galería auténtica** (`public/assets/media/`):
+   - Eliminadas por completo `public/assets/media/authentic/` y `public/assets/media/generated/`.
+   - **Hero principal mejorado:** `hero-el-zaguan-facade.jpg` (fachada colonial de El Zaguán mejorada en nitidez, iluminación de atardecer y extensión horizontal 16:9).
+   - **Fotos únicas instaladas (18 en total, sin duplicados ni texto incrustado):**
+     - `hero-el-zaguan-facade.jpg` → Hero principal (`/`), `/granada/` y `JournalData.php`.
+     - `chorizo-el-zaguan-cenital.jpg` → Home (destacada) y `/menu/chorizo-el-zaguan/`.
+     - `corte-res-romero.jpg` → Home, `/steaks-and-grill/`, `/menu/cowboy/` y `/menu/churrasco/`.
+     - `carpaccio-de-salmon.jpg` → Home y `/menu/carpaccio-de-salmon/`.
+     - `parrilla-en-vivo.jpg` → Home (banda Granada/Parrilla) y `/menu/filete-zaguan/`.
+     - `parrillada-humo.jpg` → `/menu/parrillada/` y `/menu/brocheta-el-bramadero/`.
+     - `parrilla-llamas.jpg` → `/menu/filete-a-la-pimienta/` y `JournalData.php` (*The Art of Grilling*).
+     - `corte-parrilla-fuego.jpg` → `/menu/filete-don-bernardo/`.
+     - `pincho-de-pollo-satay.jpg` → `/menu/pincho-de-pollo-satay/`.
+     - `ceviche.jpg` → `/menu/ceviche/`.
+     - `sopa-de-tomate.jpg` → `/menu/sopa-de-tomate-el-zaguan/`.
+     - `sopa-de-tomate-crutones.jpg` → disponible en `public/assets/media/` (detalle de crutones y parmesano).
+     - `nacatamales.jpg` → `/menu/nacatamales/`.
+     - `pio-v.jpg` → `/menu/pio-v/`.
+     - `margarita-maracuya.jpg` → `/beverages/` (sección cócteles) y `/menu/margarita-maracuya/`.
+     - `refresco-natural-pitahaya.jpg` → `/beverages/` (sección bebidas) y `/menu/refrescos-naturales/`.
+     - `tomates-asados-hierbas.jpg` → `JournalData.php` (*Traditional Nicaraguan Food*).
+     - `chorizo-chimichurri.jpg` → disponible en `public/assets/media/`.
+   - **Omitidas intencionalmente:** fotos duplicadas (segunda toma de *Pío V* y *Carpaccio de Salmón*), foto con perillas de horno visibles y fotos con texto promocional incrustado (*«Una combinación deliciosa…»* y *«Sabores con Historia»*).
+
+### Verification
+- `php -l` sin errores en todos los archivos PHP modificados/creados.
+- SQLite migrado a `2026-12-20-pdf-v3`: 9 categorías de comida (56 ítems), 13 categorías de bebidas (106 ítems), 0 precios vacíos/cero, y **16/16** rutas de imagen de platillos verificadas en disco (`[OK]`).
+- Probado CRUD completo en el panel (`createItem` → `updateItem` → `deleteItem`).

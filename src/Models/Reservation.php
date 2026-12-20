@@ -39,30 +39,36 @@ final class Reservation
             $errors['guest_name'] = 'Please enter your full name (at least 2 characters).';
         }
 
-        $contactRaw = trim((string) ($input['contact_value'] ?? ''));
-        $contactType = '';
-        $contactNormalized = '';
+        $emailRaw = trim((string) ($input['contact_email'] ?? ''));
+        $phoneRaw = trim((string) ($input['contact_phone'] ?? ''));
+        $emailNormalized = '';
+        $phoneNormalized = '';
 
-        if ($contactRaw === '') {
-            $errors['contact_value'] = 'Please provide a phone number or email address.';
-        } elseif (str_contains($contactRaw, '@')) {
-            $email = filter_var($contactRaw, FILTER_VALIDATE_EMAIL);
-            if ($email === false || mb_strlen($email) > 160) {
-                $errors['contact_value'] = 'Please enter a valid email address.';
-            } else {
-                $contactType = 'email';
-                $contactNormalized = strtolower($email);
-            }
+        if ($emailRaw === '') {
+            $errors['contact_email'] = 'Please enter your email address.';
         } else {
-            $cleanedPhone = preg_replace('/[^\d+\-\s()]/', '', $contactRaw) ?? '';
-            $digitsOnly = preg_replace('/\D/', '', $cleanedPhone) ?? '';
-            if (strlen($digitsOnly) < 7 || strlen($digitsOnly) > 15) {
-                $errors['contact_value'] = 'Please enter a valid phone number (7 to 15 digits) or email address.';
+            $email = filter_var($emailRaw, FILTER_VALIDATE_EMAIL);
+            if ($email === false || mb_strlen($email) > 160) {
+                $errors['contact_email'] = 'Please enter a valid email address.';
             } else {
-                $contactType = 'phone';
-                $contactNormalized = mb_substr(preg_replace('/\s+/', ' ', trim($cleanedPhone)) ?? '', 0, 40);
+                $emailNormalized = strtolower($email);
             }
         }
+
+        if ($phoneRaw === '') {
+            $errors['contact_phone'] = 'Please enter your phone number.';
+        } else {
+            $cleanedPhone = preg_replace('/[^\d+\-\s()]/', '', $phoneRaw) ?? '';
+            $digitsOnly = preg_replace('/\D/', '', $cleanedPhone) ?? '';
+            if (strlen($digitsOnly) < 7 || strlen($digitsOnly) > 15) {
+                $errors['contact_phone'] = 'Please enter a valid phone number (7 to 15 digits).';
+            } else {
+                $phoneNormalized = mb_substr(preg_replace('/\s+/', ' ', trim($cleanedPhone)) ?? '', 0, 40);
+            }
+        }
+
+        $contactType = 'both';
+        $contactNormalized = mb_substr(trim($emailNormalized . ' · ' . $phoneNormalized), 0, 220);
 
         $tz = new DateTimeZone('America/Managua');
         $now = new DateTimeImmutable('now', $tz);
@@ -105,6 +111,8 @@ final class Reservation
                 'guest_name' => $guestName,
                 'contact_value' => $contactNormalized,
                 'contact_type' => $contactType,
+                'contact_email' => $emailNormalized,
+                'contact_phone' => $phoneNormalized,
                 'requested_date' => $dateStr,
                 'requested_time' => $timeStr,
                 'party_size' => $partySize,
@@ -119,13 +127,15 @@ final class Reservation
     public static function create(PDO $pdo, array $data): int
     {
         $stmt = $pdo->prepare(
-            'INSERT INTO reservations (guest_name, contact_value, contact_type, requested_date, requested_time, party_size, notes, status)
-             VALUES (:guest_name, :contact_value, :contact_type, :requested_date, :requested_time, :party_size, :notes, :status)'
+            'INSERT INTO reservations (guest_name, contact_value, contact_type, contact_email, contact_phone, requested_date, requested_time, party_size, notes, status)
+             VALUES (:guest_name, :contact_value, :contact_type, :contact_email, :contact_phone, :requested_date, :requested_time, :party_size, :notes, :status)'
         );
         $stmt->execute([
             ':guest_name' => $data['guest_name'],
             ':contact_value' => $data['contact_value'],
             ':contact_type' => $data['contact_type'],
+            ':contact_email' => $data['contact_email'],
+            ':contact_phone' => $data['contact_phone'],
             ':requested_date' => $data['requested_date'],
             ':requested_time' => $data['requested_time'],
             ':party_size' => $data['party_size'],
@@ -143,7 +153,7 @@ final class Reservation
     {
         if ($statusFilter !== null && in_array($statusFilter, self::VALID_STATUSES, true)) {
             $stmt = $pdo->prepare(
-                'SELECT id, guest_name, contact_value, contact_type, requested_date, requested_time, party_size, notes, status, staff_note, created_at
+                'SELECT id, guest_name, contact_value, contact_type, contact_email, contact_phone, requested_date, requested_time, party_size, notes, status, staff_note, created_at
                  FROM reservations
                  WHERE status = :status
                  ORDER BY requested_date ASC, requested_time ASC, id DESC
@@ -154,7 +164,7 @@ final class Reservation
         }
 
         $stmt = $pdo->query(
-            'SELECT id, guest_name, contact_value, contact_type, requested_date, requested_time, party_size, notes, status, staff_note, created_at
+            'SELECT id, guest_name, contact_value, contact_type, contact_email, contact_phone, requested_date, requested_time, party_size, notes, status, staff_note, created_at
              FROM reservations
              ORDER BY
                CASE status WHEN \'pending\' THEN 0 WHEN \'confirmed\' THEN 1 ELSE 2 END,

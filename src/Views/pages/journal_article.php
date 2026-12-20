@@ -35,6 +35,16 @@ require dirname(__DIR__) . '/partials/header.php';
     <?php foreach ($article['sections'] as $sec): ?>
       <h2><?= Html::e((string) $sec['heading']) ?></h2>
       <p><?= Html::e((string) $sec['body']) ?></p>
+      <?php if (!empty($sec['links']) && is_array($sec['links'])): ?>
+        <p style="display:flex; flex-wrap:wrap; gap: 16px; margin-top: 10px;">
+          <?php foreach ($sec['links'] as $lnk): ?>
+            <?php $isExt = str_starts_with((string) $lnk['url'], 'https://') && !str_starts_with((string) $lnk['url'], 'https://elzaguangranada.com'); ?>
+            <a class="line-link" href="<?= Html::safeHref((string) $lnk['url']) ?>"<?= $isExt ? ' target="_blank" rel="noopener noreferrer"' : '' ?>>
+              <?= Html::e((string) $lnk['label']) ?> <i data-lucide="<?= $isExt ? 'arrow-up-right' : 'arrow-right' ?>" class="icon" aria-hidden="true"></i>
+            </a>
+          <?php endforeach; ?>
+        </p>
+      <?php endif; ?>
     <?php endforeach; ?>
 
     <div style="margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line); display: flex; gap: 18px; flex-wrap: wrap;">

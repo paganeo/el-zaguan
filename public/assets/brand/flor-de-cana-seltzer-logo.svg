@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 110" role="img" aria-label="Flor de Caña Premium Seltzer">
+  <title>Flor de Caña Premium Seltzer</title>
+  <!-- Left mountain peak arc -->
+  <path d="M22 36 C56 12, 126 12, 160 36" fill="none" stroke="#162F4A" stroke-width="2" stroke-linecap="round"/>
+  <path d="M58 31 L78 18 L92 23 L102 16 L118 25 L132 31" fill="none" stroke="#162F4A" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- Left Flor de Caña script lockup -->
+  <text x="92" y="64" text-anchor="middle" font-family="'Brush Script MT', 'Segoe Script', 'Apple Chancery', Georgia, serif" font-style="italic" font-weight="700" font-size="40" fill="#162F4A">Flor</text>
+  <text x="58" y="88" text-anchor="middle" font-family="'Brush Script MT', 'Segoe Script', 'Apple Chancery', Georgia, serif" font-style="italic" font-weight="700" font-size="25" fill="#162F4A">de</text>
+  <text x="119" y="86" text-anchor="middle" font-family="'Brush Script MT', 'Segoe Script', 'Apple Chancery', Georgia, serif" font-style="italic" font-weight="700" font-size="38" fill="#162F4A">Caña</text>
+  <!-- Subtle divider -->
+  <line x1="184" y1="24" x2="184" y2="86" stroke="#162F4A" stroke-width="1.2" opacity="0.35"/>
+  <!-- Right PREMIUM SELTZER text -->
+  <text x="206" y="48" font-family="'Inter', Arial, sans-serif" font-size="22" font-weight="400" letter-spacing="4.8" fill="#162F4A">PREMIUM</text>
+  <text x="206" y="76" font-family="'Inter', Arial, sans-serif" font-size="22" font-weight="600" letter-spacing="4.8" fill="#162F4A">SELTZER</text>
+</svg>

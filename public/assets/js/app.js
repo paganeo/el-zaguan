@@ -103,4 +103,43 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     });
   }
+
+  // GA4 / dataLayer measurement events (menu views, directions, phone, WhatsApp, received reservations)
+  var trackEvent = function (name, params) {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', name, params || {});
+    }
+  };
+
+  var path = window.location.pathname || '/';
+  if (path === '/menu/' || path === '/menu') {
+    trackEvent('menu_view', { menu_page_type: 'full_menu', page_path: path });
+  } else if (path.indexOf('/menu/') === 0) {
+    trackEvent('menu_view', { menu_page_type: 'dish_detail', page_path: path });
+  }
+
+  var receivedAlert = document.querySelector('[data-reservation-received-id]');
+  if (receivedAlert) {
+    var reqId = parseInt(receivedAlert.getAttribute('data-reservation-received-id') || '0', 10);
+    if (reqId > 0) {
+      trackEvent('reservation_request_received', { request_id: reqId, page_path: path });
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    var link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!link) { return; }
+    var href = link.getAttribute('href') || '';
+    if (href.indexOf('tel:') === 0) {
+      trackEvent('phone_call_click', { phone_number: href.replace('tel:', ''), page_path: path });
+    } else if (href.indexOf('api.whatsapp.com') !== -1 || href.indexOf('wa.me/') !== -1) {
+      trackEvent('whatsapp_click', { link_url: href, page_path: path });
+    } else if (href.indexOf('google.com/maps') !== -1) {
+      trackEvent('directions_click', { provider: 'google_maps', page_path: path });
+    } else if (href.indexOf('waze.com') !== -1) {
+      trackEvent('directions_click', { provider: 'waze', page_path: path });
+    } else if (href.indexOf('#directions') !== -1) {
+      trackEvent('directions_click', { provider: 'onsite_directions', page_path: path });
+    }
+  });
 });

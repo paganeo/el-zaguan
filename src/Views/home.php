@@ -24,7 +24,7 @@ $isHeroPage = true;
 require __DIR__ . '/partials/header.php';
 
 $whatsappUrl = Html::whatsappOrderUrl();
-$mapsUrl = $siteConfig['google_maps_url'] ?? 'https://www.google.com/maps/search/?api=1&query=11.93132936%2C-85.953472';
+$mapsUrl = $siteConfig['google_maps_url'] ?? ReviewsData::GOOGLE_MAPS_PLACE_URL;
 $tripadvisorUrl = $siteConfig['tripadvisor_url'] ?? 'https://www.tripadvisor.es/Restaurant_Review-g580113-d1148320-Reviews-Restaurante_El_Zaguan-Granada_Granada_Department.html';
 $phone1 = $siteConfig['phone_primary'] ?? '+505 2552-2522';
 $phone2 = $siteConfig['phone_secondary'] ?? '+505 8886-6099';
@@ -43,12 +43,12 @@ $pressMentions = PressData::mentions();
       <p class="eyebrow">Granada, Nicaragua · Since 2001</p>
       <h1>Where Nicaragua <em>Meets the Grill.</em></h1>
       <p class="hero-copy">
-        An authentic dining experience in the heart of Granada, celebrating grilled meats,
-        local flavors and warm hospitality since 2001.
+        Located on Av. la Sirena on the east side of Granada Cathedral in Granada, Nicaragua, Restaurante El Zaguán has served charcoal-grilled steaks, Nicaraguan churrasco, house-made chorizo, seafood, and traditional Nicaraguan dishes since 2001.
       </p>
       <div class="hero-actions">
         <a class="button button-light" href="https://elzaguangranada.com/menu/">Explore Our Menu <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
-        <a class="button button-outline-light" href="#ez-reserve-modal" data-open-reserve>Reserve a Table</a>
+        <a class="button button-outline-light" href="#reservations" data-open-reserve>Request a Table</a>
+        <a class="button button-outline-light" href="https://elzaguangranada.com/contact/#directions">Get Directions</a>
       </div>
       <div class="hero-meta-strip">
         <span>Av. la Sirena · Beside Granada Cathedral</span>
@@ -57,13 +57,10 @@ $pressMentions = PressData::mentions();
       </div>
     </div>
     <div class="hero-photo-col">
-      <picture>
-        <source srcset="<?= Html::e(Html::asset('/assets/media/generated/hero-grill-cooking.webp')) ?>" type="image/webp">
-        <img src="<?= Html::e(Html::asset('/assets/media/generated/hero-grill-cooking.jpg')) ?>"
-             alt="Thick-cut beef steaks and Nicaraguan chorizo searing over glowing charcoal embers on the parrilla grill"
-             width="1200" height="675">
-      </picture>
-      <div class="hero-photo-caption">Over the Coals · Parrilla &amp; Tradition</div>
+      <img src="<?= Html::e(Html::asset('/assets/media/hero-el-zaguan-facade.jpg')) ?>"
+           alt="Colonial facade of Restaurante El Zaguán on Av. la Sirena in Granada, Nicaragua"
+           width="1408" height="768">
+      <div class="hero-photo-caption">Av. la Sirena · Granada, Nicaragua</div>
     </div>
   </section>
 
@@ -76,14 +73,13 @@ $pressMentions = PressData::mentions();
         <h2>A family table shaped by fire and Nicaraguan tradition.</h2>
       </div>
       <div class="intro-prose">
+        <h3 style="font-size: 22px; margin-bottom: 8px;">Where can I eat near Granada Cathedral in Granada, Nicaragua?</h3>
         <p>
-          Set on the east side of Granada Cathedral, Restaurante El Zaguán has been part
-          of Granada’s dining life since 2001. Our kitchen brings together charcoal-grilled
-          steaks, house-made chorizo, seafood, and classic Nicaraguan plates.
+          Restaurante El Zaguán is located on Av. la Sirena on the east side of Granada Cathedral in Granada, Nicaragua, steps from Central Park. Join us daily from 12:00 PM to 9:00 PM, <a class="inline-link" href="https://elzaguangranada.com/contact/#directions">view directions</a>, or <a class="inline-link" href="#reservations">request a table online</a>.
         </p>
+        <h3 style="font-size: 22px; margin-top: 20px; margin-bottom: 8px;">What kind of food does El Zaguán serve?</h3>
         <p>
-          Whether you join us for an unhurried dinner in the historic center or order
-          for takeaway and local delivery via WhatsApp, every dish reflects honest craftsmanship.
+          We specialize in charcoal-grilled steaks, Nicaraguan churrasco, house-made chorizo, fresh seafood, and traditional Nicaraguan plates prepared to order. Browse our full <a class="inline-link" href="https://elzaguangranada.com/menu/">menu and prices</a> or order takeaway and local delivery via WhatsApp.
         </p>
         <a class="line-link" href="https://elzaguangranada.com/our-story/">Read Our Story <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
       </div>
@@ -98,58 +94,48 @@ $pressMentions = PressData::mentions();
         <h2 style="margin-top: 18px;">Dishes straight from the pass.</h2>
       </div>
       <p class="lead">
-        A closer look at our plated specialties. Authentic kitchen photography is presented
-        alongside clearly marked placeholders where additional dish shoots are scheduled.
+        Verified photographs of dishes plated in our kitchen in Granada, Nicaragua.
       </p>
     </div>
 
     <div class="food-magazine-grid">
       <figure class="food-feature-card">
         <div class="food-img-wrap">
-          <picture>
-            <source srcset="https://elzaguangranada.com/assets/media/authentic/ta-churrasco-maya-1200w.webp" type="image/webp">
-            <img src="https://elzaguangranada.com/assets/media/authentic/ta-churrasco-maya-1200w.jpg"
-                 alt="Grilled Churrasco Maya steak served with house chorizo and sides at Restaurante El Zaguán"
-                 loading="lazy" width="960" height="643">
-          </picture>
+          <img src="<?= Html::e(Html::asset('/assets/media/chorizo-el-zaguan-cenital.jpg')) ?>"
+               alt="Chorizo El Zaguán served with homemade chimichurri sauce and toasted bread"
+               loading="lazy" width="1500" height="1000">
         </div>
         <figcaption class="food-caption">
-          <span class="food-caption-cat">Steaks &amp; Grilled Meats</span>
-          <h3><a href="https://elzaguangranada.com/menu/churrasco-maya-8onz/">Churrasco Maya 8 oz <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a></h3>
-          <p>Grilled churrasco cut paired with house-made chorizo and traditional sides.</p>
+          <span class="food-caption-cat">Appetizers &amp; Grill</span>
+          <h3><a href="<?= Html::e(Html::url('/menu/chorizo-el-zaguan')) ?>">Chorizo El Zaguán <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a></h3>
+          <p>Homemade grilled chorizo sausages served with chimichurri sauce and toasted bread.</p>
         </figcaption>
       </figure>
 
       <div class="food-support-stack">
         <figure class="food-support-card">
           <div class="food-img-wrap">
-            <picture>
-              <source srcset="https://elzaguangranada.com/assets/media/authentic/ta-filete-jalapeno-800w.webp" type="image/webp">
-              <img src="https://elzaguangranada.com/assets/media/authentic/ta-filete-jalapeno-800w.jpg"
-                   alt="Filete Jalapeño beef tenderloin served with oven-broiled plantain and potato at Restaurante El Zaguán"
-                   loading="lazy" width="800" height="600">
-            </picture>
+            <img src="<?= Html::e(Html::asset('/assets/media/corte-res-romero.jpg')) ?>"
+                 alt="Grilled steak with fresh rosemary, roasted potato, and ripe plantain at Restaurante El Zaguán"
+                 loading="lazy" width="1080" height="1920">
           </div>
           <figcaption class="food-caption">
-            <span class="food-caption-cat">Signature Tenderloin</span>
-            <h3><a href="https://elzaguangranada.com/menu/filete-jalapeno-8onz/">Filete Jalapeño 8 oz <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a></h3>
-            <p>Beef fillet finished with jalapeño sauce, oven-broiled plantain, and potato.</p>
+            <span class="food-caption-cat">Steaks &amp; Grill</span>
+            <h3><a href="<?= Html::e(Html::url('/menu/churrasco')) ?>">Churrasco &amp; Grilled Cuts <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a></h3>
+            <p>Char-grilled steaks paired with roasted potato and ripe plantains in their skin.</p>
           </figcaption>
         </figure>
 
         <figure class="food-support-card">
           <div class="food-img-wrap">
-            <picture>
-              <source srcset="https://elzaguangranada.com/assets/media/authentic/ta-ceviche-800w.webp" type="image/webp">
-              <img src="https://elzaguangranada.com/assets/media/authentic/ta-ceviche-800w.jpg"
-                   alt="Fresh citrus-cured ceviche with avocado, red onion, and corn at Restaurante El Zaguán"
-                   loading="lazy" width="800" height="1067">
-            </picture>
+            <img src="<?= Html::e(Html::asset('/assets/media/carpaccio-de-salmon.jpg')) ?>"
+                 alt="Carpaccio de Salmón with capers, olives, red onion, and pitahaya dressing"
+                 loading="lazy" width="1080" height="1080">
           </div>
           <figcaption class="food-caption">
-            <span class="food-caption-cat">Starters &amp; Seafood</span>
-            <h3><a href="https://elzaguangranada.com/menu/ceviche/">Fresh Ceviche <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a></h3>
-            <p>Citrus-cured seafood with avocado, red onion, and sweet corn.</p>
+            <span class="food-caption-cat">Appetizers &amp; Seafood</span>
+            <h3><a href="<?= Html::e(Html::url('/menu/carpaccio-de-salmon')) ?>">Carpaccio de Salmón <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a></h3>
+            <p>Salmon with lime slush, capers, black olives, parmesan, and pitahaya dressing.</p>
           </figcaption>
         </figure>
       </div>
@@ -215,7 +201,7 @@ $pressMentions = PressData::mentions();
       <article>
         <span>03</span>
         <h3>Coastal &amp; Local Balance</h3>
-        <p>Fresh Costa Brava Corvina, citrus-cured ceviche, and Vigorón Granadino complement the richness of the grill.</p>
+        <p>Corvina en Papillote, grilled salmon, citrus-cured ceviche, and Vigorón Granadino complement the richness of the grill.</p>
       </article>
     </div>
   </section>
@@ -237,14 +223,17 @@ $pressMentions = PressData::mentions();
         <article class="menu-preview-row">
           <span class="menu-preview-cat"><?= Html::e((string) $item['category_name']) ?></span>
           <div>
-            <h3><a href="https://elzaguangranada.com/menu/<?= Html::e((string) $item['slug']) ?>/"><?= Html::e((string) $item['name']) ?></a></h3>
+            <h3>
+              <a href="<?= Html::e(Html::url('/menu/' . (string) $item['slug'])) ?>"><?= Html::e((string) $item['name']) ?></a>
+              <?= Html::renderDietaryIcons((string) ($item['dietary_tags'] ?? '')) ?>
+            </h3>
             <?php if ((string) $item['description'] !== ''): ?>
               <p><?= Html::e((string) $item['description']) ?></p>
             <?php endif; ?>
           </div>
           <span class="menu-preview-price">
-            <a href="https://elzaguangranada.com/menu/<?= Html::e((string) $item['slug']) ?>/">
-              <?= (string) $item['price_usd'] !== '' ? 'US$ ' . Html::e((string) $item['price_usd']) : 'View →' ?>
+            <a href="<?= Html::e(Html::url('/menu/' . (string) $item['slug'])) ?>">
+              <?= Html::renderDualPrice((string) $item['price_usd'], (string) ($item['price_usd_alt'] ?? ''), (string) ($item['portion_label'] ?? '')) ?>
             </a>
           </span>
         </article>
@@ -252,21 +241,18 @@ $pressMentions = PressData::mentions();
     </div>
 
     <div class="hero-actions">
-      <a class="button button-dark" href="https://elzaguangranada.com/menu/">View Complete Menu <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
+      <a class="button button-dark" href="<?= Html::e(Html::url('/menu')) ?>">View Complete Menu <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
       <a class="button button-copper" href="<?= Html::safeHref($whatsappUrl) ?>" target="_blank" rel="noopener noreferrer">Order via WhatsApp <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a>
-      <a class="line-link" href="https://elzaguangranada.com/drinks-and-desserts/">Drinks &amp; Desserts <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
+      <a class="line-link" href="<?= Html::e(Html::url('/beverages')) ?>">Beverages &amp; Bar <i data-lucide="arrow-right" class="icon" aria-hidden="true"></i></a>
     </div>
   </section>
 
   <!-- 8. Dining in Granada -->
   <section class="granada-band" id="granada">
     <div class="granada-band-photo">
-      <picture>
-        <source srcset="https://elzaguangranada.com/assets/media/authentic/granada-cathedral-landmark-1200w.webp" type="image/webp">
-        <img src="https://elzaguangranada.com/assets/media/authentic/granada-cathedral-landmark-1200w.jpg"
-             alt="Granada Cathedral in the historic center of Granada, Nicaragua"
-             loading="lazy" width="1200" height="800">
-      </picture>
+      <img src="<?= Html::e(Html::asset('/assets/media/parrilla-en-vivo.jpg')) ?>"
+           alt="Live charcoal grill at Restaurante El Zaguán with steaks, chorizo, corn, and potatoes"
+           loading="lazy" width="1080" height="1920">
     </div>
     <div class="granada-band-copy">
       <div class="section-label section-label--light"><span>06</span> Dining in Granada</div>
@@ -389,7 +375,7 @@ $pressMentions = PressData::mentions();
 
       <div class="reservations-form-wrap">
         <?php if ($reservationSubmitted): ?>
-          <div class="alert alert-success" role="status">
+          <div class="alert alert-success" role="status" data-reservation-received-id="<?= (int) $reservationId ?>">
             <strong>Reservation request received (#<?= (int) $reservationId ?>).</strong>
             <p>Our host team will review your request and contact you to confirm availability.</p>
           </div>
@@ -399,7 +385,7 @@ $pressMentions = PressData::mentions();
           <div class="alert alert-error" role="alert"><?= Html::e($rateLimitError) ?></div>
         <?php endif; ?>
 
-        <form method="post" action="https://elzaguangranada.com/reservations#reservations" class="res-form" novalidate>
+        <form method="post" action="/reservations#reservations" class="res-form" novalidate>
           <input type="hidden" name="csrf_token" value="<?= Html::e($csrfToken) ?>">
           <input type="hidden" name="form_rendered_at" value="<?= (int) $formRenderedAt ?>">
 
@@ -418,14 +404,26 @@ $pressMentions = PressData::mentions();
             <?php endif; ?>
           </div>
 
-          <div class="form-row">
-            <label for="contact_value">Phone Number or Email *</label>
-            <input type="text" id="contact_value" name="contact_value" required maxlength="160"
-                   placeholder="+505 8888 0000 or name@example.com"
-                   value="<?= Html::e($formOld['contact_value'] ?? '') ?>">
-            <?php if (!empty($formErrors['contact_value'])): ?>
-              <span class="field-error"><?= Html::e($formErrors['contact_value']) ?></span>
-            <?php endif; ?>
+          <div class="form-split">
+            <div class="form-row">
+              <label for="contact_email">Email Address *</label>
+              <input type="email" id="contact_email" name="contact_email" required maxlength="160" autocomplete="email"
+                     placeholder="name@example.com"
+                     value="<?= Html::e($formOld['contact_email'] ?? '') ?>">
+              <?php if (!empty($formErrors['contact_email'])): ?>
+                <span class="field-error"><?= Html::e($formErrors['contact_email']) ?></span>
+              <?php endif; ?>
+            </div>
+
+            <div class="form-row">
+              <label for="contact_phone">Phone Number *</label>
+              <input type="tel" id="contact_phone" name="contact_phone" required maxlength="40" autocomplete="tel"
+                     placeholder="+505 8888 0000"
+                     value="<?= Html::e($formOld['contact_phone'] ?? '') ?>">
+              <?php if (!empty($formErrors['contact_phone'])): ?>
+                <span class="field-error"><?= Html::e($formErrors['contact_phone']) ?></span>
+              <?php endif; ?>
+            </div>
           </div>
 
           <div class="form-split">

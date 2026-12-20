@@ -622,3 +622,393 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--font-display); font-weight: 400; 
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
+
+
+/* === PDF Menu: Dual Price (USD + C$), Dietary Icons & Beverages Page === */
+.dual-price {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.dual-price-usd {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.dual-price-unit {
+  font-family: var(--font-sans, sans-serif);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--muted);
+}
+.dual-price-nio {
+  font-family: var(--font-sans, sans-serif);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.page-hero-lead .dual-price {
+  align-items: flex-start;
+}
+
+.menu-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+  padding: 14px 20px;
+  background: #ECEAE4;
+  border-radius: 6px;
+}
+.menu-sides-note {
+  margin: 0;
+  font-size: 12.5px;
+  color: #4A453E;
+}
+.menu-footer-note {
+  margin-top: 48px;
+  padding: 18px 22px;
+  background: #ECEAE4;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dietary-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+.dietary-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #2B2824;
+}
+.dietary-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  vertical-align: middle;
+}
+.dietary-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #2B2824;
+  line-height: 0;
+}
+.dietary-icon--vegetarian,
+.dietary-icon--vegan {
+  color: #2A5B36;
+}
+
+.tag-portion {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: #4A453E;
+  background: rgba(255,255,255,0.65);
+}
+.tag-fdc {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #162F4A;
+  color: #FFFFFF;
+}
+.menu-tab--accent {
+  border-color: #162F4A;
+  color: #162F4A;
+}
+.menu-tab--accent:hover {
+  background: #162F4A;
+  color: #FFFFFF;
+}
+
+/* Beverages Editorial 2-Column Sheet */
+.bev-sheet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px 64px;
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .bev-sheet-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+.bev-column {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+.bev-block h2 {
+  font-size: 28px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--ink);
+}
+.bev-subgroup-title {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  color: var(--copper, #8C5332);
+  margin: 18px 0 8px;
+}
+.bev-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.bev-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.bev-item-name {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.bev-item-name a:hover {
+  text-decoration: underline;
+}
+.bev-item-desc {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.bev-item-price .dual-price-usd {
+  font-size: 18px;
+}
+.bev-item-price .dual-price-nio {
+  font-size: 11px;
+}
+
+.fdc-brand-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 10px;
+  margin-bottom: 8px;
+  border-bottom: 2px solid #162F4A;
+}
+.fdc-logo {
+  max-width: 220px;
+  height: auto;
+  display: block;
+}
+.fdc-shots-badge {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #162F4A;
+  padding-bottom: 6px;
+}
+.bev-block--seltzer {
+  background: #F8FAFC;
+  border: 1px solid #D9E2EC;
+  border-radius: 10px;
+  padding: 20px;
+}
+.fdc-seltzer-header {
+  margin-bottom: 12px;
+}
+.fdc-seltzer-logo {
+  max-width: 270px;
+  height: auto;
+  display: block;
+}
+.fdc-seltzer-box {
+  border: 1.5px dashed #162F4A;
+  border-radius: 8px;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  background: #FFFFFF;
+}
+.fdc-seltzer-flavors {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #1E293B;
+}
+
+.bev-divider {
+  margin: 56px 0;
+  border-top: 2px solid var(--line);
+}
+.bev-legal-notice {
+  margin-top: 48px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12.5px;
+  color: #4A453E;
+  background: #FAF9F6;
+}
+.age-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 999px;
+  border: 1.5px solid #2A5B36;
+  color: #2A5B36;
+  font-weight: 800;
+  font-size: 11px;
+}
+
+/* === Staff Dashboard: Add/Delete Menu Item & Spanish Controls === */
+.staff-add-item-card {
+  margin-bottom: 24px;
+  padding: 20px 22px;
+}
+.staff-add-item-card h3 {
+  margin: 0 0 14px;
+  font-size: 20px;
+}
+.staff-create-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 16px;
+}
+@media (max-width: 900px) {
+  .staff-create-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .staff-create-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.staff-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.staff-field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #3E3A34;
+}
+.staff-field input[type="text"],
+.staff-field select {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 13px;
+  background: #FFFFFF;
+}
+.staff-field--wide {
+  grid-column: span 2;
+}
+.staff-field--full {
+  grid-column: 1 / -1;
+}
+@media (max-width: 600px) {
+  .staff-field--wide {
+    grid-column: span 1;
+  }
+}
+.staff-checks-row {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  padding-top: 4px;
+}
+.staff-checks-row label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.staff-checks-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #3E3A34;
+}
+.staff-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.button-danger {
+  background: #9B2C2C;
+  color: #FFFFFF;
+  border-color: #9B2C2C;
+}
+.button-danger:hover {
+  background: #7B1E1E;
+  border-color: #7B1E1E;
+}
+
+/* Featured cocktail photo on /beverages/ */
+.bev-feature-photo {
+  margin: 0 0 18px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #FAF9F6;
+}
+.bev-feature-photo img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  object-position: center 42%;
+  display: block;
+}
+.bev-feature-photo figcaption {
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #4A453E;
+}
