@@ -93,7 +93,7 @@ $renderDrinkList = static function (array $cat): void {
           <section class="bev-block" id="cat-coffee">
             <h2><?= Html::e((string) $bySlug['coffee']['name']) ?></h2>
             <figure class="bev-feature-photo">
-              <video class="ez-loop-video" autoplay muted loop playsinline preload="metadata"
+              <video class="ez-loop-video ez-loop-video--coffee" autoplay muted loop playsinline preload="metadata"
                      poster="<?= Html::e(Html::asset('/assets/media/cafe-latte.jpg')) ?>"
                      aria-label="Espresso bar at Restaurante El Zaguán">
                 <source src="<?= Html::e(Html::asset('/assets/media/videos/cafe-espresso.webm')) ?>" type="video/webm">
