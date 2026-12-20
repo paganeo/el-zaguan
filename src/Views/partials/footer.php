@@ -20,7 +20,7 @@ $phone2 = $siteConfig['phone_secondary'] ?? '+505 8886-6099';
   <div class="footer-grid">
     <div class="footer-brand-col">
       <a class="brand footer-brand" href="<?= Html::e(Html::url('/')) ?>" aria-label="Restaurante El Zaguán, home">
-        <img class="brand-logo footer-brand-logo" src="<?= Html::e(Html::asset('/assets/brand/el-zaguan-logo-horizontal.svg')) ?>" alt="El Zaguán — De las brasas al plato" width="210" height="66">
+        <img class="brand-logo footer-brand-logo" src="<?= Html::e(Html::asset('/assets/brand/el-zaguan-logo-horizontal.svg')) ?>" alt="El Zaguán — De las brasas al plato" width="290" height="74">
       </a>
       <p class="footer-tagline">
         Family-owned steakhouse and Nicaraguan kitchen beside Granada Cathedral since 2001.

@@ -1247,18 +1247,21 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--font-display); font-weight: 400; 
 
 /* === Horizontal Header & Footer Logo Sizing === */
 .site-header .brand-logo {
-  height: 54px;
+  height: 60px;
   width: auto;
+  max-width: 100%;
 }
 .footer-brand-logo {
-  height: 68px;
+  height: 75px;
   width: auto;
+  max-width: 100%;
 }
 @media (max-width: 720px) {
   .site-header .brand-logo {
-    height: 44px;
+    height: 49px;
+    max-width: calc(100vw - 88px);
   }
   .footer-brand-logo {
-    height: 58px;
+    height: 64px;
   }
 }
