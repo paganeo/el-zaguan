@@ -1424,5 +1424,5 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--font-display); font-weight: 400; 
 }
 
 .ez-loop-video--coffee {
-  object-position: center 24%;
+  object-position: center center;
 }
