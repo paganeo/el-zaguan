@@ -143,3 +143,33 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 });
+
+// Show floating WhatsApp button once user scrolls to 75% of the page
+(function () {
+  var initFab = function () {
+    var fab = document.getElementById('ez-whatsapp-fab');
+    if (!fab) { return; }
+
+    var update = function () {
+      var doc = document.documentElement;
+      var scrollTop = window.pageYOffset || doc.scrollTop || 0;
+      var scrollable = Math.max(doc.scrollHeight - window.innerHeight, 0);
+      var progress = scrollable > 0 ? scrollTop / scrollable : 0;
+      if (progress >= 0.75) {
+        fab.classList.add('is-visible');
+      } else {
+        fab.classList.remove('is-visible');
+      }
+    };
+
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    update();
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initFab);
+  } else {
+    initFab();
+  }
+})();

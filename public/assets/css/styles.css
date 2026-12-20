@@ -1196,3 +1196,51 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--font-display); font-weight: 400; 
   letter-spacing: 0.02em;
   color: rgba(243, 239, 230, 0.82);
 }
+
+/* === Floating WhatsApp Button (appears at 75% scroll) === */
+.ez-whatsapp-fab {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 950;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25D366;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 24px rgba(18, 140, 72, 0.38);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(18px) scale(0.88);
+  transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.22, 0.9, 0.35, 1), visibility 0.32s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.ez-whatsapp-fab.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+.ez-whatsapp-fab:hover,
+.ez-whatsapp-fab:focus-visible {
+  background: #1EBE5D;
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 14px 28px rgba(18, 140, 72, 0.46);
+}
+@media (max-width: 600px) {
+  .ez-whatsapp-fab {
+    right: 16px;
+    bottom: 16px;
+    width: 52px;
+    height: 52px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ez-whatsapp-fab {
+    transition: none;
+    transform: none;
+  }
+}
