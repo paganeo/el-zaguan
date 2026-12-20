@@ -4,30 +4,22 @@ document.addEventListener('DOMContentLoaded', function () {
     window.lucide.createIcons();
   }
 
-  // Editorial intro preloader animation (runs once per session, skipped if reduced motion)
+  // Closing-doors intro preloader animation (runs on every page load so guests see the full sequence)
   var preloader = document.getElementById('ez-preloader');
   if (preloader) {
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var alreadySeen = false;
-    try {
-      alreadySeen = window.sessionStorage.getItem('ez_intro_seen') === '1';
-    } catch (e) {}
-
-    if (reduced || alreadySeen) {
+    if (reduced) {
       preloader.classList.add('is-dismissed');
       setTimeout(function () {
         preloader.remove();
       }, 50);
     } else {
-      try {
-        window.sessionStorage.setItem('ez_intro_seen', '1');
-      } catch (e) {}
       setTimeout(function () {
         preloader.classList.add('is-leaving');
         setTimeout(function () {
           preloader.remove();
-        }, 820);
-      }, 2400);
+        }, 850);
+      }, 2850);
     }
   }
 
