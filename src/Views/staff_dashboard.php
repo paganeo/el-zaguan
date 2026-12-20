@@ -44,15 +44,13 @@ $translateInquiryType = static fn (string $t): string => $inquiryTypeLabels[$t] 
 ?>
 <main class="staff-shell">
   <header class="staff-topbar">
-    <a class="brand" href="<?= Html::e(Html::url('/')) ?>">
-      <span class="brand-mark">Z</span>
-      <span class="brand-name">El Zaguán</span>
-      <span class="brand-place">Panel del Personal</span>
+    <a class="brand" href="<?= Html::e(Html::url('/')) ?>" aria-label="Restaurante El Zaguán">
+      <img class="brand-logo staff-brand-logo" src="<?= Html::e(Html::asset('/assets/brand/el-zaguan-logo-horizontal-dark.svg')) ?>" alt="El Zaguán — De las brasas al plato" width="215" height="55">
     </a>
     <div class="staff-user-actions">
       <?php if ($isReadOnly): ?>
-        <span class="staff-greeting">Acceso a reservaciones</span>
-        <a class="button button-dark button-sm" href="<?= Html::e(Html::url('/staff/login')) ?>">Iniciar sesión</a>
+        <span class="staff-greeting">Acceso solo a reservaciones</span>
+        <a class="button button-copper button-sm" href="<?= Html::e(Html::url('/staff/login')) ?>">Iniciar sesión para editar menú</a>
       <?php else: ?>
         <span class="staff-greeting">Sesión iniciada como <strong><?= Html::e($staffName) ?></strong></span>
         <form method="post" action="/staff/logout">
@@ -62,6 +60,21 @@ $translateInquiryType = static fn (string $t): string => $inquiryTypeLabels[$t] 
       <?php endif; ?>
     </div>
   </header>
+
+  <?php if (!$isReadOnly): ?>
+    <?php
+    $totalMenuCount = 0;
+    foreach ($menuCategories as $mc) {
+        $totalMenuCount += count($mc['items']);
+    }
+    ?>
+    <nav class="staff-quick-nav" aria-label="Secciones del panel">
+      <a class="staff-quick-link" href="#res-heading">Reservaciones (<?= count($reservations) ?>)</a>
+      <a class="staff-quick-link" href="#inq-heading">Consultas (<?= count($inquiries) ?>)</a>
+      <a class="staff-quick-link staff-quick-link--accent" href="#menu-admin-heading">Menú y Precios (<?= $totalMenuCount ?>)</a>
+      <a class="staff-quick-link" href="#timeline-admin-heading">Línea de Tiempo</a>
+    </nav>
+  <?php endif; ?>
 
   <?php if (!empty($flashMessage)): ?>
     <div class="alert alert-success" role="status"><?= Html::e($flashMessage) ?></div>
@@ -203,6 +216,7 @@ $translateInquiryType = static fn (string $t): string => $inquiryTypeLabels[$t] 
         <p class="kicker">Catálogo de Base de Datos · Tipo de cambio oficial C$ 36.6243</p>
         <h2 id="menu-admin-heading">Menú y Bebidas (Agregar, Editar y Eliminar)</h2>
       </div>
+      <input type="search" id="staff-menu-search" class="staff-menu-search" placeholder="Buscar platillo o bebida..." aria-label="Buscar platillo o bebida">
     </div>
 
     <!-- Formulario para agregar nuevo platillo o bebida -->
@@ -295,10 +309,10 @@ $translateInquiryType = static fn (string $t): string => $inquiryTypeLabels[$t] 
             <th>Editar precio (US$), porción, descripción y estado</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody id="staff-menu-tbody">
           <?php foreach ($menuCategories as $cat): ?>
             <?php foreach ($cat['items'] as $item): ?>
-              <tr>
+              <tr data-search="<?= Html::e(mb_strtolower((string) $cat['name'] . ' ' . (string) $item['name'])) ?>">
                 <td>
                   <?= Html::e((string) $cat['name']) ?>
                   <br><small style="color:var(--muted);"><?= ($cat['section_group'] ?? 'food') === 'beverage' ? 'Bebida' : 'Comida' ?></small>

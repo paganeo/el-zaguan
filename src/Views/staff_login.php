@@ -13,10 +13,8 @@ use App\Support\Html;
 ?>
 <main class="staff-shell">
   <header class="staff-topbar">
-    <a class="brand" href="<?= Html::e(Html::url('/')) ?>">
-      <span class="brand-mark">Z</span>
-      <span class="brand-name">El Zaguán</span>
-      <span class="brand-place">Panel del Personal</span>
+    <a class="brand" href="<?= Html::e(Html::url('/')) ?>" aria-label="Restaurante El Zaguán">
+      <img class="brand-logo staff-brand-logo" src="<?= Html::e(Html::asset('/assets/brand/el-zaguan-logo-horizontal-dark.svg')) ?>" alt="El Zaguán — De las brasas al plato" width="215" height="55">
     </a>
     <a class="line-link" href="<?= Html::e(Html::url('/')) ?>"><i data-lucide="arrow-left" class="icon" aria-hidden="true"></i> Volver al sitio público</a>
   </header>

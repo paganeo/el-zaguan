@@ -1265,3 +1265,49 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--font-display); font-weight: 400; 
     height: 64px;
   }
 }
+
+/* === Staff Dashboard Logo, Quick Nav & Menu Search === */
+.staff-brand-logo {
+  height: 54px;
+  width: auto;
+  animation: none !important;
+}
+.staff-quick-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 28px;
+}
+.staff-quick-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: #FFFFFF;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.staff-quick-link:hover {
+  background: #ECEAE4;
+}
+.staff-quick-link--accent {
+  background: #8C5332;
+  border-color: #8C5332;
+  color: #FFFFFF;
+}
+.staff-quick-link--accent:hover {
+  background: #734327;
+  border-color: #734327;
+}
+.staff-menu-search {
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 13.5px;
+  min-width: 240px;
+  background: #FFFFFF;
+}

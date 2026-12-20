@@ -165,3 +165,25 @@ document.addEventListener('DOMContentLoaded', function () {
     initFab();
   }
 })();
+
+// Live search filter inside staff dashboard menu table
+(function () {
+  var initStaffSearch = function () {
+    var input = document.getElementById('staff-menu-search');
+    var tbody = document.getElementById('staff-menu-tbody');
+    if (!input || !tbody) { return; }
+    var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+    input.addEventListener('input', function () {
+      var q = input.value.trim().toLowerCase();
+      rows.forEach(function (row) {
+        var hay = row.getAttribute('data-search') || '';
+        row.style.display = (q === '' || hay.indexOf(q) !== -1) ? '' : 'none';
+      });
+    });
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initStaffSearch);
+  } else {
+    initStaffSearch();
+  }
+})();

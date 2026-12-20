@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 120" role="img" aria-label="Restaurante El Zaguán — De las brasas al plato">
+  <title>Restaurante El Zaguán — De las brasas al plato</title>
+  <defs>
+    <linearGradient id="ezHorizWoodD" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#BA5E2A"/>
+      <stop offset="50%" stop-color="#A64B1F"/>
+      <stop offset="100%" stop-color="#9A431B"/>
+    </linearGradient>
+    <radialGradient id="ezHorizEmberD" cx="50%" cy="62%" r="55%">
+      <stop offset="0%" stop-color="#FF7A2F"/>
+      <stop offset="45%" stop-color="#C83416"/>
+      <stop offset="100%" stop-color="#5C160C"/>
+    </radialGradient>
+    <clipPath id="ezHorizArchD">
+      <path d="M56 106 V48 C56 19, 73 6, 90 6 C107 6, 121 19, 121 48 V106 Z"/>
+    </clipPath>
+    <clipPath id="ezHorizMedalD">
+      <ellipse cx="47" cy="70" rx="28" ry="19"/>
+    </clipPath>
+  </defs>
+
+  <g>
+    <path d="M51 106 V48 C51 18, 69 5, 88 6 V106 Z" fill="#B5B2AC"/>
+    <g clip-path="url(#ezHorizArchD)">
+      <rect x="56" y="4" width="66" height="104" fill="url(#ezHorizWoodD)"/>
+      <rect x="70" y="4" width="2.2" height="104" fill="#FFFFFF"/>
+      <rect x="87" y="4" width="2.6" height="104" fill="#FFFFFF"/>
+      <rect x="105" y="4" width="2.2" height="104" fill="#FFFFFF"/>
+      <path d="M90 106 V75 C90 63, 97 58, 105 58 C113 58, 119 63, 119 75 V106" fill="none" stroke="#FFFFFF" stroke-width="1.6"/>
+      <g transform="translate(113,86)">
+        <ellipse cx="0" cy="0" rx="2.3" ry="5.5" fill="none" stroke="#191714" stroke-width="1.1"/>
+        <circle cx="0" cy="0" r="1.1" fill="#191714"/>
+      </g>
+      <g fill="#191714">
+        <circle cx="63" cy="27" r="1.8"/><circle cx="78" cy="27" r="1.8"/><circle cx="96" cy="27" r="1.8"/><circle cx="113" cy="27" r="1.8"/>
+        <circle cx="63" cy="49" r="1.8"/><circle cx="78" cy="49" r="1.8"/><circle cx="96" cy="49" r="1.8"/><circle cx="113" cy="49" r="1.8"/>
+        <circle cx="63" cy="72" r="1.8"/><circle cx="78" cy="72" r="1.8"/><circle cx="96" cy="72" r="1.8"/><circle cx="113" cy="72" r="1.8"/>
+        <circle cx="63" cy="95" r="1.8"/><circle cx="78" cy="95" r="1.8"/><circle cx="96" cy="95" r="1.8"/><circle cx="113" cy="95" r="1.8"/>
+      </g>
+    </g>
+    <rect x="16" y="106" width="107" height="5.5" rx="1" fill="#191714"/>
+    <ellipse cx="47" cy="70" rx="28" ry="19" fill="#FFFFFF" stroke="#191714" stroke-width="1.2"/>
+    <g clip-path="url(#ezHorizMedalD)">
+      <path d="M38 60 C36.5 56, 39.5 54, 38 51" fill="none" stroke="#8C8984" stroke-width="1" stroke-linecap="round" opacity="0.5"/>
+      <path d="M47 59 C48.5 55, 45.5 53, 47 50" fill="none" stroke="#8C8984" stroke-width="1" stroke-linecap="round" opacity="0.5"/>
+      <path d="M56 60 C54.5 56, 57.5 54, 56 51" fill="none" stroke="#8C8984" stroke-width="1" stroke-linecap="round" opacity="0.5"/>
+      <ellipse cx="37" cy="63" rx="3.4" ry="2.2" fill="#1E1B18"/>
+      <ellipse cx="43.5" cy="62" rx="3.8" ry="2.3" fill="#1E1B18"/>
+      <ellipse cx="50.5" cy="62" rx="3.8" ry="2.3" fill="#1E1B18"/>
+      <ellipse cx="57" cy="63" rx="3.4" ry="2.2" fill="#1E1B18"/>
+      <rect x="27" y="65.5" width="40" height="2.2" fill="#1E1B18"/>
+      <path d="M29 67.5 H65 L63.5 74 H30.5 Z" fill="#FFFFFF" stroke="#1E1B18" stroke-width="0.9"/>
+      <path d="M30 74 H64 C62.5 81, 56 85, 47 85 C38 85, 31.5 81, 30 74 Z" fill="url(#ezHorizEmberD)"/>
+    </g>
+  </g>
+
+  <text x="142" y="66" font-family="'Brush Script MT', 'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="700" font-size="52" fill="#191714" letter-spacing="0.4">El Zaguán</text>
+  <text x="146" y="96" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="600" font-size="21" fill="#191714" letter-spacing="0.45">De las brasas al plato</text>
+</svg>
