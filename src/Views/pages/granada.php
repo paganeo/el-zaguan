@@ -73,19 +73,19 @@ $mapsUrl = $siteConfig['google_maps_url'] ?? ReviewsData::GOOGLE_MAPS_PLACE_URL;
   </section>
 
   <section class="editorial-section">
-    <div class="grill-pillars" style="border-top-color: var(--line); margin-top: 0;">
-      <article style="border-right-color: var(--line);">
-        <span style="color: var(--copper);">01</span>
+    <div class="grill-pillars" style="margin-top: 0;">
+      <article>
+        <span>01</span>
         <h3>Colonial Heritage</h3>
         <p>Explore the plazas, historic churches, and architecture of Granada’s central district before or after your meal.</p>
       </article>
-      <article style="border-right-color: var(--line);">
-        <span style="color: var(--copper);">02</span>
+      <article>
+        <span>02</span>
         <h3>Nicaraguan Food Culture</h3>
         <p>Experience staples like Vigorón Granadino, house chorizo, churrasco, and Pío V in a family-run dining room.</p>
       </article>
       <article>
-        <span style="color: var(--copper);">03</span>
+        <span>03</span>
         <h3>Easy to Reach</h3>
         <p>Find us directly on Av. la Sirena on the east side of Granada Cathedral, or order local delivery via WhatsApp.</p>
       </article>

@@ -1311,3 +1311,83 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--font-display); font-weight: 400; 
   min-width: 240px;
   background: #FFFFFF;
 }
+
+/* === Site-Wide Contrast Guards (Light vs Dark Sections) === */
+
+/* Light sections reusing .grill-pillars (Home reviews, Granada highlights, etc.) */
+.editorial-section:not(.editorial-section--dark) .grill-pillars {
+  border-top-color: var(--line);
+}
+.editorial-section:not(.editorial-section--dark) .grill-pillars article {
+  border-right-color: var(--line);
+  border-bottom-color: var(--line);
+}
+.editorial-section:not(.editorial-section--dark) .grill-pillars span {
+  color: var(--copper);
+}
+.editorial-section:not(.editorial-section--dark) .grill-pillars h3 {
+  color: var(--ink);
+}
+.editorial-section:not(.editorial-section--dark) .grill-pillars p {
+  color: #3E3A34;
+}
+.editorial-section:not(.editorial-section--dark) .grill-pillars p strong {
+  color: var(--ink);
+}
+@media (max-width: 720px) {
+  .editorial-section:not(.editorial-section--dark) .grill-pillars article {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 28px 0;
+  }
+}
+
+/* Dark sections: ensure prices, icons, links, and metadata are always readable */
+.editorial-section--dark .dual-price-usd,
+.editorial-section--dark .menu-item-price,
+.page-hero .dual-price-usd {
+  color: var(--paper);
+}
+.editorial-section--dark .dual-price-nio,
+.page-hero .dual-price-nio {
+  color: rgba(243, 239, 230, 0.78);
+}
+.editorial-section--dark .dietary-icon,
+.page-hero .dietary-icon {
+  color: var(--paper);
+}
+.editorial-section--dark .dietary-icon--vegetarian,
+.editorial-section--dark .dietary-icon--vegan,
+.page-hero .dietary-icon--vegetarian,
+.page-hero .dietary-icon--vegan {
+  color: #8FD19E;
+}
+.editorial-section--dark .menu-item-row p,
+.editorial-section--dark .menu-category-header p {
+  color: rgba(243, 239, 230, 0.78);
+}
+.editorial-section--dark .menu-item-row,
+.editorial-section--dark .menu-category-header {
+  border-color: var(--white-line);
+}
+.editorial-section--dark .line-link,
+.page-hero .line-link,
+.story-band .line-link,
+.granada-band .line-link {
+  color: var(--copper-light);
+}
+
+/* Ensure review summary & author always render in crisp dark charcoal */
+.review-summary {
+  color: #3E3A34 !important;
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 0 0 16px;
+}
+.review-author {
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted) !important;
+  margin: 0;
+}

@@ -282,15 +282,13 @@ $pressMentions = PressData::mentions();
       </div>
     </div>
 
-    <div class="grill-pillars" style="border-top-color: var(--line); margin-top: 0;">
+    <div class="grill-pillars" style="margin-top: 0;">
       <?php foreach (array_slice($tripadvisorReviews, 0, 3) as $rev): ?>
-        <article style="border-right-color: var(--line);">
-          <span style="color: var(--copper); font-size: 11px; letter-spacing: .16em; text-transform: uppercase;"><?= Html::e($rev['date']) ?> · <?= Html::e($rev['rating']) ?></span>
+        <article>
+          <span><?= Html::e($rev['date']) ?> · <?= Html::e($rev['rating']) ?></span>
           <h3 style="font-size: 28px; margin: 18px 0 12px;"><?= Html::e($rev['title']) ?></h3>
-          <p style="color: #4A453E; font-size: 14px; margin-bottom: 16px;">“<?= Html::e($rev['summary']) ?>”</p>
-          <p style="font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);">
-            <strong><?= Html::e($rev['author']) ?></strong>
-          </p>
+          <p class="review-summary">“<?= Html::e($rev['summary']) ?>”</p>
+          <p class="review-author"><strong><?= Html::e($rev['author']) ?></strong></p>
         </article>
       <?php endforeach; ?>
     </div>
