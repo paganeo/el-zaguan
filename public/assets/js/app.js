@@ -26,8 +26,8 @@ document.addEventListener('DOMContentLoaded', function () {
         preloader.classList.add('is-leaving');
         setTimeout(function () {
           preloader.remove();
-        }, 780);
-      }, 1450);
+        }, 820);
+      }, 2400);
     }
   }
 

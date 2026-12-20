@@ -75,17 +75,97 @@ $showPreloader = !str_starts_with($currentPath, '/staff');
   <div class="ez-curtain ez-curtain--top"></div>
   <div class="ez-curtain ez-curtain--bottom"></div>
   <div class="ez-preloader-inner">
-    <svg class="ez-sig" viewBox="0 0 420 140" fill="none">
-      <path d="M74 34 C86 24, 95 31, 86 41 C77 50, 56 49, 49 62 C44 71, 56 76, 67 74 C52 79, 34 88, 35 103 C36 115, 56 117, 74 106 C84 100, 91 90, 96 81" stroke="#F3EFE6" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M96 81 C106 66, 121 40, 118 29 C116 22, 108 27, 104 42 C99 61, 95 92, 101 104 C105 111, 115 107, 123 94" stroke="#F3EFE6" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M148 41 C156 32, 174 33, 194 37 C207 40, 222 33, 226 27 C215 36, 173 84, 152 103 C144 110, 138 103, 146 95 C158 84, 184 96, 203 108 C219 118, 227 125, 221 130 C215 135, 204 128, 207 116 C210 105, 222 92, 232 82" stroke="#F3EFE6" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M254 78 C242 75, 230 85, 229 97 C228 107, 236 111, 245 104 C251 99, 255 88, 257 79 C256 91, 255 104, 261 107 C266 109, 272 102, 277 93" stroke="#F3EFE6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M298 79 C287 76, 276 86, 275 97 C274 106, 282 109, 290 102 C296 97, 299 87, 301 79 C299 95, 298 117, 290 128 C284 136, 274 136, 272 128 C270 120, 281 110, 297 101 C305 96, 310 91, 314 84" stroke="#F3EFE6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M314 84 C312 95, 311 106, 317 107 C324 108, 331 96, 335 83 C333 95, 333 106, 339 107 C344 108, 349 101, 354 92" stroke="#F3EFE6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M374 79 C363 76, 352 86, 351 97 C350 107, 358 110, 366 103 C371 98, 375 88, 377 79 C376 92, 375 104, 381 107 C385 108, 390 101, 394 92" stroke="#F3EFE6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M372 64 L383 54" stroke="#C98F63" stroke-width="4.2" stroke-linecap="round"/>
-      <path d="M394 92 C395 85, 397 79, 399 77 C398 86, 395 100, 394 107 C398 95, 405 80, 411 79 C415 79, 413 94, 411 103 C410 108, 415 108, 419 102" stroke="#F3EFE6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
+    <div class="ez-door-stage">
+      <svg class="ez-door-logo" viewBox="0 0 260 220" fill="none" role="img" aria-label="Restaurante El Zaguán">
+        <defs>
+          <linearGradient id="ezPreWood" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#BA5E2A"/>
+            <stop offset="50%" stop-color="#A64B1F"/>
+            <stop offset="100%" stop-color="#943E18"/>
+          </linearGradient>
+          <radialGradient id="ezPreEmber" cx="50%" cy="62%" r="55%">
+            <stop offset="0%" stop-color="#FF8C3B"/>
+            <stop offset="48%" stop-color="#C83416"/>
+            <stop offset="100%" stop-color="#5C160C"/>
+          </radialGradient>
+          <clipPath id="ezPreArch">
+            <path d="M104 186 V92 C104 42, 134 18, 162 18 C190 18, 214 42, 214 92 V186 Z"/>
+          </clipPath>
+          <clipPath id="ezPreMedal">
+            <ellipse cx="92" cy="126" rx="44" ry="30"/>
+          </clipPath>
+        </defs>
+
+        <!-- Subtle glowing hearth light behind doors while they close -->
+        <ellipse class="ez-pre-hearth" cx="159" cy="124" rx="58" ry="74" fill="#C98F63" opacity="0.22"/>
+
+        <!-- Offset arch shadow frame -->
+        <path class="ez-pre-frame" d="M97 186 V92 C97 40, 128 16, 158 18 V186 Z" fill="#8C8984"/>
+
+        <!-- Doors clipped to the colonial arch -->
+        <g clip-path="url(#ezPreArch)">
+          <!-- Left Door Leaf (swings shut from left hinge) -->
+          <g class="ez-door-leaf ez-door-leaf--left">
+            <rect x="104" y="16" width="55" height="172" fill="url(#ezPreWood)"/>
+            <rect x="128" y="16" width="3.2" height="172" fill="#F3EFE6"/>
+            <circle cx="116" cy="56" r="2.6" fill="#191714"/>
+            <circle cx="143" cy="56" r="2.6" fill="#191714"/>
+            <circle cx="116" cy="92" r="2.6" fill="#191714"/>
+            <circle cx="143" cy="92" r="2.6" fill="#191714"/>
+            <circle cx="116" cy="128" r="2.6" fill="#191714"/>
+            <circle cx="143" cy="128" r="2.6" fill="#191714"/>
+            <circle cx="116" cy="168" r="2.6" fill="#191714"/>
+            <circle cx="143" cy="168" r="2.6" fill="#191714"/>
+          </g>
+
+          <!-- Right Door Leaf (swings shut from right hinge) -->
+          <g class="ez-door-leaf ez-door-leaf--right">
+            <rect x="159" y="16" width="55" height="172" fill="url(#ezPreWood)"/>
+            <rect x="159" y="16" width="3.8" height="172" fill="#F3EFE6"/>
+            <rect x="188" y="16" width="3.2" height="172" fill="#F3EFE6"/>
+            <path d="M162 186 V136 C162 117, 174 108, 187 108 C200 108, 211 117, 211 136 V186" fill="none" stroke="#F3EFE6" stroke-width="2.4"/>
+            <g transform="translate(201,152)">
+              <ellipse cx="0" cy="0" rx="3.4" ry="8.5" fill="none" stroke="#191714" stroke-width="1.4"/>
+              <circle cx="0" cy="0" r="1.6" fill="#191714"/>
+            </g>
+            <circle cx="173" cy="56" r="2.6" fill="#191714"/>
+            <circle cx="201" cy="56" r="2.6" fill="#191714"/>
+            <circle cx="173" cy="92" r="2.6" fill="#191714"/>
+            <circle cx="201" cy="92" r="2.6" fill="#191714"/>
+            <circle cx="173" cy="128" r="2.6" fill="#191714"/>
+            <circle cx="201" cy="128" r="2.6" fill="#191714"/>
+            <circle cx="173" cy="168" r="2.6" fill="#191714"/>
+            <circle cx="201" cy="168" r="2.6" fill="#191714"/>
+          </g>
+        </g>
+
+        <!-- Base threshold bar -->
+        <rect class="ez-pre-base" x="40" y="186" width="176" height="8" rx="1" fill="#F3EFE6"/>
+
+        <!-- Grill medallion -->
+        <g class="ez-pre-medal">
+          <ellipse cx="92" cy="126" rx="44" ry="30" fill="#FAF8F4" stroke="#191714" stroke-width="1.6"/>
+          <g clip-path="url(#ezPreMedal)">
+            <path class="ez-pre-smoke" d="M77 110 C75 104, 79 101, 77 96" stroke="#8C8984" stroke-width="1.3" stroke-linecap="round"/>
+            <path class="ez-pre-smoke ez-pre-smoke--2" d="M92 108 C94 102, 89 99, 92 94" stroke="#8C8984" stroke-width="1.3" stroke-linecap="round"/>
+            <path class="ez-pre-smoke ez-pre-smoke--3" d="M106 110 C104 104, 108 101, 106 96" stroke="#8C8984" stroke-width="1.3" stroke-linecap="round"/>
+            <ellipse cx="76" cy="114" rx="5.5" ry="3.4" fill="#1E1B18"/>
+            <ellipse cx="86" cy="113" rx="6" ry="3.6" fill="#1E1B18"/>
+            <ellipse cx="96" cy="113" rx="6" ry="3.6" fill="#1E1B18"/>
+            <ellipse cx="106" cy="114" rx="5.5" ry="3.4" fill="#1E1B18"/>
+            <rect x="61" y="118" width="62" height="3.2" fill="#1E1B18"/>
+            <path d="M64 121 H120 L118 131 H66 Z" fill="#FFFFFF" stroke="#1E1B18" stroke-width="1.2"/>
+            <path class="ez-pre-ember" d="M65 131 H119 C117 142, 107 148, 92 148 C77 148, 67 142, 65 131 Z" fill="url(#ezPreEmber)"/>
+          </g>
+        </g>
+
+        <!-- Script wordmark -->
+        <text class="ez-pre-title" x="150" y="88" text-anchor="middle" font-family="'Brush Script MT', 'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="700" font-size="38" fill="#F3EFE6" stroke="#191714" stroke-width="0.9" paint-order="stroke" letter-spacing="0.4">El Zaguán</text>
+
+        <!-- Tagline -->
+        <text class="ez-pre-tagline" x="108" y="176" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="600" font-size="13.5" fill="#F3EFE6" letter-spacing="0.3">De las brasas al plato</text>
+      </svg>
+    </div>
     <span class="ez-sig-rule"></span>
     <p class="ez-sig-sub">Granada · Nicaragua · Since 2001</p>
   </div>

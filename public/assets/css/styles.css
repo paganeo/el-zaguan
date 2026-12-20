@@ -1012,3 +1012,167 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--font-display); font-weight: 400; 
   font-weight: 600;
   color: #4A453E;
 }
+
+/* === Contrast Fixes on Dark .page-hero & Mobile Nav Toggle === */
+.site-header .nav-toggle {
+  color: var(--paper);
+}
+.site-header .nav-toggle svg,
+.site-header .nav-toggle .icon {
+  stroke: currentColor;
+  color: var(--paper);
+}
+.page-hero .dual-price-usd {
+  color: var(--paper);
+  font-size: 28px;
+}
+.page-hero .dual-price-nio {
+  color: rgba(243, 239, 230, 0.76);
+  font-size: 13px;
+}
+.page-hero .dual-price-unit {
+  color: rgba(243, 239, 230, 0.68);
+}
+.page-hero .dietary-icon {
+  color: var(--paper);
+}
+.page-hero .dietary-icon--vegetarian,
+.page-hero .dietary-icon--vegan {
+  color: #8FD19E;
+}
+.page-hero .tag-portion {
+  background: rgba(243, 239, 230, 0.14);
+  border-color: rgba(243, 239, 230, 0.35);
+  color: var(--paper);
+}
+
+/* === Subtle Elegant Motion on Header Logo === */
+.brand-logo {
+  height: 48px;
+  width: auto;
+  animation: ezHeaderFloat 6s ease-in-out infinite;
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+.brand:hover .brand-logo {
+  transform: translateY(-2px) scale(1.03);
+  filter: drop-shadow(0 6px 14px rgba(201, 143, 99, 0.35));
+}
+@keyframes ezHeaderFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-2px); }
+}
+
+/* === Advanced Closing-Doors Preloader Animation === */
+.ez-door-stage {
+  perspective: 900px;
+  width: min(290px, 72vw);
+}
+.ez-door-logo {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.5));
+}
+.ez-pre-hearth {
+  animation: ezHearthFade 2.2s ease-out forwards;
+}
+.ez-pre-frame {
+  opacity: 0;
+  transform: translateX(-8px);
+  animation: ezFrameIn 0.7s ease 0.55s forwards;
+}
+.ez-door-leaf {
+  transform-box: fill-box;
+  transform-style: preserve-3d;
+}
+.ez-door-leaf--left {
+  transform-origin: left center;
+  animation: ezDoorCloseLeft 1.15s cubic-bezier(0.22, 0.9, 0.3, 1) forwards;
+}
+.ez-door-leaf--right {
+  transform-origin: right center;
+  animation: ezDoorCloseRight 1.15s cubic-bezier(0.22, 0.9, 0.3, 1) forwards;
+}
+.ez-pre-base {
+  opacity: 0;
+  transform: scaleX(0.3);
+  transform-origin: center;
+  animation: ezBaseIn 0.6s cubic-bezier(0.22, 0.85, 0.35, 1) 0.75s forwards;
+}
+.ez-pre-medal {
+  opacity: 0;
+  transform: scale(0.84) translateY(6px);
+  transform-origin: 92px 126px;
+  animation: ezMedalIn 0.75s cubic-bezier(0.22, 0.9, 0.35, 1) 1.05s forwards;
+}
+.ez-pre-title {
+  opacity: 0;
+  transform: translateY(-6px);
+  animation: ezFadeSlide 0.75s ease 1.15s forwards;
+}
+.ez-pre-tagline {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: ezFadeSlide 0.7s ease 1.38s forwards;
+}
+.ez-pre-ember {
+  animation: ezPreEmberPulse 1.8s ease-in-out infinite;
+}
+.ez-pre-smoke {
+  animation: ezPreSmoke 2.8s ease-in-out infinite;
+  opacity: 0.4;
+}
+.ez-pre-smoke--2 { animation-delay: 0.6s; }
+.ez-pre-smoke--3 { animation-delay: 1.2s; }
+
+@keyframes ezDoorCloseLeft {
+  0%   { transform: rotateY(-74deg); opacity: 0.45; }
+  65%  { transform: rotateY(4deg); opacity: 1; }
+  100% { transform: rotateY(0deg); opacity: 1; }
+}
+@keyframes ezDoorCloseRight {
+  0%   { transform: rotateY(74deg); opacity: 0.45; }
+  65%  { transform: rotateY(-4deg); opacity: 1; }
+  100% { transform: rotateY(0deg); opacity: 1; }
+}
+@keyframes ezHearthFade {
+  0%   { opacity: 0.52; transform: scale(1.1); }
+  75%  { opacity: 0.16; }
+  100% { opacity: 0; transform: scale(0.95); }
+}
+@keyframes ezFrameIn {
+  to { opacity: 0.75; transform: translateX(0); }
+}
+@keyframes ezBaseIn {
+  to { opacity: 1; transform: scaleX(1); }
+}
+@keyframes ezMedalIn {
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes ezFadeSlide {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes ezPreEmberPulse {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 1; }
+}
+@keyframes ezPreSmoke {
+  0%, 100% { transform: translateY(0); opacity: 0.25; }
+  50% { transform: translateY(-4px); opacity: 0.7; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-logo,
+  .ez-door-leaf,
+  .ez-pre-hearth,
+  .ez-pre-frame,
+  .ez-pre-base,
+  .ez-pre-medal,
+  .ez-pre-title,
+  .ez-pre-tagline,
+  .ez-pre-ember,
+  .ez-pre-smoke {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
