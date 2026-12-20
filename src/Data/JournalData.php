@@ -29,7 +29,7 @@ final class JournalData
                 'date' => '2026-11-18',
                 'reading_time' => '4 min read',
                 'excerpt' => 'Located on Av. la Sirena beside Granada Cathedral, El Zaguán has built its table around grilled meats, Nicaraguan cooking, and family hospitality since 2001.',
-                'image' => '/assets/media/hero-el-zaguan-facade.jpg',
+                'image' => '/assets/media/catedral-granada.jpg',
                 'image_alt' => 'Granada Cathedral near Restaurante El Zaguán on Av. la Sirena',
                 'sections' => [
                     [

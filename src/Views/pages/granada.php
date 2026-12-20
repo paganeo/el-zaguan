@@ -29,8 +29,8 @@ $mapsUrl = $siteConfig['google_maps_url'] ?? ReviewsData::GOOGLE_MAPS_PLACE_URL;
 
   <section class="granada-band">
     <div class="granada-band-photo">
-      <img src="<?= Html::e(Html::asset('/assets/media/hero-el-zaguan-facade.jpg')) ?>"
-           alt="Colonial facade of Restaurante El Zaguán in Granada, Nicaragua" width="1600" height="900">
+      <img src="<?= Html::e(Html::asset('/assets/media/catedral-granada.jpg')) ?>"
+           alt="Granada Cathedral beside Restaurante El Zaguán in Granada, Nicaragua" width="843" height="975">
     </div>
     <div class="granada-band-copy">
       <p class="kicker kicker-light">Beside the Cathedral</p>

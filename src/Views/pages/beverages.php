@@ -92,6 +92,12 @@ $renderDrinkList = static function (array $cat): void {
         <?php if (isset($bySlug['coffee'])): ?>
           <section class="bev-block" id="cat-coffee">
             <h2><?= Html::e((string) $bySlug['coffee']['name']) ?></h2>
+            <figure class="bev-feature-photo">
+              <img src="<?= Html::e(Html::asset('/assets/media/cafe-latte.jpg')) ?>"
+                   alt="Freshly brewed latte art coffee at Restaurante El Zaguán"
+                   loading="lazy" width="843" height="1125">
+              <figcaption>Coffee · Espresso &amp; Latte service</figcaption>
+            </figure>
             <?php $renderDrinkList($bySlug['coffee']); ?>
           </section>
         <?php endif; ?>
@@ -107,6 +113,12 @@ $renderDrinkList = static function (array $cat): void {
           <?php if (isset($bySlug['foreign-beers'])): ?>
             <section class="bev-block" id="cat-foreign-beers">
               <h2><?= Html::e((string) $bySlug['foreign-beers']['name']) ?></h2>
+              <figure class="bev-feature-photo">
+                <img src="<?= Html::e(Html::asset('/assets/media/cervezas-extranjeras.jpg')) ?>"
+                     alt="Chilled imported beers including Mythos, Heineken, and Smirnoff at Restaurante El Zaguán"
+                     loading="lazy" width="843" height="1020">
+                <figcaption>Foreign Beers · Served ice-cold</figcaption>
+              </figure>
               <?php $renderDrinkList($bySlug['foreign-beers']); ?>
             </section>
           <?php endif; ?>
@@ -212,6 +224,12 @@ $renderDrinkList = static function (array $cat): void {
         <?php if (isset($bySlug['red-wines'])): ?>
           <section class="bev-block" id="cat-red-wines">
             <h2><?= Html::e((string) $bySlug['red-wines']['name']) ?></h2>
+            <figure class="bev-feature-photo">
+              <img src="<?= Html::e(Html::asset('/assets/media/vinos-tintos.jpg')) ?>"
+                   alt="Red wine selection at Restaurante El Zaguán"
+                   loading="lazy" width="843" height="960">
+              <figcaption>Red Wines · Curated bottles from Argentina, Chile &amp; Spain</figcaption>
+            </figure>
             <?php
             $lastGroup = '';
             foreach ($bySlug['red-wines']['items'] as $item):

@@ -12,7 +12,7 @@ namespace App\Data;
  */
 final class MenuCatalogData
 {
-    public const VERSION = '2026-12-20-pdf-v3';
+    public const VERSION = '2026-12-20-pdf-v4';
 
     /**
      * @return array<int, array{0: string, 1: string, 2: string, 3: string, 4: int}>
@@ -122,6 +122,7 @@ final class MenuCatalogData
                 'dietary' => 'without_wheat,dairy_free',
                 'price' => '5.00',
                 'feat' => 1,
+                'img' => '/assets/media/vigoron-granadino.jpg',
                 'sort' => 5,
             ],
             [
@@ -196,6 +197,7 @@ final class MenuCatalogData
                 'elab' => 'Fresh herb-forward quinoa salad combining crisp cucumber, bell pepper, tomato, red onion, cilantro, Italian parsley, avocado, and cranberries.',
                 'dietary' => 'without_wheat,vegan',
                 'price' => '6.00',
+                'img' => '/assets/media/ensalada-tabule.jpg',
                 'sort' => 3,
             ],
             [
@@ -218,6 +220,7 @@ final class MenuCatalogData
                 'elab' => 'Comforting chicken broth garnished with cheese, sliced avocado, jalapeño pepper, sour cream, and crisp fried tortilla chips.',
                 'dietary' => 'without_wheat',
                 'price' => '5.00',
+                'img' => '/assets/media/sopa-de-tortilla.jpg',
                 'sort' => 1,
             ],
             [
@@ -327,6 +330,7 @@ final class MenuCatalogData
                 'dietary' => 'dairy_free',
                 'price' => '18.00',
                 'feat' => 1,
+                'img' => '/assets/media/filete-mignon.jpg',
                 'sort' => 7,
             ],
             [
@@ -410,6 +414,7 @@ final class MenuCatalogData
                 'elab' => 'Juicy 6oz ground beef and bacon patty layered with melted cheddar cheese and aioli on homemade bread, served with golden fries.',
                 'portion' => '6oz',
                 'price' => '9.50',
+                'img' => '/assets/media/hamburguesa-el-zaguan.jpg',
                 'sort' => 14,
             ],
 
@@ -575,6 +580,7 @@ final class MenuCatalogData
                 'elab' => 'Fresh shrimp prepared either grilled or sautéed in aromatic garlic, accompanied by mashed potatoes and vegetables.',
                 'dietary' => 'without_wheat',
                 'price' => '20.00',
+                'img' => '/assets/media/camaron-al-ajillo.jpg',
                 'sort' => 8,
             ],
             [
@@ -668,6 +674,7 @@ final class MenuCatalogData
                 'desc' => 'Maria biscuit base with butter, passion fruit, evaporated milk, egg, sugar, and simple gelatin.',
                 'elab' => 'Chilled tropical passion fruit mousse set over a buttery Maria biscuit crust.',
                 'price' => '3.00',
+                'img' => '/assets/media/calala-natural.jpg',
                 'sort' => 5,
             ],
             [
@@ -700,10 +707,10 @@ final class MenuCatalogData
 
             // === PAGE 7: COFFEE ===
             ['cat' => 'coffee', 'slug' => 'americano', 'name' => 'Americano', 'desc' => 'Freshly brewed hot Americano coffee.', 'elab' => 'Espresso diluted with hot water for a smooth, aromatic cup.', 'price' => '1.50', 'sort' => 1],
-            ['cat' => 'coffee', 'slug' => 'cappuccino', 'name' => 'Cappuccino', 'desc' => 'Espresso with steamed milk and velvety foam.', 'elab' => 'Equal balance of espresso, steamed milk, and airy microfoam.', 'price' => '2.00', 'sort' => 2],
+            ['cat' => 'coffee', 'slug' => 'cappuccino', 'name' => 'Cappuccino', 'desc' => 'Espresso with steamed milk and velvety foam.', 'elab' => 'Equal balance of espresso, steamed milk, and airy microfoam.', 'price' => '2.00', 'img' => '/assets/media/cafe-latte.jpg', 'sort' => 2],
             ['cat' => 'coffee', 'slug' => 'cortado', 'name' => 'Cortado', 'desc' => 'Espresso softened with warm milk.', 'elab' => 'A bold espresso cut with a balanced pour of warm steamed milk.', 'price' => '2.00', 'sort' => 3],
             ['cat' => 'coffee', 'slug' => 'espresso', 'name' => 'Espresso', 'desc' => 'Rich, concentrated espresso shot.', 'elab' => 'Pulled fresh to order with a golden crema.', 'price' => '1.50', 'sort' => 4],
-            ['cat' => 'coffee', 'slug' => 'latte', 'name' => 'Latte', 'desc' => 'Creamy steamed milk with espresso.', 'elab' => 'Smooth espresso finished with generous silky steamed milk.', 'price' => '2.00', 'sort' => 5],
+            ['cat' => 'coffee', 'slug' => 'latte', 'name' => 'Latte', 'desc' => 'Creamy steamed milk with espresso.', 'elab' => 'Smooth espresso finished with generous silky steamed milk.', 'price' => '2.00', 'img' => '/assets/media/cafe-latte.jpg', 'sort' => 5],
             ['cat' => 'coffee', 'slug' => 'macchiato', 'name' => 'Macchiato', 'desc' => 'Espresso marked with a touch of milk foam.', 'elab' => 'Bold espresso crowned with a delicate spoonful of milk foam.', 'price' => '2.00', 'sort' => 6],
 
             // === PAGE 7: NATIONAL BEER ===
@@ -806,6 +813,7 @@ final class MenuCatalogData
                 'brand_logo' => 'flor-de-cana',
                 'price' => '5.00',
                 'feat' => 1,
+                'img' => '/assets/media/nicho-punch.jpg',
                 'sort' => 1,
             ],
             [
@@ -848,8 +856,8 @@ final class MenuCatalogData
             ['cat' => 'appetizers-and-digestifs', 'slug' => 'sambuca-basilica', 'name' => 'Sambuca Basílica', 'desc' => 'Anise-flavored liqueur.', 'elab' => 'Served neat.', 'price' => '3.50', 'sort' => 15],
             ['cat' => 'appetizers-and-digestifs', 'slug' => 'white-monkey-dry-gin', 'name' => 'White Monkey Dry Gin', 'desc' => 'Dry gin pour.', 'elab' => 'Served neat or with mixer.', 'price' => '2.00', 'sort' => 16],
             ['cat' => 'appetizers-and-digestifs', 'slug' => 'vino-de-la-casa-por-copa', 'name' => 'Vino de la Casa por Copa', 'desc' => 'House wine poured by the glass.', 'elab' => 'Ask our staff for today’s house selection.', 'price' => '6.00', 'sort' => 17],
-            ['cat' => 'appetizers-and-digestifs', 'slug' => 'sangria-pineapple', 'name' => 'Sangría Pineapple', 'desc' => 'Chilled pineapple sangría. Available by the glass or jug.', 'elab' => 'House-prepared fruity pineapple sangría served cold by the glass or sharing jug.', 'portion' => 'Glass / Jug', 'price' => '6.00', 'price_alt' => '22.00', 'sort' => 18],
-            ['cat' => 'appetizers-and-digestifs', 'slug' => 'sangria-mary-jose', 'name' => 'Sangría Mary José', 'desc' => 'House signature Mary José sangría. Available by the glass or jug.', 'elab' => 'House-prepared signature sangría served cold by the glass or sharing jug.', 'portion' => 'Glass / Jug', 'price' => '6.00', 'price_alt' => '22.00', 'sort' => 19],
+            ['cat' => 'appetizers-and-digestifs', 'slug' => 'sangria-pineapple', 'name' => 'Sangría Pineapple', 'desc' => 'Chilled pineapple sangría. Available by the glass or jug.', 'elab' => 'House-prepared fruity pineapple sangría served cold by the glass or sharing jug.', 'portion' => 'Glass / Jug', 'price' => '6.00', 'price_alt' => '22.00', 'img' => '/assets/media/sangria.jpg', 'sort' => 18],
+            ['cat' => 'appetizers-and-digestifs', 'slug' => 'sangria-mary-jose', 'name' => 'Sangría Mary José', 'desc' => 'House signature Mary José sangría. Available by the glass or jug.', 'elab' => 'House-prepared signature sangría served cold by the glass or sharing jug.', 'portion' => 'Glass / Jug', 'price' => '6.00', 'price_alt' => '22.00', 'img' => '/assets/media/sangria.jpg', 'sort' => 19],
         ];
     }
 }
