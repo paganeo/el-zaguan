@@ -39,7 +39,6 @@ $navItems = [
   </nav>
 
   <div class="header-actions">
-    <a class="header-link" href="#ez-reserve-modal" data-open-reserve>Reserve</a>
     <a class="header-cta" href="<?= Html::safeHref($whatsappUrl) ?>" target="_blank" rel="noopener noreferrer">
       Order WhatsApp <i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i>
     </a>
