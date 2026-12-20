@@ -51,8 +51,11 @@ $whatsappUrl = Html::whatsappOrderUrl();
     <div class="food-magazine-grid">
       <figure class="food-feature-card">
         <div class="food-img-wrap">
-          <img src="<?= Html::e(Html::asset('/assets/media/corte-res-romero.jpg')) ?>"
-               alt="Char-grilled beef steak with fresh rosemary, roasted potato, and ripe plantain at Restaurante El Zaguán" width="1080" height="1920">
+          <video class="ez-loop-video" autoplay muted loop playsinline preload="metadata"
+                 poster="<?= Html::e(Html::asset('/assets/media/corte-res-romero.jpg')) ?>"
+                 aria-label="Slicing a freshly grilled steak at the table at Restaurante El Zaguán">
+            <source src="<?= Html::e(Html::asset('/assets/media/videos/filete-en-mesa.webm')) ?>" type="video/webm">
+          </video>
         </div>
         <figcaption class="food-caption">
           <span class="food-caption-cat">Signature Steakhouse</span>

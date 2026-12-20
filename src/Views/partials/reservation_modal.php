@@ -59,7 +59,7 @@ $modalMaxDate = (new DateTimeImmutable('now', $tz))->modify('+90 days')->format(
           <input type="date" id="modal_requested_date" name="requested_date" required min="<?= Html::e($modalMinDate) ?>" max="<?= Html::e($modalMaxDate) ?>">
         </div>
         <div class="form-row">
-          <label for="modal_requested_time">Time (12:00 PM – 11:00 PM) *</label>
+          <label for="modal_requested_time">Time (12:00 PM – 8:30 PM) *</label>
           <select id="modal_requested_time" name="requested_time" required>
             <option value="">Select time</option>
             <?php foreach (\App\Models\Reservation::timeSlots() as $val => $label): ?>

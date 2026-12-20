@@ -187,6 +187,14 @@ $pressMentions = PressData::mentions();
       </div>
     </div>
 
+    <div class="ez-video-strip">
+      <video class="ez-loop-video" autoplay muted loop playsinline preload="metadata"
+             poster="<?= Html::e(Html::asset('/assets/media/parrilla-en-vivo.jpg')) ?>"
+             aria-label="Glowing charcoal embers on Restaurante El Zaguán's grill">
+        <source src="<?= Html::e(Html::asset('/assets/media/videos/brasas-parrilla.webm')) ?>" type="video/webm">
+      </video>
+    </div>
+
     <div class="grill-pillars">
       <article>
         <span>01</span>
@@ -436,7 +444,7 @@ $pressMentions = PressData::mentions();
             </div>
 
             <div class="form-row">
-              <label for="requested_time">Time (12:00 PM – 11:00 PM) *</label>
+              <label for="requested_time">Time (12:00 PM – 8:30 PM) *</label>
               <select id="requested_time" name="requested_time" required>
                 <option value="">Select time</option>
                 <?php $selectedTime = (string) ($formOld['requested_time'] ?? ''); ?>

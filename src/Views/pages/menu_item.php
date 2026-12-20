@@ -43,7 +43,29 @@ $deliveryInfo = $siteConfig['delivery_info'] ?? 'Dine-in, takeaway, and local de
 
   <section class="editorial-section">
     <div class="food-magazine-grid">
-      <?php if ((string) $item['image_path'] !== ''): ?>
+      <?php
+      $itemVideos = [
+          'chorizo-el-zaguan' => '/assets/media/videos/chorizo-parrilla.webm',
+          'churrasco' => '/assets/media/videos/filete-en-mesa.webm',
+      ];
+      $videoPath = $itemVideos[(string) $item['slug']] ?? '';
+      ?>
+      <?php if ($videoPath !== ''): ?>
+        <figure class="food-feature-card">
+          <div class="food-img-wrap">
+            <video class="ez-loop-video" autoplay muted loop playsinline preload="metadata"
+                   poster="<?= (string) $item['image_path'] !== '' ? Html::e(Html::url((string) $item['image_path'])) : '' ?>"
+                   aria-label="<?= Html::e((string) $item['name']) ?> at Restaurante El Zaguán">
+              <source src="<?= Html::e(Html::asset($videoPath)) ?>" type="video/webm">
+            </video>
+          </div>
+          <figcaption class="food-caption">
+            <span class="food-caption-cat"><?= Html::e((string) $item['category_name']) ?></span>
+            <h3><?= Html::e((string) $item['name']) ?></h3>
+            <p>Filmed live at Restaurante El Zaguán in Granada, Nicaragua.</p>
+          </figcaption>
+        </figure>
+      <?php elseif ((string) $item['image_path'] !== ''): ?>
         <figure class="food-feature-card">
           <div class="food-img-wrap">
             <img src="<?= Html::e(Html::url((string) $item['image_path'])) ?>"

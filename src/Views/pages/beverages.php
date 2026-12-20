@@ -93,9 +93,11 @@ $renderDrinkList = static function (array $cat): void {
           <section class="bev-block" id="cat-coffee">
             <h2><?= Html::e((string) $bySlug['coffee']['name']) ?></h2>
             <figure class="bev-feature-photo">
-              <img src="<?= Html::e(Html::asset('/assets/media/cafe-latte.jpg')) ?>"
-                   alt="Freshly brewed latte art coffee at Restaurante El Zaguán"
-                   loading="lazy" width="843" height="1125">
+              <video class="ez-loop-video" autoplay muted loop playsinline preload="metadata"
+                     poster="<?= Html::e(Html::asset('/assets/media/cafe-latte.jpg')) ?>"
+                     aria-label="Espresso bar at Restaurante El Zaguán">
+                <source src="<?= Html::e(Html::asset('/assets/media/videos/cafe-espresso.webm')) ?>" type="video/webm">
+              </video>
               <figcaption>Coffee · Espresso &amp; Latte service</figcaption>
             </figure>
             <?php $renderDrinkList($bySlug['coffee']); ?>

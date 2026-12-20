@@ -26,16 +26,13 @@ final class Reservation
     public const MAX_PARTY_SIZE = 20;
 
     /**
-     * @return array<string, string> Map of "HH:MM" (24h) => human-readable 12h label (12:00 PM – 11:00 PM)
+     * @return array<string, string> Map of "HH:MM" (24h) => human-readable 12h label (12:00 PM – 8:30 PM)
      */
     public static function timeSlots(): array
     {
         $slots = [];
-        for ($hour = 12; $hour <= 23; $hour++) {
+        for ($hour = 12; $hour <= 20; $hour++) {
             foreach ([0, 30] as $min) {
-                if ($hour === 23 && $min > 0) {
-                    continue;
-                }
                 $value = sprintf('%02d:%02d', $hour, $min);
                 $labelHour = $hour > 12 ? $hour - 12 : $hour;
                 $label = sprintf('%d:%02d PM', $labelHour, $min);
@@ -108,9 +105,9 @@ final class Reservation
         }
 
         if (!preg_match('/^(?:[01]\d|2[0-3]):[0-5]\d$/', $timeStr)) {
-            $errors['requested_time'] = 'Please choose a valid time between 12:00 PM and 11:00 PM.';
-        } elseif ($timeStr < '12:00' || $timeStr > '23:00') {
-            $errors['requested_time'] = 'Reservations are accepted between 12:00 PM and 11:00 PM.';
+            $errors['requested_time'] = 'Please choose a valid time between 12:00 PM and 8:30 PM.';
+        } elseif ($timeStr < '12:00' || $timeStr > '20:30') {
+            $errors['requested_time'] = 'Reservations are accepted between 12:00 PM and 8:30 PM.';
         } elseif (empty($errors['requested_date']) && $parsedDate instanceof DateTimeImmutable) {
             $requestedDt = DateTimeImmutable::createFromFormat('Y-m-d H:i', $dateStr . ' ' . $timeStr, $tz);
             if ($requestedDt && $requestedDt < $now->modify('+30 minutes')) {
