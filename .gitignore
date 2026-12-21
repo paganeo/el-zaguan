@@ -15,3 +15,7 @@
 # OS files
 .DS_Store
 Thumbs.db
+
+
+# Large raw source media (optimized web copies live in public/assets/media/)
+/assets/
