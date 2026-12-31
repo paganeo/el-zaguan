@@ -25,7 +25,8 @@ $robotsMeta = $robotsMeta ?? 'index, follow, max-image-preview:large, max-snippe
 $ogType = $ogType ?? 'website';
 $ogImage = $ogImage ?? Html::url('/og.png');
 $jsonLdSchemas = $jsonLdSchemas ?? [];
-$showPreloader = !str_starts_with($currentPath, '/staff');
+$isNotFound = $isNotFound ?? false;
+$showPreloader = !$isNotFound && !str_starts_with($currentPath, '/staff');
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -35,7 +36,9 @@ $showPreloader = !str_starts_with($currentPath, '/staff');
   <title><?= Html::e($pageTitle) ?></title>
   <meta name="description" content="<?= Html::e($pageDescription) ?>">
   <meta name="robots" content="<?= Html::e($robotsMeta) ?>">
+  <?php if (!$isNotFound): ?>
   <link rel="canonical" href="<?= Html::e($canonicalUrl) ?>">
+  <?php endif; ?>
   <meta name="theme-color" content="#191714">
   <meta name="geo.region" content="NI-GR">
   <meta name="geo.placename" content="Granada, Nicaragua">
@@ -47,7 +50,9 @@ $showPreloader = !str_starts_with($currentPath, '/staff');
   <meta property="og:title" content="<?= Html::e($pageTitle) ?>">
   <meta property="og:description" content="<?= Html::e($pageDescription) ?>">
   <meta property="og:type" content="<?= Html::e($ogType) ?>">
+  <?php if (!$isNotFound): ?>
   <meta property="og:url" content="<?= Html::e($canonicalUrl) ?>">
+  <?php endif; ?>
   <meta property="og:image" content="<?= Html::e($ogImage) ?>">
   <meta property="og:image:alt" content="Restaurante El Zaguán — Granada, Nicaragua">
 

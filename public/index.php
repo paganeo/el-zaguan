@@ -40,6 +40,7 @@ use App\Security\Csrf;
 use App\Security\Headers;
 use App\Security\RateLimiter;
 use App\Security\Session;
+use App\Support\PublicRoutes;
 
 Env::load($rootDir . '/.env');
 date_default_timezone_set(Env::get('APP_TIMEZONE', 'America/Managua'));
@@ -65,19 +66,27 @@ $baseUrl = ($configuredUrl !== '' && !str_contains($configuredUrl, 'example.com'
     ? $configuredUrl
     : 'https://elzaguangranada.com';
 
-// Enforce trailing slash on public GET page routes (SEO canonicalization)
-if ($method === 'GET'
-    && $rawPath !== '/'
-    && !str_ends_with($rawPath, '/')
-    && !str_contains(basename($rawPath), '.')
-    && !str_starts_with($rawPath, '/staff')
-    && $rawPath !== '/reservations') {
-    $target = $baseUrl . $rawPath . '/' . ($rawQuery !== '' ? '?' . $rawQuery : '');
-    header('Location: ' . $target, true, 301);
+$path = $rawPath === '/' ? '/' : rtrim($rawPath, '/');
+$findMenu = static fn (string $slug): ?array => Menu::findBySlug($pdo, $slug);
+$findArticle = static fn (string $slug): ?array => JournalData::findBySlug($slug);
+$legacy = $method === 'GET' ? PublicRoutes::legacy($path, $findMenu) : [];
+$querySuffix = $rawQuery !== '' ? '?' . $rawQuery : '';
+
+// Resolve legacy aliases before slash normalization; preserve existing query parameters.
+if (isset($legacy['redirect'])) {
+    header('Location: ' . $baseUrl . $legacy['redirect'] . $querySuffix, true, 301);
     exit;
 }
 
-$path = $rawPath === '/' ? '/' : rtrim($rawPath, '/');
+// Unknown routes return a direct 404, not a 301 that ends in a 404.
+if ($method === 'GET'
+    && $rawPath !== '/'
+    && !str_contains(basename($path), '.')
+    && $rawPath !== $path . '/'
+    && PublicRoutes::isPage($path, $findMenu, $findArticle, $legacy)) {
+    header('Location: ' . $baseUrl . $path . '/' . $querySuffix, true, 301);
+    exit;
+}
 
 // SEO: robots.txt
 if ($path === '/robots.txt' && $method === 'GET') {
@@ -137,6 +146,14 @@ if ($path === '/sitemap.xml' && $method === 'GET') {
             echo "    <priority>0.7</priority>\n";
             echo "  </url>\n";
         }
+    }
+
+    $shrimp = PublicRoutes::legacy(PublicRoutes::SHRIMP_PATH, $findMenu);
+    if (isset($shrimp['choices'])
+        && count(array_filter($shrimp['choices'], static fn (array $item): bool => (int) $item['is_available'] === 1)) === 2) {
+        echo "  <url>\n";
+        echo '    <loc>' . $xmlEsc($baseUrl . PublicRoutes::SHRIMP_PATH . '/') . "</loc>\n";
+        echo "  </url>\n";
     }
 
     foreach (JournalData::articles() as $art) {
@@ -220,7 +237,10 @@ $render = static function (string $view, array $vars = []) use ($rootDir, $siteC
     $canonicalPath = ($path === '/' || str_starts_with($path, '/staff')) ? $path : ($path . '/');
     $vars['canonicalUrl'] = $vars['canonicalUrl'] ?? ($baseUrl . $canonicalPath);
     $vars['ogImage'] = $vars['ogImage'] ?? ($baseUrl . '/og.png');
-    if (str_starts_with($path, '/staff')) {
+    if (!empty($vars['isNotFound'])) {
+        $vars['robotsMeta'] = 'noindex, follow';
+        $vars['jsonLdSchemas'] = [];
+    } elseif (str_starts_with($path, '/staff')) {
         $vars['robotsMeta'] = 'noindex, nofollow';
     } else {
         $existingSchemas = $vars['jsonLdSchemas'] ?? [];
@@ -356,6 +376,16 @@ if ($path === '/beverages' && $method === 'GET') {
     exit;
 }
 
+if ($method === 'GET' && $path === PublicRoutes::SHRIMP_PATH && isset($legacy['choices'])) {
+    $render('pages/shrimp_choices', [
+        'pageTitle' => 'Caribbean & Garlic Shrimp | Restaurante El Zaguán — Granada, Nicaragua',
+        'pageDescription' => 'Explore two current shrimp preparations at El Zaguán: Camarón Caribeño and Camarón Ajillo o a la Parrilla.',
+        'choices' => $legacy['choices'],
+        'jsonLdSchemas' => [$makeBreadcrumbs('Shrimp Preparations', PublicRoutes::SHRIMP_PATH . '/')],
+    ]);
+    exit;
+}
+
 if (str_starts_with($path, '/menu/') && $method === 'GET') {
     $slug = substr($path, strlen('/menu/'));
     $item = Menu::findBySlug($pdo, $slug);
@@ -403,11 +433,6 @@ if ($path === '/steaks-and-grill' && $method === 'GET') {
         'grillItems' => Menu::itemsByCategorySlugs($pdo, ['veal-steaks']),
         'jsonLdSchemas' => [$makeBreadcrumbs('Steaks & The Grill', '/steaks-and-grill/')],
     ]);
-    exit;
-}
-
-if ($path === '/drinks-and-desserts' && $method === 'GET') {
-    header('Location: ' . $baseUrl . '/beverages/', true, 301);
     exit;
 }
 
@@ -814,12 +839,8 @@ if ($path === '/staff/timeline/save' && $method === 'POST') {
 }
 
 http_response_code(404);
-$render('staff_login', [
+$render('pages/not_found', [
     'pageTitle' => 'Page Not Found | Restaurante El Zaguán',
-    'pageDescription' => 'Page not found.',
-    'bodyClass' => 'staff-body',
-    'csrfToken' => Csrf::token(),
-    'error' => 'The requested page could not be found.',
-    'notice' => null,
-    'usernameOld' => '',
+    'pageDescription' => 'The requested page could not be found.',
+    'isNotFound' => true,
 ]);

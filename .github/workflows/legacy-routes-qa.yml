@@ -1,0 +1,49 @@
+name: Legacy routes regression (isolated SQLite)
+
+on:
+  push:
+    branches:
+      - fix/menu-legacy-404
+  pull_request:
+    branches:
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  routing:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: PHP and SQLite prerequisites
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y php8.3-cli php8.3-sqlite3 php8.3-mbstring
+          php8.3 -v
+          php8.3 -r 'if (!extension_loaded("pdo_sqlite") || !extension_loaded("mbstring")) exit(1);'
+      - name: PHP syntax and unit checks
+        run: |
+          find public src tests -name '*.php' -print0 | xargs -0 -n1 php8.3 -l
+          php8.3 tests/public_routes_test.php
+          python3 -m py_compile tests/verify_404_staging.py
+      - name: HTTP regression on a new temporary catalogue
+        shell: bash
+        run: |
+          set -euo pipefail
+          export APP_ENV=testing
+          export APP_URL=http://127.0.0.1:8080
+          export DB_DRIVER=sqlite
+          export DB_SQLITE_PATH="$RUNNER_TEMP/zaguan-routing-qa.sqlite"
+          test ! -e .env
+          php8.3 -S 127.0.0.1:8080 -t public public/index.php > "$RUNNER_TEMP/zaguan-php.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; cat "$RUNNER_TEMP/zaguan-php.log"' EXIT
+          for attempt in {1..30}; do
+            if curl --fail --silent --max-time 2 "$APP_URL/sitemap.xml" >/dev/null; then break; fi
+            sleep 1
+          done
+          python3 tests/verify_404_staging.py "$APP_URL" --all-sitemap
